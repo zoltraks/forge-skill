@@ -45,8 +45,8 @@ The token budgets in `references/skill-hygiene.md` set the targets - ~100 tokens
 - `dir_bytes{}` - per top-level directory totals, the on-demand corpus size.
 - `indexes[]` - resource directories carrying a `README.md` index.
 
-For the evals surface, `scripts/compact-evals.py <target>` reports `entries`,
-`expectations`, `bytes`, the candidate findings below, and an `est_savings_bytes` estimate.
+For the evals surface, `scripts/compact-evals.py <target>` reports `entries`, `expectations`,
+`bytes`, the candidate findings below, and an `est_savings_bytes` estimate.
 
 Baselines are recorded before diagnosis - the report's byte deltas compare against them.
 
@@ -69,12 +69,13 @@ Baselines are recorded before diagnosis - the report's byte deltas compare again
 | `eval-mechanical`       | Check a validator or unit test already guarantees             | `MEDIUM`           |
 
 `eval-expectation-dup` classifies `HIGH` verbatim and `MEDIUM` near-verbatim -
-`scripts/compact-evals.py` reports both shapes, plus `shared_expectation` lines spanning
-entries that are informational only: a check repeated across distinct entries is usually
-deliberate, because each entry is evaluated standalone.
+`scripts/compact-evals.py` reports both shapes,
+plus `shared_expectation` lines spanning entries that are informational only:
+a check repeated across distinct entries is usually deliberate,
+because each entry is evaluated standalone.
 
-A compaction finding never asks to drop a behavioral surface - one entry stays per distinct
-route, mode, gate, or boundary the suite covered.
+A compaction finding never asks to drop a behavioral surface - one entry stays per distinct route,
+mode, gate, or boundary the suite covered.
 
 `catalog-duplication` fires when the router enumerates files a directory index can own - an
 operations route table is registration, not duplication, and never classifies as this finding.
@@ -131,9 +132,8 @@ roster or a spec router's workflow table is the contract, not bloat.
 | `foreign` | Report only - patterns are proposed, nothing is applied       |
 
 A collection target audits per member.
-Findings land as proposals inside each member's own
-repository - the collection's membership contract decides where mutations run,
-per `process/skill-housekeeping.md`.
+Findings land as proposals inside each member's own repository - the collection's membership
+contract decides where mutations run, per `process/skill-housekeeping.md`.
 
 ## Gates
 
@@ -155,6 +155,6 @@ A run is verified when:
   <detected>` pass as before, or better.
 - The byte delta per surface is reported against the recorded baseline - description, `SKILL.md`,
   and each touched directory.
-- An evals compaction verifies its coverage set - the behavioral surfaces each entry covered
-  before the rewrite are enumerated, the compacted suite still covers all of them,
+- An evals compaction verifies its coverage set - the behavioral surfaces each entry covered before
+  the rewrite are enumerated, the compacted suite still covers all of them,
   and a compaction that drops coverage is a defect, not a diet.

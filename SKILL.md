@@ -19,7 +19,7 @@ compatibility: >-
   required for local sources, remote fetching, cloning, and package
   installation require explicit approval.
 metadata:
-  version: "0.4.7"
+  version: "0.4.8"
   author: Filip Golewski
 ---
 
@@ -56,13 +56,15 @@ You keep mechanical work in scripts and judgment in the rule corpus.
 | Use improvement mode | Apply improvements surfaced by the work through the owning skill's maintenance procedure. A separate session-review request starts [session review](process/session-review.md). |
 | Use verbose mode     | Follow [timing and reporting](process/operation-timing.md) and expose pending questions through [JSON exchange](process/json-exchange.md).                                      |
 
-Read the selected procedure before acting. At each phase, read every file required for that
-phase, including conditional files once their conditions apply. Use a directory index when you
-need to discover a path. Defer later-phase material until that phase begins.
+Read the selected procedure before acting. At each phase, read every file required for that phase,
+including conditional files once their conditions apply.
+Use a directory index when you need to discover a path.
+Defer later-phase material until that phase begins.
 
 Use the skill's procedures for its own files and the target repository's instructions for artifacts.
-When a procedure calls for a script, use its documented invocation and check the result. Read
-script source when reviewing, modifying, or diagnosing the script, or when its behavior is unclear.
+When a procedure calls for a script, use its documented invocation and check the result.
+Read script source when reviewing, modifying, or diagnosing the script,
+or when its behavior is unclear.
 
 ## Modes
 
@@ -154,35 +156,35 @@ request mentions forge, and the target's own rules govern the target's files.
 
 ## Operations
 
-| Request                                                       | Route                                                                                                |
-|---------------------------------------------------------------|------------------------------------------------------------------------------------------------------|
-| create or forge a skill for a topic                           | `process/forge-workflow.md`                                                                          |
-| create a portable, minimal, or spec-conformant skill          | `process/forge-workflow.md` - `spec` profile                                                         |
-| package a skill as a Claude Code plugin or marketplace entry  | `process/forge-workflow.md` - `plugin` profile                                                       |
-| create or forge a skill collection with members               | `process/forge-workflow.md` - collection mode                                                        |
-| migrate a skill between layouts                               | `process/layout-migration.md`                                                                        |
-| analyze a source for a future skill                           | `process/research-gathering.md` + `process/source-conversion.md`                                     |
-| generate a skill from an existing analysis or run state       | `process/forge-workflow.md` phases 2-4                                                               |
-| update an existing skill with a new source                    | `process/research-synthesis.md` - proposal only                                                      |
-| audit skill instructions, routing, placeholder consistency, or progressive disclosure | `process/skill-housekeeping.md` - read-only audit                            |
-| housekeep, clean, or reorganize a skill or collection         | `process/skill-housekeeping.md`                                                                      |
-| optimize, slim, or reduce a named skill's context cost        | `process/skill-optimization.md`                                                                      |
-| compact or deduplicate a named skill's evals                  | `process/skill-optimization.md` + `scripts/compact-evals.py`                                         |
-| inventory skills across platform roots or check for drift     | `process/skill-housekeeping.md` + `audit-skill.py --discover`                                        |
-| repair, heal, fix, or improve a named external skill          | `process/skill-healing.md`                                                                           |
-| check a skill against the generation contract                 | `scripts/validate-skill.py` with the resolved layout profile                                         |
-| audit or repair a skill's question-surface contract           | `process/skill-housekeeping.md` or `process/skill-healing.md` + `references/interaction-contract.md` |
-| ask for intake parameters "as JSON" or name a diagnostic mode | `process/json-exchange.md`                                                                           |
-| check upstream for this skill                                 | Run the Skill Update Check above.                                                                    |
-| list all operations or show all capabilities                  | `process/operations-catalog.md`                                                                      |
-| name a verbose, informational, diagnostic, or timing mode     | `process/operation-timing.md`                                                                        |
-| inspect or re-render generation templates                     | `templates/` + `process/skill-template.md`                                                           |
-| convert a local source file                                   | `process/source-conversion.md` + `scripts/convert-source.py`                                         |
-| change, extend, fix, or review this skill repository          | `process/skill-maintenance.md`                                                                       |
-| housekeep this skill                                          | `process/housekeeping.md`                                                                            |
-| heal this skill or fix a named defect in it                   | `process/self-healing.md`                                                                            |
-| work on forge-skill development                               | `process/development.md`                                                                             |
-| split a large work surface across parallel scouts             | `process/parallel-execution.md`                                                                      |
+| Request                                                                               | Route                                                                                                |
+|---------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------|
+| create or forge a skill for a topic                                                   | `process/forge-workflow.md`                                                                          |
+| create a portable, minimal, or spec-conformant skill                                  | `process/forge-workflow.md` - `spec` profile                                                         |
+| package a skill as a Claude Code plugin or marketplace entry                          | `process/forge-workflow.md` - `plugin` profile                                                       |
+| create or forge a skill collection with members                                       | `process/forge-workflow.md` - collection mode                                                        |
+| migrate a skill between layouts                                                       | `process/layout-migration.md`                                                                        |
+| analyze a source for a future skill                                                   | `process/research-gathering.md` + `process/source-conversion.md`                                     |
+| generate a skill from an existing analysis or run state                               | `process/forge-workflow.md` phases 2-4                                                               |
+| update an existing skill with a new source                                            | `process/research-synthesis.md` - proposal only                                                      |
+| audit skill instructions, routing, placeholder consistency, or progressive disclosure | `process/skill-housekeeping.md` - read-only audit                                                    |
+| housekeep, clean, or reorganize a skill or collection                                 | `process/skill-housekeeping.md`                                                                      |
+| optimize, slim, or reduce a named skill's context cost                                | `process/skill-optimization.md`                                                                      |
+| compact or deduplicate a named skill's evals                                          | `process/skill-optimization.md` + `scripts/compact-evals.py`                                         |
+| inventory skills across platform roots or check for drift                             | `process/skill-housekeeping.md` + `audit-skill.py --discover`                                        |
+| repair, heal, fix, or improve a named external skill                                  | `process/skill-healing.md`                                                                           |
+| check a skill against the generation contract                                         | `scripts/validate-skill.py` with the resolved layout profile                                         |
+| audit or repair a skill's question-surface contract                                   | `process/skill-housekeeping.md` or `process/skill-healing.md` + `references/interaction-contract.md` |
+| ask for intake parameters "as JSON" or name a diagnostic mode                         | `process/json-exchange.md`                                                                           |
+| check upstream for this skill                                                         | Run the Skill Update Check above.                                                                    |
+| list all operations or show all capabilities                                          | `process/operations-catalog.md`                                                                      |
+| name a verbose, informational, diagnostic, or timing mode                             | `process/operation-timing.md`                                                                        |
+| inspect or re-render generation templates                                             | `templates/` + `process/skill-template.md`                                                           |
+| convert a local source file                                                           | `process/source-conversion.md` + `scripts/convert-source.py`                                         |
+| change, extend, fix, or review this skill repository                                  | `process/skill-maintenance.md`                                                                       |
+| housekeep this skill                                                                  | `process/housekeeping.md`                                                                            |
+| heal this skill or fix a named defect in it                                           | `process/self-healing.md`                                                                            |
+| work on forge-skill development                                                       | `process/development.md`                                                                             |
+| split a large work surface across parallel scouts                                     | `process/parallel-execution.md`                                                                      |
 
 ## Resource Map
 

@@ -24,11 +24,11 @@ never as a prose-only proceed request and never as a silent apply.
 
 **Delivery channel**
 
-A question is delivered through the host's own question mechanism - a dedicated ask or question
-tool - whenever the host provides one.
+A question is delivered through the host's own question mechanism - a dedicated ask or question tool
+- whenever the host provides one.
 
-A reply that ends by waiting on a choice carries a pending surface, and naming options in reply
-prose is not asking them.
+A reply that ends by waiting on a choice carries a pending surface,
+and naming options in reply prose is not asking them.
 
 A question appends to the tail of the reply in prose where the host offers no question mechanism,
 and may append under the skill's verbose or expanded-reporting mode where the added explanation
@@ -92,8 +92,9 @@ Classify the target's corpus for question-surface coverage.
   missing rule, never the whole contract.
 - **Absent** - no question-surface instruction exists anywhere in the corpus.
 
-Observed transcripts outweigh recorded text: a session trace showing options named in reply prose
-classifies the delivery rule as unrecorded, whatever the corpus claims.
+Observed transcripts outweigh recorded text:
+a session trace showing options named in reply prose classifies the delivery rule as unrecorded,
+whatever the corpus claims.
 
 A skill that never asks questions - a purely mechanical generator,
 a validator wrapper - has no surface to cover and reports `FALSE_POSITIVE`.

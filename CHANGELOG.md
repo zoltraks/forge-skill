@@ -5,16 +5,15 @@
 ### Added
 
 - `references/skill-hygiene.md` - the role-directory placeholder consistency class:
-  prescriptive-hardcode and missing-token-vocabulary detection, sanctioned false-positive
-  shapes, vocabulary-following repair shapes, and a human-approval apply gate.
+  prescriptive-hardcode and missing-token-vocabulary detection, sanctioned false-positive shapes,
+  vocabulary-following repair shapes, and a human-approval apply gate.
 - `process/skill-housekeeping.md` - the placeholder-consistency audit check.
 - `evals/evals.json` - eval 369 locks the placeholder-consistency finding and its exclusions.
 
 ### Changed
 
 - `SKILL.md` - the audit operations row names placeholder consistency.
-- `CHANGELOG.md` - the `[0.4.6]` entry is anchored retroactively, the 0.4.6 set shipped
-  without it.
+- `CHANGELOG.md` - the `[0.4.6]` entry is anchored retroactively, the 0.4.6 set shipped without it.
 
 ## [0.4.6] - 2026-11-13
 
@@ -29,9 +28,9 @@
 ### Changed
 
 - `process/operations-catalog.md`, `process/development.md`, `process/skill-activation.md`,
-  `process/operation-timing.md`, `process/research-synthesis.md`,
-  `references/astra-conventions.md`, `references/evaluation-design.md`,
-  `references/instruction-patterns.md` - alignment with the router and review contracts.
+  `process/operation-timing.md`, `process/research-synthesis.md`, `references/astra-conventions.md`,
+  `references/evaluation-design.md`, `references/instruction-patterns.md` - alignment with the
+  router and review contracts.
 
 ## [0.4.5] - 2026-11-11
 
@@ -42,30 +41,30 @@
 - `references/optimization-patterns.md` - evals.json as a measured load surface,
   five evals finding classes, the evals-compaction restructure pattern,
   and the coverage-set verification rule.
-- `process/skill-optimization.md` - single-surface scope directives, an evals-scoped run
-  measured by `compact-evals.py` instead of the load profile.
+- `process/skill-optimization.md` - single-surface scope directives,
+  an evals-scoped run measured by `compact-evals.py` instead of the load profile.
 - `references/skill-hygiene.md` - an evals-suite-compaction apply gate (human approval always).
 - `tests/test_compact_evals.py` - unit coverage including failing fixtures.
 - `evals/evals.json` - evals 364 and 365 lock the scoped run and the schema-preserving rewrite.
 
 ### Changed
 
-- `evals/evals.json` - compacted per the new pattern: prompt-duplicate entries merged
-  (355 into 1, 20 into 19, 350 into 27), one style-drifting expectation normalized,
+- `evals/evals.json` - compacted per the new pattern: prompt-duplicate entries merged (355 into 1,
+  20 into 19, 350 into 27), one style-drifting expectation normalized,
   every behavioral surface retained.
 - `references/optimization-patterns.md`, `evals/evals.json` - session-review refinements:
-  merge unions cover expected-output facets, the rewrite preserves the file's own JSON
-  indent convention, `est_savings_bytes` is documented as an upper bound,
+  merge unions cover expected-output facets,
+  the rewrite preserves the file's own JSON indent convention,
+  `est_savings_bytes` is documented as an upper bound,
   and eval 364 locks the plan-stage ask surface.
-- Rule-file Purpose blocks - blank `>` lines normalized between blockquote rows
-  across the corpus.
-- `SKILL.md`, `scripts/README.md`, `process/README.md`, `evals/README.md` - registration
-  and coverage lines for the new capability.
-- `AGENTS.md`, `docs/CONTRIBUTING.md` - the commit-message convention now records the full
-  shape rules: repository-convention matching from `git log`, no type prefixes, no
-  trailing period on a single-line subject, no AI attribution or trailers, and no
-  trailing newline, with a blank line reserved for separating a subject from a real body
-  paragraph.
+- Rule-file Purpose blocks - blank `>` lines normalized between blockquote rows across the corpus.
+- `SKILL.md`, `scripts/README.md`, `process/README.md`,
+  `evals/README.md` - registration and coverage lines for the new capability.
+- `AGENTS.md`, `docs/CONTRIBUTING.md` - the commit-message convention now records the full shape
+  rules: repository-convention matching from `git log`, no type prefixes,
+  no trailing period on a single-line subject, no AI attribution or trailers,
+  and no trailing newline, with a blank line reserved for separating a subject from a
+  real body paragraph.
 
 ## [0.4.4] - 2026-11-11
 

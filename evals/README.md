@@ -18,8 +18,8 @@ gates, interaction modes.
 
 `skill_name` must match the `SKILL.md` frontmatter `name`.
 
-Each eval carries a unique integer `id`,
-a `prompt`, an `expected_output` description, and an `expectations` list of observable checks.
+Each eval carries a unique integer `id`, a `prompt`, an `expected_output` description,
+and an `expectations` list of observable checks.
 
 ## Coverage
 

@@ -17,8 +17,9 @@ Use the review below when designing a new skill, auditing an existing one, or ve
 
 For each affected operation, trace the route from the request to verification.
 Record the request, selected procedure, phase, required file, and any condition that activates it.
-Follow the actual route against the proposed or current tree. Record missing links and conflicting
-requirements with their file locations. Treat an operation as unverified if its trace is incomplete.
+Follow the actual route against the proposed or current tree.
+Record missing links and conflicting requirements with their file locations.
+Treat an operation as unverified if its trace is incomplete.
 
 | Check             | Pass condition                                                                                                                                        |
 |-------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------|

@@ -29,9 +29,9 @@ and a general cleanup, drift, or deduplication request routes to `process/skill-
 Classify the target's layout per the table in `process/skill-housekeeping.md` - collection,
 astra member, spec skill, plugin package, or foreign - before anything else.
 
-A request naming a single surface - "only the evals", "just the description" -
-scopes the whole run to that surface: measurement, findings, and mutations stay inside it
-and every other surface reports out of scope.
+A request naming a single surface - "only the evals",
+"just the description" - scopes the whole run to that surface: measurement, findings,
+and mutations stay inside it and every other surface reports out of scope.
 
 A foreign target receives a proposal report only, never a mutation.
 
@@ -71,8 +71,8 @@ Record any request-carried directives - "keep the description under 500 chars",
 Run `python3 <skill-root>/scripts/audit-skill.py --load-profile <target>` and
 `python3 <skill-root>/scripts/validate-skill.py --profile <detected>`.
 
-When the evals surface is in scope, run
-`python3 <skill-root>/scripts/compact-evals.py <target>` as well.
+When the evals surface is in scope, run `python3 <skill-root>/scripts/compact-evals.py <target>`
+as well.
 
 Record the baseline surfaces the profile reports: `description_chars`, router bytes and lines,
 per- `## ` section bytes, per-directory totals, and index presence,
@@ -82,16 +82,16 @@ and the compaction candidates instead of the load profile.
 
 ### 3. Diagnose
 
-For router or procedure changes, record the affected phase and its prerequisites using
-the Operation Review in `references/instruction-patterns.md`.
+For router or procedure changes, record the affected phase and its prerequisites using the Operation
+Review in `references/instruction-patterns.md`.
 
 Load `references/optimization-patterns.md` - it defines the load-surface model, the finding classes,
 the restructure patterns, and the layout variants.
 
 Classify every surfaced issue by finding class,
 and assign each a confidence per the matrix in `references/skill-hygiene.md`.
-The evals finding classes apply when the evals surface is in scope -
-entry merges and suite compaction always take human approval per the apply-gate table.
+The evals finding classes apply when the evals surface is in scope - entry merges and suite
+compaction always take human approval per the apply-gate table.
 
 Structure the target's own contract mandates is not a finding - recorded variance resolves
 `FALSE_POSITIVE` the same way it does in housekeeping.
@@ -102,8 +102,8 @@ Produce the dry-run report: every finding, its class and confidence, the pattern
 the gate tier it requires, and the estimated byte delta per surface.
 
 Present the plan per the interaction mode.
-The plan closes by asking the apply scope through the host's question mechanism -
-which findings or targets to apply - never by naming the options in reply prose alone.
+The plan closes by asking the apply scope through the host's question mechanism - which findings or
+targets to apply - never by naming the options in reply prose alone.
 A bare "audit" or "check" phrasing ends here - no mutation is proposed or applied without
 the plan's approval.
 

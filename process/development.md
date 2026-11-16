@@ -46,5 +46,5 @@ maintenance path, and the flag alone never routes to the session-history gather.
   while "improve forge-skill" gathers lessons.
 - An `improvement` flag on the request arms the working mode above - it never triggers the
   session-review gather on its own.
-- Timing follows `process/operation-timing.md` - the local readiness check is the operation the readiness
-  report's closing line times.
+- Timing follows `process/operation-timing.md` - the local readiness check is the operation the
+  readiness report's closing line times.

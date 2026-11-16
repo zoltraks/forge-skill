@@ -138,5 +138,5 @@ Write the response in the language of the request.
 
 Enable mode is the standby state. It precedes operation mode and maintenance mode.
 
-A task-bearing request that follows enters operation mode or maintenance mode per the mode rules in
-`SKILL.md`.
+A task-bearing request that follows enters operation mode or maintenance mode per the mode
+rules in `SKILL.md`.

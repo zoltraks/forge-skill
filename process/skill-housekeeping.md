@@ -91,15 +91,16 @@ token estimates, and copy relationships.
 
 ### 3. Audit
 
-Load `references/skill-hygiene.md` for finding classes and
-`references/instruction-patterns.md` for the Operation Review.
+Load `references/skill-hygiene.md` for finding classes and `references/instruction-patterns.md` for
+the Operation Review.
 Trace the affected routes, report any sampled scope, and include evidence for each finding.
 
 - Record portable conformance, Forge profile validation, and the owner's validator separately.
   Apply the collection checks below to collection indexes. Apply the resolved profile to members.
-  Preserve raw diagnostics. Before proposing a repair, check whether the owner or collection
-  records an exception. If the applicable contract is unclear, propose resolving ownership or
-  documenting the variance instead of renaming files or migrating a schema on tool output alone.
+  Preserve raw diagnostics. Before proposing a repair,
+  check whether the owner or collection records an exception. If the applicable contract is unclear,
+  propose resolving ownership or documenting the variance instead of renaming files or migrating a
+  schema on tool output alone.
 - Mechanical findings come from the audit script: broken references, orphans, drift verdicts,
   token overruns, operations-surface absence.
   Known false-positive classes - workspace-direction references, external-root references,
@@ -111,15 +112,15 @@ Trace the affected routes, report any sampled scope, and include evidence for ea
   or a resolved collection contract classifies `FALSE_POSITIVE`, unrecorded divergence is a finding.
 - Interaction-contract findings - a skill missing or partially carrying question-surface rules -
   load `references/interaction-contract.md` for the detection classes and per-layout repair shapes.
-- Placeholder-consistency findings - prescriptive prose naming a concrete directory path where
-  the skill records naming-convention variance - classify per `references/skill-hygiene.md`.
+- Placeholder-consistency findings - prescriptive prose naming a concrete directory path where the
+  skill records naming-convention variance - classify per `references/skill-hygiene.md`.
 - Classify every finding `HIGH`, `MEDIUM`, or `FALSE_POSITIVE` per the confidence matrix.
 
 ### 4. Plan
 
-Produce the dry-run report with one row per repair. Separate confirmed defects, optional
-improvements, and tool diagnostics resolved as documented variance. Include each reviewed target
-even if it has no confirmed defect.
+Produce the dry-run report with one row per repair. Separate confirmed defects,
+optional improvements, and tool diagnostics resolved as documented variance.
+Include each reviewed target even if it has no confirmed defect.
 
 | Proposal field | Required detail                                                                        |
 |----------------|----------------------------------------------------------------------------------------|

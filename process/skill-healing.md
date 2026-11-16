@@ -63,8 +63,8 @@ and the named defect or regression.
 Use the Operation Review in `references/instruction-patterns.md` for the affected path.
 Capture the original route, applicable reads, and observed failure before proposing a patch.
 
-Use structured failure tags - "missed-trigger", "contradiction",
-"stale- reference", "prose-question" - not regex heuristics over prose.
+Use structured failure tags - "missed-trigger", "contradiction", "stale- reference",
+"prose-question" - not regex heuristics over prose.
 
 ### 2. Patch
 

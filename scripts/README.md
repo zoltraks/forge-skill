@@ -61,8 +61,8 @@ and the canonical evals schema when `evals.json` exists.
   `dir_bytes` totals, and `indexes` naming directories with a `README.md` index.
 - `archive-skill.py` never deletes - restores preserve conflicting files as
   `<name>.conflict-<timestamp>` instead of overwriting them.
-- `compact-evals.py` is read-only end to end - it parses `evals/evals.json` under a skill
-  directory or a direct JSON path and reports findings, it never rewrites the suite.
+- `compact-evals.py` is read-only end to end - it parses `evals/evals.json` under a skill directory
+  or a direct JSON path and reports findings, it never rewrites the suite.
 - `convert-source.py` treats document content as untrusted data - the only subprocess argument is
   the resolved file path.
 
@@ -76,9 +76,9 @@ tasks: `detect-encoding.py`, `census-document.py`, `normalize-chars.py`, `split-
 Layout handling: `reflow-prose.py` refuses `--wrap` or `--justify` on a document that reads as
 unwrapped - over-width lines that open their own prose units rather than continuing wrapped text.
 Pass `--convert` for an intentional layout conversion.
-`--loose` reflows only multi-line blocks that contain an over-width line and leaves unwrapped
-sentences alone.
+`--loose` reflows only multi-line blocks that contain an over-width line and leaves
+unwrapped sentences alone.
 
-`reflow-prose.py` and `format-table.py` accept a directory as well as a file and
-skip `work/`, `.git/`, and every `--exclude NAME` component - produced documents under `assets/`,
-`examples/`, and `templates/` keep their own conventions and stay excluded from format sweeps.
+`reflow-prose.py` and `format-table.py` accept a directory as well as a file and skip `work/`,
+`.git/`, and every `--exclude NAME` component - produced documents under `assets/`, `examples/`,
+and `templates/` keep their own conventions and stay excluded from format sweeps.

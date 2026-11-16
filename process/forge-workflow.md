@@ -148,8 +148,8 @@ Checkpoint: the design summary resolves per the interaction mode.
    renderer does not do.
 3. Trace the staged routes against the architecture review. Correct missing prerequisites,
    unresolved conditions, and broken paths before delivery.
-   Run available behavioral cases per `references/evaluation-design.md`. Record skipped cases
-   and report static trace results separately from model replay.
+   Run available behavioral cases per `references/evaluation-design.md`.
+   Record skipped cases and report static trace results separately from model replay.
 4. Write the staged tree to the approved target directory.
    An existing target needs its own approval, or is skipped in fully autonomous mode.
 
