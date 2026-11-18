@@ -24,8 +24,8 @@ never as a prose-only proceed request and never as a silent apply.
 
 **Delivery channel**
 
-A question is delivered through the host's own question mechanism - a dedicated ask or question tool
-- whenever the host provides one.
+A question is delivered through the host's own question mechanism (a dedicated ask or question tool)
+whenever the host provides one.
 
 A reply that ends by waiting on a choice carries a pending surface,
 and naming options in reply prose is not asking them.

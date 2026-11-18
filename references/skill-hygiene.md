@@ -129,9 +129,8 @@ and the human classification stays the same:
 ### Role-Directory Placeholders
 
 A placeholder inconsistency exists when a skill records that a directory role's physical name varies
-- through a naming-convention section, resolved-directory phrasing, a `<role>` token vocabulary,
-
-or default-mapping qualifiers - and prescriptive prose elsewhere names one concrete path for that
+(through a naming-convention section, resolved-directory phrasing, a `<role>` token vocabulary,
+or default-mapping qualifiers) and prescriptive prose elsewhere names one concrete path for that
 role as if it were fixed.
 
 Detection classes:
