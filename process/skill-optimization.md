@@ -74,6 +74,10 @@ Run `python3 <skill-root>/scripts/audit-skill.py --load-profile <target>` and
 When the evals surface is in scope, run `python3 <skill-root>/scripts/compact-evals.py <target>`
 as well.
 
+When the run covers resource documents, also run
+`python3 <skill-root>/scripts/check-contents.py <target>` - its FAIL lines evidence stale or wrongly
+shaped Contents anchors. Absent maps surface in diagnosis as `missing-section-map` findings.
+
 Record the baseline surfaces the profile reports: `description_chars`, router bytes and lines,
 per- `## ` section bytes, per-directory totals, and index presence,
 plus the baseline validation verdict.

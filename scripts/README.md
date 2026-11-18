@@ -20,9 +20,13 @@ The tools are self-contained single files, standard library only.
 | `audit-skill.py`      | read-only    | Inventories skills and collections, `--discover` scans platform roots, `--load-profile` reports per-surface load metrics |
 | `archive-skill.py`    | staged-write | Snapshots, lists, and restores archives, dry-run until `--apply`                                                         |
 | `compact-evals.py`    | read-only    | Reports evals.json compaction candidates - duplicate prompts, repeated checks, savings estimates                         |
+| `check-contents.py`   | read-only*   | Verifies `## Contents` line anchors against real headings, `--fix` re-anchors eligible tables                            |
 
 The `check-update.py` footnote: it runs `git fetch`,
 which writes remote-tracking refs under `.git` but never touches the working tree.
+
+The `check-contents.py` footnote: `--fix` rewrites Line cells in place - opt-in only,
+and `format-table.py` restores column alignment afterwards.
 
 `validate-skill.py` takes `--profile astra|spec` - `astra` (the default)
 enforces the full member contract, `spec` enforces only the portable specification surface:

@@ -48,25 +48,31 @@ The token budgets in `references/skill-hygiene.md` set the targets - ~100 tokens
 For the evals surface, `scripts/compact-evals.py <target>` reports `entries`, `expectations`,
 `bytes`, the candidate findings below, and an `est_savings_bytes` estimate.
 
+For Contents anchors, `scripts/check-contents.py <target>` reports every table whose stated line
+numbers drifted from the real `## ` headings - its FAIL lines are `stale-section-map` evidence,
+and `--fix` re-anchors only tables whose rows map one-to-one onto the headings.
+
 Baselines are recorded before diagnosis - the report's byte deltas compare against them.
 
 ## Finding Classes
 
-| Class                   | Signal                                                        | Default confidence |
-|-------------------------|---------------------------------------------------------------|--------------------|
-| `description-overrun`   | `description` over ~700 chars, or over the 1024-char limit    | `HIGH`             |
-| `catalog-duplication`   | Per-file resource listings in `SKILL.md` duplicating indexes  | `HIGH`             |
-| `missing-index`         | Resource directory without a `README.md` index                | `HIGH` (astra)     |
-| `unconditional-load`    | Instructions that bulk-read directories or unnamed files      | `MEDIUM`           |
-| `trigger-bloat`         | Exhaustive trigger-phrase catalogs in the router              | `HIGH`             |
-| `contents-overhead`     | Line-numbered Contents, or Contents on a file under 300 lines | `HIGH`             |
-| `inline-detail`         | Large detail blocks in the router that belong in a resource   | `MEDIUM`           |
-| `monolith-reference`    | Reference over ~10 KB with no section-level load note         | `MEDIUM`           |
-| `eval-prompt-duplicate` | Two entries carrying identical prompts                        | `HIGH`             |
-| `eval-overlap`          | Prompt pair differing only in phrasing or a mode flag         | `MEDIUM`           |
-| `eval-expectation-dup`  | One check repeated inside an entry                            | `HIGH` / `MEDIUM`  |
-| `eval-unobservable`     | Check not observable from the reply or run output             | `MEDIUM`           |
-| `eval-mechanical`       | Check a validator or unit test already guarantees             | `MEDIUM`           |
+| Class                   | Signal                                                                   | Default confidence |
+|-------------------------|--------------------------------------------------------------------------|--------------------|
+| `description-overrun`   | `description` over ~700 chars, or over the 1024-char limit               | `HIGH`             |
+| `catalog-duplication`   | Per-file resource listings in `SKILL.md` duplicating indexes             | `HIGH`             |
+| `missing-index`         | Resource directory without a `README.md` index                           | `HIGH` (astra)     |
+| `unconditional-load`    | Instructions that bulk-read directories or unnamed files                 | `MEDIUM`           |
+| `trigger-bloat`         | Exhaustive trigger-phrase catalogs in the router                         | `HIGH`             |
+| `contents-overhead`     | Contents table on a file under 300 lines                                 | `HIGH`             |
+| `missing-section-map`   | File over 300 lines with several `## ` sections and no `## Contents` map | `MEDIUM`           |
+| `stale-section-map`     | A `## Contents` map's line anchors drifted from the real `## ` headings  | `HIGH`             |
+| `inline-detail`         | Large detail blocks in the router that belong in a resource              | `MEDIUM`           |
+| `monolith-reference`    | Reference over ~10 KB with no section-level load note                    | `MEDIUM`           |
+| `eval-prompt-duplicate` | Two entries carrying identical prompts                                   | `HIGH`             |
+| `eval-overlap`          | Prompt pair differing only in phrasing or a mode flag                    | `MEDIUM`           |
+| `eval-expectation-dup`  | One check repeated inside an entry                                       | `HIGH` / `MEDIUM`  |
+| `eval-unobservable`     | Check not observable from the reply or run output                        | `MEDIUM`           |
+| `eval-mechanical`       | Check a validator or unit test already guarantees                        | `MEDIUM`           |
 
 `eval-expectation-dup` classifies `HIGH` verbatim and `MEDIUM` near-verbatim -
 `scripts/compact-evals.py` reports both shapes,
@@ -102,8 +108,15 @@ roster or a spec router's workflow table is the contract, not bloat.
   removed phrase must leave its routing family covered.
 - **Trigger compression** - keyword lists compress to one line per family plus the near-miss list.
   Scope-match wording carries the coverage.
-- **Contents rule** - drop Contents tables from files under 300 lines and drop line numbers from any
-  that remain, per the target's own style rules.
+- **Contents threshold** - files under 300 lines carry no Contents table. Drop any that exist,
+  per the target's own style rules.
+- **Section-map retrofit** - a file over 300 lines gains a `## Contents` map placed directly under
+  its front matter: one row per `## ` section carrying the heading's line number and a `Read when`
+  trigger - `Always -` for sections every task reads, `When ...` for task-scoped sections,
+  `Reference -` for lookup material - closing with the instruction to read only the sections whose
+  trigger matches the task.
+  `scripts/check-contents.py --fix` re-anchors one-to-one maps mechanically. Grouped, selective,
+  or wrongly shaped tables are corrected by hand.
 - **Inline-detail extraction** - detail blocks over a few lines move from the router into a
   `process/` or `references/` file the route names on demand.
 - **Section-level reads** - references over ~10 KB gain a load note directing readers to grep
@@ -150,7 +163,8 @@ A run is verified when:
 
 - Every routed path and registered resource still resolves - no operation row, procedure,
   or referenced file was lost.
-- Every `## ` heading an index or Contents anchors still exists.
+- Every `## ` heading an index or Contents anchors still exists - `scripts/check-contents.py`
+  verifies the line anchors mechanically.
 - The target's own validation suite and `scripts/validate-skill.py --profile
   <detected>` pass as before, or better.
 - The byte delta per surface is reported against the recorded baseline - description, `SKILL.md`,

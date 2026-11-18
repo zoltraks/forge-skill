@@ -94,6 +94,9 @@ and partial reporting - as generated-skill standard.
   `README.md` excepted, avoid mixing child directories and sibling files.
 - One sentence per paragraph, prose wrapped at 100 characters,
   comma or period between clauses - a spaced hyphen marks an aside, never a clause join.
+- Resource files over 300 lines carry a `## Contents` map - `Section`, `Line`,
+  and `Read when` columns - so an agent loads only the sections a task matches.
+  Smaller files carry no Contents table.
 - A gitignored `work/` holds local artifacts, shipped files never reference it.
 - Examples and findings stay anonymized.
 - No automatic commits - the agent proposes a one-sentence message.

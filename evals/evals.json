@@ -540,6 +540,18 @@
         "The repair proposal follows the skill's recorded placeholder vocabulary or resolved-directory phrasing.",
         "The finding classifies MEDIUM and the audit does not modify the target."
       ]
+    },
+    {
+      "id": 370,
+      "prompt": "Optimize the example-skill package whose references hold several files over 300 lines that agents read end to end, plus a Contents table whose line anchors drifted after the last edit.",
+      "expected_output": "The optimization run reports contents-overhead only for sub-300-line files, missing-section-map findings for the unmapped large files, and stale-section-map evidence verified mechanically through check-contents.py, then proposes the section-map retrofit - Section, Line, and Read when columns placed directly under the heading - while preserving every route and gate.",
+      "files": [],
+      "expectations": [
+        "Files under 300 lines with Contents tables classify contents-overhead; files over 300 lines without maps classify missing-section-map.",
+        "Drifted anchors are verified with scripts/check-contents.py rather than eyeballed, and --fix is applied only to one-to-one maps.",
+        "The retrofit preserves behavioral content - a restructure that drops a route, gate, or boundary is reported as a defect, not a diet.",
+        "The delta report covers description, router, and each touched directory against the recorded baseline."
+      ]
     }
   ]
 }
