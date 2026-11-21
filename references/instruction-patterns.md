@@ -13,6 +13,9 @@ not what to produce for one instance.
 
 Use the review below when designing a new skill, auditing an existing one, or verifying a patch.
 
+Read the sections the task needs - grep the `## ` heading
+for `Pattern Catalog` or `Context Economy`.
+
 ## Operation Review
 
 For each affected operation, trace the route from the request to verification.
@@ -96,7 +99,8 @@ conflicting instructions and load failures cost more than the split gains.
 
 Distinguish capability skills (compensating for what the model cannot do reliably - they deprecate
 as models improve) from preference skills (encoding workflows and institutional knowledge - durable
-value). Ground generation in the durable kind.
+value).
+Ground generation in the durable kind.
 
 In a crowded skill set, namespace names by domain and put negative constraints in the description
 ("do NOT use for X") so selection stays precise.

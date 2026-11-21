@@ -13,6 +13,20 @@ The procedures cite these tables, they do not restate them.
 
 Load it whenever a housekeeping or healing run reaches the audit, plan, or apply stage.
 
+## Contents
+
+| Section                 | What it covers                                    |
+|-------------------------|---------------------------------------------------|
+| Behavioral Preservation | The prime rule - instruction, never behavior      |
+| Lifecycle States        | The five states an inventoried skill carries      |
+| Drift Classes           | Duplicate, stale, collision, and divergence kinds |
+| Consistency Classes     | Contradictions, ownership, false-positive classes |
+| Gap Classes             | Missing content, shared-surface drift, variance   |
+| Deduplication Passes    | Exact, ownership, and semantic passes             |
+| Token Budgets           | Per-layer budgets and description guidance        |
+| Confidence Matrix       | Confidence tiers and the apply-gate table         |
+| Safety Rules            | Dry-run, archive, verify, and audit-log rules     |
+
 ## Behavioral Preservation
 
 The prime rule overrides every other rule in this file:
@@ -160,6 +174,9 @@ boundary needs human confirmation.
 A gap is information the skill should provide but does not:
 
 - Referenced scripts, references, or templates that do not exist.
+- Phantom cross-references - a pointer into a directory that does not exist under the target root,
+  which escapes known-directory checks that test only a reference's first segment:
+  reference-integrity review resolves the named file itself, never only its root.
 - Workflow branches with no instructions.
 - Trigger conditions with no corresponding action.
 - Inputs the skill assumes but never documents.
@@ -174,6 +191,10 @@ A gap is information the skill should provide but does not:
   menu shape, cancel class, multi-answer exclusivity, resume. Detection signals,
   the canonical vocabulary, and the per-layout repair shapes live in
   `references/interaction-contract.md`.
+- Validation-suite coverage gaps (`suite-coverage-gap`, `MEDIUM`) - a validator's manifest or
+  directory exclusions silently skip shipped files, so drift in the uncovered corpus escapes the
+  suite - exclusions can be deliberate, and the fix widens the validator's coverage list,
+  never trims the corpus to match it.
 
 A gap is reported as a gap.
 Missing domain content is named, never invented.
@@ -186,6 +207,10 @@ A sibling-reference violation is a consistency finding:
 a member file that names a sibling skill or carries a `../<sibling>` path in an actionable
 instruction classifies `HIGH` - members are standalone packages and cross-member composition belongs
 to collection documents only.
+
+A file the collection's shared contract ships to every member may carry a sibling-shaped pointer -
+a member path named as the canonical example - and when a generic rewording exists in the contract
+or the member records the shape, it classifies `FALSE_POSITIVE`, not a violation.
 
 ### Recorded Variance
 
@@ -243,6 +268,14 @@ backed by `references/optimization-patterns.md` - this table stays the budget au
 | `SKILL.md` body                  | Under 500 lines, ~5,000 tokens | Split into router plus `references/` |
 | References                       | Loaded on demand               | Conditional pointers only            |
 
+The ~100-token line budgets the metadata tier as a whole - `name`, `description`,
+and the harness envelope - while the ~600-character description ceiling in
+`references/optimization-patterns.md` is the diet ceiling inside it,
+and the `description-overrun` threshold marks the violation bound above.
+
+A description in the corridor between the diet ceiling and the overrun bound still exceeds the
+metadata tier - the when-not leg and the compression apply together on it, never as alternatives.
+
 The description is routing logic, not prose marketing: it answers what the skill does,
 when to use it, and when not to use it.
 Explicit negative constraints are the strongest fix for trigger misfires.
@@ -282,6 +315,11 @@ Every finding carries a confidence class that gates its resolution:
 | Role-directory placeholder repair       | Never                        | Always                       |
 | Evals suite compaction                  | Never                        | Always                       |
 | Behavioral change, even framed as a fix | Never                        | Always, plus replay evidence |
+| Load-note or section-map insertion      | Yes, after snapshot          | No                           |
+
+The convention test is in-repo precedent - an identical note or map shape already shipped in the
+target's own files scores as mechanical-confidence evidence, and without a precedent the insertion
+drops back to human review.
 
 ## Safety Rules
 

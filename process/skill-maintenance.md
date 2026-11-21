@@ -26,7 +26,8 @@ A bare activation request has no target and takes enable mode.
 For every other request the target decides the mode, not the trigger phrase.
 
 "Work on forge-skill" phrasing signals the start of adjustment, extension,
-or fixing of the skill's documents. Expect the following requests in the same session
+or fixing of the skill's documents.
+Expect the following requests in the same session
 to stay in this mode.
 
 A request to create or analyze something outside this repository follows the Operations table
@@ -84,6 +85,7 @@ python3 scripts/render-templates.py --self-test
 git diff --check
 ```
 
-Do not claim validation that did not run. Report what passed and what was skipped.
+Do not claim validation that did not run.
+Report what passed and what was skipped.
 
 Never commit automatically - propose a one-sentence commit message per `AGENTS.md`.

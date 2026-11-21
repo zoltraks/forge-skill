@@ -1,16 +1,15 @@
 ---
 name: forge-skill
 description: >-
-  Skill factory for creating Agent Skills and governed lifecycle manager for
-  existing ones. Researches a topic and generates skill document sets in the
-  astra-skills member layout, the spec-conformant Agent Skills layout, or
-  Claude Code plugin packaging, and migrates skills between layouts. Converts
-  sources such as PDF, EPUB, DOCX, and HTML through an approved local
-  converter. Generates multi-member collections, and housekeeps, audits, and
-  repairs existing skills and collections under evidence-gated rules. Use to
-  create a skill, build one from documents, analyze a source, package a
-  plugin, migrate layouts, audit or heal a skill or collection, or maintain
-  this skill on "work on forge-skill".
+  Skill factory for Agent Skills and lifecycle manager for existing ones.
+  Researches a topic and generates skills in the astra-skills member,
+  spec-conformant, or Claude Code plugin layouts, including multi-member
+  collections, converts PDF, EPUB, DOCX, and HTML sources via approved
+  local conversion, migrates skills between layouts, and housekeeps,
+  audits, and repairs skills and collections under evidence-gated rules.
+  Use to create, analyze, package, migrate, audit, or heal a skill or
+  collection, or on "work on forge-skill". Not for prose documents, code
+  audits, or repository preparation - sibling scope.
 license: MIT
 compatibility: >-
   Designed for agent coding environments with file system access (Claude Code,
@@ -19,7 +18,7 @@ compatibility: >-
   required for local sources, remote fetching, cloning, and package
   installation require explicit approval.
 metadata:
-  version: "0.5.0"
+  version: "0.5.1"
   author: Filip Golewski
 ---
 
@@ -56,7 +55,8 @@ You keep mechanical work in scripts and judgment in the rule corpus.
 | Use improvement mode | Apply improvements surfaced by the work through the owning skill's maintenance procedure. A separate session-review request starts [session review](process/session-review.md). |
 | Use verbose mode     | Follow [timing and reporting](process/operation-timing.md) and expose pending questions through [JSON exchange](process/json-exchange.md).                                      |
 
-Read the selected procedure before acting. At each phase, read every file required for that phase,
+Read the selected procedure before acting.
+At each phase, read every file required for that phase,
 including conditional files once their conditions apply.
 Use a directory index when you need to discover a path.
 Defer later-phase material until that phase begins.

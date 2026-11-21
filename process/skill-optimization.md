@@ -15,6 +15,8 @@ Follow it for requests like "optimize <skill>", "slim <skill>", "reduce
 <skill>'s context cost", "make <skill> lazy-load",
 or a scoped request like "compact <skill>'s evals" or "optimize <skill>'s evals.json".
 
+Read the sections the task needs - grep the `## ` heading for `Procedure` or `Collection Targets`.
+
 ## When This Applies
 
 The target is a named directory carrying a `SKILL.md`.
@@ -76,13 +78,28 @@ as well.
 
 When the run covers resource documents, also run
 `python3 <skill-root>/scripts/check-contents.py <target>` - its FAIL lines evidence stale or wrongly
-shaped Contents anchors. Absent maps surface in diagnosis as `missing-section-map` findings.
+shaped Contents anchors, and its NOTE lines mark name-only maps the convention legitimately carries.
+
+The load profile's `section_maps` report marks each long resource file's map state - `none`
+entries surface in diagnosis as `missing-section-map` findings.
 
 Record the baseline surfaces the profile reports: `description_chars`, router bytes and lines,
 per- `## ` section bytes, per-directory totals, and index presence,
 plus the baseline validation verdict.
 An evals-scoped run records `entries`, `expectations`, `bytes`,
 and the compaction candidates instead of the load profile.
+
+Record each surface's estimated tokens alongside the byte counts at roughly four characters per
+token - the budgets in `references/skill-hygiene.md` are stated in tokens while the profile reports
+bytes.
+
+Derive every routed operation's required file set - the routed procedure plus the resources it and
+the files it names call for - and record each route's load set in the ledger, where diagnosis checks
+the sets for completeness and over-breadth as `load-set-gap` findings and the verify stage
+re-resolves them.
+
+When the host exposes per-run load evidence, record the observed loaded-file set in `state.json` -
+those ledger records are the only telemetry the `hot-resource` and `cold-resource` classes gate on.
 
 ### 3. Diagnose
 
@@ -103,7 +120,7 @@ Structure the target's own contract mandates is not a finding - recorded varianc
 ### 4. Plan
 
 Produce the dry-run report: every finding, its class and confidence, the pattern that resolves it,
-the gate tier it requires, and the estimated byte delta per surface.
+the gate tier it requires, and the estimated byte and token delta per surface.
 
 Present the plan per the interaction mode.
 The plan closes by asking the apply scope through the host's question mechanism - which findings or
@@ -122,20 +139,29 @@ On approval, apply only the approved items, and only through this order:
 3. Re-validate before the next mutation - the file may have changed since the diagnosis.
 
 Removals are archived, never deleted.
+A verbatim-vendored file never takes a local patch - its internal drift findings report as
+`vendored-drift`, and the fix lands upstream and re-syncs into the member.
 
 ### 6. Verify
 
 Re-run `--load-profile` and both validators on the mutated tree.
 
+Attribute battery findings only after diffing them against the same checks run before the first
+mutation - a validator or editorial-battery FAIL that existed pre-edit is baseline state,
+reported separately, never a defect this run introduced.
+
 Confirm the verification contract of `references/optimization-patterns.md` - every routed path
-resolves, every registered resource stays indexed, and no operation row, gate, or boundary was lost.
+resolves through the router or an index it names, every registered resource stays indexed,
+and no operation row, gate, or boundary was lost.
 Re-trace the affected phases and verify that each prerequisite remains reachable before use.
-Report behavioral evidence and estimated byte savings separately.
+Re-resolve each affected route's load set against the mutated tree - every routed operation still
+reaches its required files, and no route gained an unmediated hop.
+Report behavioral evidence and estimated byte and token savings separately.
 
 ### 7. Report
 
-Close with the delta report: before and after bytes for the description, the router,
-and each touched directory, findings applied and skipped with reasons,
+Close with the delta report: before and after bytes and estimated tokens for the description,
+the router, and each touched directory, findings applied and skipped with reasons,
 snapshot identifiers and restore paths, validation results, and the `Decisions:` recap.
 
 ## Collection Targets
@@ -143,6 +169,11 @@ snapshot identifiers and restore paths, validation results, and the `Decisions:`
 Per-member findings produce proposals inside each member's own repository,
 under the member's own governing documents - the collection never patches a member checkout
 on its own authority.
+
+Shared-skeleton files inside a member - the contract-mandated procedure and contract files - are
+marked out of apply scope before findings classify: the collection's member contract and its
+member-owned-areas list gate whether even a mechanical note on them is drift,
+so they stay proposals to the collection.
 
 Collection-index findings mutate the root files only.
 

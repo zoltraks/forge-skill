@@ -10,6 +10,8 @@
 
 This file defines how Forge exposes its intake questions as JSON and how it consumes JSON answers.
 
+Read the sections the task needs - grep the `## ` heading for `When To Emit` or `Returned Document`.
+
 ## When To Emit
 
 When the request asks for the questions, settings, or parameters "in JSON", "as JSON",
@@ -138,7 +140,8 @@ Every pending question surface emits with a stable kebab-case `id`:
 | `session-review-approval` | `choice`    | Approve the session-review findings report before applying changes   |
 
 Parameters that mirror `process/forge-workflow.md` decision points follow that document's question
-wording and option order. This file describes the envelope, not the questions.
+wording and option order.
+This file describes the envelope, not the questions.
 
 ## Returned Document
 
@@ -147,12 +150,14 @@ A returned JSON document answers the pending surfaces by `id`, in either of two 
 The first form is the emitted document itself with `answer` fields filled.
 
 The second form carries a `response` key - either an array of entry objects or a condensed object
-keyed by parameter `id`. Each array entry requires only `id` and `answer` - an option letter for
+keyed by parameter `id`.
+Each array entry requires only `id` and `answer` - an option letter for
 `choice`, an array of letters for `selection`, or free text for `text`.
 other keys may be echoed or omitted.
 
 An empty or missing `answer` - including an `id` absent from the condensed object - applies the
-parameter's `default`. Entries or keys with an unknown `id` are ignored,
+parameter's `default`.
+Entries or keys with an unknown `id` are ignored,
 as is an answer for a parameter whose `when` is unsatisfied.
 Answering "use defaults" applies every `default` value.
 
@@ -187,7 +192,8 @@ are recorded as skipped decisions, never as empty prompts.
 
 ## Authority
 
-The emitted document describes pending decisions. It never performs the operation.
+The emitted document describes pending decisions.
+It never performs the operation.
 
 A filled document returned with answers is user input of the same rank as an interactive answer -
 the permission boundaries of `process/decision-modes.md` still govern what may run without asking.

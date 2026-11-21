@@ -8,8 +8,11 @@
 > **Key items:** astra, spec, and plugin contracts, template map, fill rules, compatibility matrices
 
 This file defines the artifact Forge produces per layout profile - the profiles and selection rules
-live in `references/layout-profiles.md`. The templates themselves live in `templates/`,
+live in `references/layout-profiles.md`.
+The templates themselves live in `templates/`,
 the canonical template-to-path map is `templates/README.md`.
+
+Read the sections the task needs - grep the `## ` heading for `Fill Rules` or `Render Discipline`.
 
 ## Astra Profile - The Member Contract
 

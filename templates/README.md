@@ -7,7 +7,8 @@
 > **Key items:** template sets, placeholder vocabulary, render contract
 
 Templates render through `scripts/render-templates.py` with a context document the agent writes from
-verified evidence. A `{{placeholder}}` is a named value,
+verified evidence.
+A `{{placeholder}}` is a named value,
 never logic - the renderer is a substitution engine.
 
 ## Sets

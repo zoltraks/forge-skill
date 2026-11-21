@@ -12,20 +12,7 @@ This file defines the required pipeline for every generation task.
 Follow it for "create a skill", "forge a skill from <source>", "create a skill collection",
 "generate from the analysis", and "resume the forge run".
 
-## Contents
-
-| Section                 | What it covers                                  |
-|-------------------------|-------------------------------------------------|
-| Intake                  | Operation classification and entry requirements |
-| Run State               | The resumable ledger                            |
-| Phase 0: Initialization | Workspace, state, and context loading           |
-| Phase 1: Research       | Question, plan, gather, synthesize              |
-| Phase 2: Architecture   | Mapping evidence to the skill contract          |
-| Phase 3: Generation     | Template render, staging, and write             |
-| Phase 4: Finalization   | Validation and delivery report                  |
-| Collection Mode         | Deltas when the target is a collection          |
-| Checkpoints             | Mode-dependent resolution at phase boundaries   |
-| Partial Runs            | What blocked and skipped states mean            |
+Read the sections the task needs - grep the `## ` heading for `Intake` or `Collection Mode`.
 
 ## Intake
 
@@ -178,7 +165,8 @@ A collection target adds:
 
 ## Checkpoints
 
-A checkpoint is material when the next phase changes what the run produces. The gathering plan,
+A checkpoint is material when the next phase changes what the run produces.
+The gathering plan,
 the architecture design, and the generation write are material, routine sub-steps are not.
 
 Resolution per `process/decision-modes.md`:

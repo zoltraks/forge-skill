@@ -23,6 +23,7 @@ grep the class heading and read that section only.
 | `instruction-patterns.md`  | Phase 2 - designing procedures and instruction quality    |
 | `trigger-design.md`        | Phase 2 - writing descriptions, keywords, and near misses |
 | `evaluation-design.md`     | Phase 2 - designing the eval set - and phase 4 advice     |
+| `template-standards.md`    | Phase 2 - evidence of published-standard documents        |
 | `markitdown-reference.md`  | Phase 1 - any binary or markup source conversion          |
 | `research-methods.md`      | Phase 1 - classifying the research and picking depth      |
 | `source-integrity.md`      | Phase 1 - every external source, also phase 3 fill review |

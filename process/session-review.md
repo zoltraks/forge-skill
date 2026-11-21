@@ -13,6 +13,8 @@ and lands them in the rule corpus.
 Follow it when the request asks to improve this skill from this session - "improve forge-skill",
 "improve the skill from this session", "review the session for lessons".
 
+Read the sections the task needs - grep the `## ` heading for `Modes` or `Procedure`.
+
 ## Modes
 
 The review accepts the shared review flags named in the request - "improve forge-skill from this
@@ -25,7 +27,8 @@ session, autonomously".
 - **Verbose** - `verbose`. Every surface additionally reports the full option list and the rationale
   for the recommended choice, whether the surface was asked or auto-resolved.
 
-The flags may stack. Autonomous plus verbose resolves every gate and reports all options.
+The flags may stack.
+Autonomous plus verbose resolves every gate and reports all options.
 
 Autonomous mode resolves only this procedure's own gates: it never commits,
 and a session that yields no findings still reports and stops rather than inventing changes.
@@ -66,7 +69,8 @@ never with names or paths the session supplied.
 
 Report the findings and the proposed changes per rule file.
 
-Ask for approval before editing. Under JSON exchange the gate emits as the `session-review-approval`
+Ask for approval before editing.
+Under JSON exchange the gate emits as the `session-review-approval`
 `choice` parameter per `process/json-exchange.md`.
 
 The gate offers `Apply` (recommended), `Adjust`, and `Cancel`.

@@ -13,6 +13,9 @@ It is the authority for phase 2's compatibility matrix when the run's layout pro
 the profile set is defined in `references/layout-profiles.md`,
 and the minimal contract for the `spec` profile lives in `references/skills-specification.md`.
 
+Read the sections the task needs - grep the `## ` heading
+for `Repository Conventions` or `Collection Membership`.
+
 ## Required Shared Surface
 
 A compatible member carries:

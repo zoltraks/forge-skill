@@ -12,6 +12,8 @@ Phase 0 resolves and records the profile, phase 2 designs against its file contr
 phase 3 renders its template set, and phase 4 validates with the matching `--profile` of
 `scripts/validate-skill.py`.
 
+Read the sections the task needs - grep the `## ` heading for `Profiles` or `Harness Discovery`.
+
 ## Profiles
 
 | Profile  | Package                                                       | Consumed by                        |

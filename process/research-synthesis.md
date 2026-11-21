@@ -9,7 +9,8 @@
 This file defines how gathered evidence becomes the architecture input of phase 2 in
 `process/forge-workflow.md`.
 
-Synthesis is agent reasoning - no script or regex extracts meaning. Scripts count and correlate,
+Synthesis is agent reasoning - no script or regex extracts meaning.
+Scripts count and correlate,
 the agent interprets.
 
 ## Candidates
@@ -62,7 +63,8 @@ uncertain mix so the user sees the evidence shape.
 ## Gaps
 
 Every uncovered essential area is a marked gap - `TBD` or `NOT SPECIFIED` in the generated
-documents, never invented content. A skill shipped over gaps says where they are.
+documents, never invented content.
+A skill shipped over gaps says where they are.
 
 ## Update-Skill Proposals
 

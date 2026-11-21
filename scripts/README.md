@@ -20,13 +20,16 @@ The tools are self-contained single files, standard library only.
 | `audit-skill.py`      | read-only    | Inventories skills and collections, `--discover` scans platform roots, `--load-profile` reports per-surface load metrics |
 | `archive-skill.py`    | staged-write | Snapshots, lists, and restores archives, dry-run until `--apply`                                                         |
 | `compact-evals.py`    | read-only    | Reports evals.json compaction candidates - duplicate prompts, repeated checks, savings estimates                         |
-| `check-contents.py`   | read-only*   | Verifies `## Contents` line anchors against real headings, `--fix` re-anchors eligible tables                            |
+| `check-contents.py`   | read-only*   | Verifies numeric `## Contents` line anchors, notes name-only maps, `--fix` re-anchors eligible tables                    |
 
 The `check-update.py` footnote: it runs `git fetch`,
 which writes remote-tracking refs under `.git` but never touches the working tree.
 
 The `check-contents.py` footnote: `--fix` rewrites Line cells in place - opt-in only,
 and `format-table.py` restores column alignment afterwards.
+
+A table that declares no line column is a name-only map - it reports one NOTE and skips both
+verification and `--fix`, per the name-only-map convention.
 
 `validate-skill.py` takes `--profile astra|spec` - `astra` (the default)
 enforces the full member contract, `spec` enforces only the portable specification surface:
@@ -53,6 +56,7 @@ and the canonical evals schema when `evals.json` exists.
 | `audit-skill.py`      | inspected      | nothing inspectable   | usage error           |
 | `archive-skill.py`    | done/dry-run   | failure               | usage error           |
 | `compact-evals.py`    | inspected      | nothing inspectable   | usage error           |
+| `check-contents.py`   | pass           | issues found          | -                     |
 
 ## Boundaries
 
@@ -62,7 +66,8 @@ and the canonical evals schema when `evals.json` exists.
   `references/platform-paths.md` and writes nothing.
   `--load-profile` adds per-surface metrics for explicit targets:
   `description_chars`, `skill_md_bytes` / `skill_md_lines`, a `section` line per `## ` heading,
-  `dir_bytes` totals, and `indexes` naming directories with a `README.md` index.
+  `dir_bytes` totals, `indexes` naming directories with a `README.md` index,
+  and `section_map` lines reporting each long Markdown file's Contents-or-load-note state.
 - `archive-skill.py` never deletes - restores preserve conflicting files as
   `<name>.conflict-<timestamp>` instead of overwriting them.
 - `compact-evals.py` is read-only end to end - it parses `evals/evals.json` under a skill directory

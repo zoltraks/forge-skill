@@ -14,6 +14,8 @@ and in phase 4 when advising the user how to exercise it.
 Evaluation is what grounds every later improvement - a generated skill ships a starter dataset,
 never an empty `evals/` shell.
 
+Read the sections the task needs - grep the `## ` heading for `Trigger Evals` or `Quality Gates`.
+
 ## Test-Case Anatomy
 
 A test case carries a realistic prompt, a human-readable expected output, optional input

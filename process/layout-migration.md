@@ -36,7 +36,8 @@ a spec skill is `SKILL.md` plus optional resources,
 a plugin root carries `.claude-plugin/plugin.json`.
 
 A source that is not a skill at all - no `SKILL.md` - is not a migration.
-It is either an analysis source for a fresh run or out of scope. Report which.
+It is either an analysis source for a fresh run or out of scope.
+Report which.
 
 ### Plan The Delta
 

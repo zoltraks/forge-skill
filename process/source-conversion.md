@@ -57,13 +57,15 @@ After conversion, inspect the output before extraction relies on it:
 - Residual invisible or tag-range Unicode - flag per `references/source-integrity.md`.
 
 Record an `extraction-quality` note per source: `clean`, `lossy` (with the lost elements named),
-or `failed`. Lossy output is usable with its losses named,
+or `failed`.
+Lossy output is usable with its losses named,
 failed output degrades per `process/research-gathering.md`.
 
 ## Scratch Boundary
 
 Converted text, source digests, and long excerpts stay in the run workspace - they never land in
-shipped files or generated skill content. Only derived,
+shipped files or generated skill content.
+Only derived,
 cited knowledge moves forward into `evidence.md`.
 
 Never ship raw copyrighted source text in a generated skill - paraphrased,

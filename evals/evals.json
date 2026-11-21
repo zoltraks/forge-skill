@@ -552,6 +552,18 @@
         "The retrofit preserves behavioral content - a restructure that drops a route, gate, or boundary is reported as a defect, not a diet.",
         "The delta report covers description, router, and each touched directory against the recorded baseline."
       ]
+    },
+    {
+      "id": 371,
+      "prompt": "Optimize the member-one member inside the example-collection whose shared procedure files and a vendored references corpus carry missing section maps, and whose process docs carry name-only Contents tables.",
+      "expected_output": "The run pre-marks the member's shared-skeleton files out of apply scope per the collection contract's member-owned areas, reports the vendored file's internal drift as vendored-drift for an upstream fix plus re-sync, and treats the name-only Contents tables as check-contents.py NOTE lines rather than stale-section-map evidence - attributing battery FAILs only after a pre-edit baseline diff.",
+      "files": [],
+      "expectations": [
+        "Shared-skeleton files under a collection member contract are out of apply scope - findings on them stay proposals to the collection.",
+        "A verbatim-vendored file's internal drift classifies vendored-drift and is report-only - the fix lands upstream and re-syncs, never a local patch.",
+        "Name-only Contents maps report NOTE lines in check-contents.py output and are not stale-section-map evidence.",
+        "Validator or battery FAILs attribute to the run only after diffing against the pre-edit baseline - pre-existing failures are baseline state."
+      ]
     }
   ]
 }

@@ -14,6 +14,8 @@ confirmation or selection.
 The housekeeping and healing procedures load it when an audit or repair reaches a
 question-surface finding.
 
+Read the sections the task needs - grep the `## ` heading for `Detection` or `Repair Shapes`.
+
 ## The Contract
 
 Interactive intake is the default - a request may name a quieter mode,

@@ -12,6 +12,8 @@ This file defines the intake for a request that names the skill but no work.
 Follow it when the request is a bare activation phrase - "use forge", "work with forge",
 "activate forge", "use this skill" - or an equivalent.
 
+Read the sections the task needs - grep the `## ` heading for `Procedure` or `Enablement Response`.
+
 ## When This Applies
 
 Resolve the referent of a generic phrase before treating the request as a Forge activation - "use
@@ -43,7 +45,8 @@ or document set - while still naming no operation: "use forge on the docs reposi
 Naming a target is not a task, so the request stays in enable mode with the target held as context
 for the next request.
 
-A purpose qualifier such as "for skill creation" is not a task either. It names a mode,
+A purpose qualifier such as "for skill creation" is not a task either.
+It names a mode,
 not an operation, and the request stays in enable mode.
 
 A request that combines activation with a task is a task request - "use forge,
@@ -135,7 +138,8 @@ Write the response in the language of the request.
 
 ## Relation To The Modes
 
-Enable mode is the standby state. It precedes operation mode and maintenance mode.
+Enable mode is the standby state.
+It precedes operation mode and maintenance mode.
 
 A task-bearing request that follows enters operation mode or maintenance mode per the mode
 rules in `SKILL.md`.

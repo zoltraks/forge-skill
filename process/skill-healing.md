@@ -18,20 +18,13 @@ or "improve <named-skill>".
 A request to improve forge-skill itself stays in maintenance mode - the session-review path in
 `process/session-review.md` owns it.
 
-## Contents
-
-| Section                | What it covers                                    |
-|------------------------|---------------------------------------------------|
-| Safety Taxonomy        | Which self-repair patterns are allowed            |
-| Healing Directives     | Request-carried patch rules that outrank defaults |
-| The Healing Loop       | Evaluate, patch, replay, promote                  |
-| External Verifiers     | What counts as evidence                           |
-| Continuous Improvement | Attribution and the propose-probe-compose mode    |
-| What Does Not Apply    | Boundaries of the operation                       |
+Read the sections the task needs - grep the `## ` heading
+for `Safety Taxonomy` or `The Healing Loop`.
 
 ## Safety Taxonomy
 
-Not every self-repair pattern is safe. The run classifies its approach first:
+Not every self-repair pattern is safe.
+The run classifies its approach first:
 
 | Pattern                         | Verdict     | Constraint                                   |
 |---------------------------------|-------------|----------------------------------------------|
@@ -69,7 +62,8 @@ Use structured failure tags - "missed-trigger", "contradiction", "stale- referen
 ### 2. Patch
 
 Generate two or three minimal, targeted patches - a constraint, an example, an output format,
-a routing line. Never rewrite the skill wholesale.
+a routing line.
+Never rewrite the skill wholesale.
 
 Each candidate records what it changes and the failure tag it addresses.
 
@@ -87,7 +81,8 @@ rather than applying it.
 
 ### 4. Promote
 
-Apply the winning patch. Snapshot the target first via `scripts/archive-skill.py` - the snapshot
+Apply the winning patch.
+Snapshot the target first via `scripts/archive-skill.py` - the snapshot
 is the rollback path.
 
 Record the change per the target's own versioning rules: bump its version once,

@@ -16,6 +16,9 @@ this file is the local working contract.
 This file is also the `spec` profile contract - the minimal layout a generated skill must satisfy
 outside the astra member conventions recorded in `references/astra-conventions.md`.
 
+Read the sections the task needs - grep the `## ` heading
+for `Frontmatter` or `Progressive Disclosure`.
+
 ## Package Layout
 
 A skill is a directory whose name matches its `name` field, containing a `SKILL.md` at its root.

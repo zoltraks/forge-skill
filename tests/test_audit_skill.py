@@ -210,6 +210,28 @@ class AuditSkillTests(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
             self.assertIn("broken_ref=types/missing.md", result.stdout)
 
+    def test_load_profile_reports_section_maps(self) -> None:
+        with tempfile.TemporaryDirectory() as scratch:
+            skill = make_skill(Path(scratch))
+            (skill / "process" / "long.md").write_text(
+                "# Long\n" + "".join(
+                    f"## S{i}\n" + "body\n" * 30 for i in range(4)),
+                encoding="utf-8")
+            (skill / "process" / "noted.md").write_text(
+                "# Noted\n\nRead the sections the task needs - grep the `## ` heading.\n"
+                + "".join(f"## S{i}\n" + "body\n" * 30 for i in range(4)),
+                encoding="utf-8")
+            (skill / "process" / "mapped.md").write_text(
+                "# Mapped\n\n## Contents\n\n| Section | Line |\n|---|---|\n| S0 | 10 |\n"
+                + "".join(f"## S{i}\n" + "body\n" * 30 for i in range(4)),
+                encoding="utf-8")
+            result = run_audit(str(skill), "--load-profile")
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertIn("section_map process/long.md", result.stdout)
+            self.assertIn("map=none", result.stdout)
+            self.assertIn("map=load-note", result.stdout)
+            self.assertIn("map=contents", result.stdout)
+
     def test_load_profile_absent_without_flag(self) -> None:
         with tempfile.TemporaryDirectory() as scratch:
             skill = make_skill(Path(scratch))

@@ -33,6 +33,10 @@ Domain directories are evidence-justified in every profile:
 | `tests/`                  | The skill ships its own scripts worth testing - root directory, subdirectory containers like `fixtures/` |
 | `evals/`                  | Always for `astra`, and for `spec` when assertions are designed, per `references/evaluation-design.md`   |
 
+When the evidence carries documents a published standard shapes,
+`references/template-standards.md` defines the registration, detection,
+and conversion conventions the generated skill follows.
+
 A generated skill ships no empty directory and no placeholder file "for later".
 
 ## Astra Profile Adds

@@ -17,16 +17,7 @@ Follow it for requests like "housekeep this skill", "clean up the skill collecti
 A request to optimize a named skill's context cost - "optimize <skill>", "slim <skill>",
 "reduce <skill>'s token cost" - routes to `process/skill-optimization.md` instead.
 
-## Contents
-
-| Section             | What it covers                              |
-|---------------------|---------------------------------------------|
-| When This Applies   | Target resolution and layout classification |
-| Modes               | Interaction-mode resolution for the run     |
-| Procedure           | The seven-stage governed loop               |
-| Collection Targets  | Index-level checks and member boundaries    |
-| Multi-Root          | Cross-platform discovery and drift          |
-| What Does Not Apply | Boundaries of the operation                 |
+Read the sections the task needs - grep the `## ` heading for `Procedure` or `Collection Targets`.
 
 ## When This Applies
 
@@ -118,7 +109,8 @@ Trace the affected routes, report any sampled scope, and include evidence for ea
 
 ### 4. Plan
 
-Produce the dry-run report with one row per repair. Separate confirmed defects,
+Produce the dry-run report with one row per repair.
+Separate confirmed defects,
 optional improvements, and tool diagnostics resolved as documented variance.
 Include each reviewed target even if it has no confirmed defect.
 

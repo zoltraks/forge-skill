@@ -8,7 +8,8 @@
 > **Key items:** inclusion scope, exclusion scope, near misses, description shape
 
 The frontmatter `description` is the only always-visible text - it decides whether the skill loads
-at all. Trigger quality is routing quality.
+at all.
+Trigger quality is routing quality.
 
 ## Description Shape
 
@@ -19,7 +20,8 @@ A good description carries, in order:
 3. When to use it - the trigger conditions in the user's own words.
 4. Maintenance scope - the "work on <name>" boundary.
 
-Stay under 1024 characters. Prefer specific verbs ("converts PDF books into skills")
+Stay under 1024 characters.
+Prefer specific verbs ("converts PDF books into skills")
 over capabilities adjectives ("powerful document processor").
 
 Phrase the description as an instruction to the agent - "Use this skill when..."

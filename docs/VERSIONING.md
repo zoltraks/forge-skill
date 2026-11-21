@@ -9,7 +9,8 @@
 ## Format
 
 The skill version is three-part `major.minor.patch` (e.g. `0.1.0`),
-stored once - in `metadata.version` of `SKILL.md`. No other document carries a literal copy,
+stored once - in `metadata.version` of `SKILL.md`.
+No other document carries a literal copy,
 documents and examples use `0.x.y` or `<version>` placeholders.
 
 ## Bump Rule

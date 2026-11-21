@@ -14,6 +14,8 @@ Every operation-mode procedure resolves its question surfaces through this matri
 The session review keeps the shared two-flag review contract of `process/session-review.md`,
 the `autonomous` and `verbose` semantics there and here are the same.
 
+Read the sections the task needs - grep the `## ` heading for `The Matrix` or `Worked Examples`.
+
 ## Mode Selection
 
 Classify the operation first, then select the interaction mode once at intake and carry it through
@@ -93,7 +95,8 @@ It never adds a question, changes a selected answer, or changes permissions.
 ## Permission Boundary
 
 No mode grants permission to access the network, install tools, use credentials,
-overwrite existing data, delete files, publish, or commit. Even on a no-question run,
+overwrite existing data, delete files, publish, or commit.
+Even on a no-question run,
 a separately gated action requires its own approval or is skipped.
 
 The Skill Update Check runs normally when network access is already authorized. When it is not,
@@ -112,7 +115,8 @@ Decisions:
 
 If a PDF is the only source but its converter would require an unapproved install,
 a fully autonomous run reports conversion skipped and generation blocked,
-rather than emitting an ungrounded "complete" skill. If other independent,
+rather than emitting an ungrounded "complete" skill.
+If other independent,
 already readable sources exist, continue synthesizing them and label the coverage gap.
 
 `fully autonomous` means zero question surfaces, not unconditional success.

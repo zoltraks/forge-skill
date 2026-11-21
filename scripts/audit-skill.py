@@ -59,6 +59,16 @@ PLATFORM_ROOTS = [
 MAX_DISCOVER_DEPTH = 6
 CHARS_PER_TOKEN = 4
 
+FENCE_PATTERN = re.compile(r"^[ ]{0,3}(```+|~~~+)")
+HEADING_PATTERN = re.compile(r"^## ")
+CONTENTS_PATTERN = re.compile(r"^## (Contents|Spis treści|Inhaltsverzeichnis)\s*$")
+LOAD_NOTE_PATTERN = re.compile(
+    r"(?i)(?:grep[^\n]*`##|sections? the task needs|read (?:only )?the sections?)"
+)
+SECTION_MAP_MIN_LINES = 100
+SECTION_MAP_MIN_SECTIONS = 3
+SECTION_MAP_EXCLUDED_DIRS = {"templates"}
+
 
 def sha256_file(path: Path) -> str:
     digest = hashlib.sha256()
@@ -153,10 +163,55 @@ def referenced_paths(body: str) -> set[str]:
     return references
 
 
+def section_map_state(path: Path) -> dict | None:
+    """One long Markdown file's section-map state, or None when it is not a candidate.
+
+    A candidate is a file over SECTION_MAP_MIN_LINES carrying at least
+    SECTION_MAP_MIN_SECTIONS `## ` headings - the shape the `missing-section-map`
+    finding class gates on. The reported `map` is `contents`, `load-note`,
+    `contents+load-note`, or `none`; fenced code blocks are opaque.
+    """
+    try:
+        lines = path.read_text(encoding="utf-8").splitlines()
+    except (OSError, UnicodeDecodeError):
+        return None
+    if len(lines) <= SECTION_MAP_MIN_LINES:
+        return None
+    sections = 0
+    has_contents = False
+    has_note = False
+    fenced = False
+    fence_char = ""
+    fence_length = 0
+    for line in lines:
+        match = FENCE_PATTERN.match(line)
+        if fenced:
+            if match and match.group(1)[0] == fence_char and len(match.group(1)) >= fence_length:
+                fenced = False
+            continue
+        if match:
+            fenced = True
+            fence_char = match.group(1)[0]
+            fence_length = len(match.group(1))
+            continue
+        if HEADING_PATTERN.match(line):
+            sections += 1
+            if CONTENTS_PATTERN.match(line):
+                has_contents = True
+        elif not has_note and LOAD_NOTE_PATTERN.search(line):
+            has_note = True
+    if sections < SECTION_MAP_MIN_SECTIONS:
+        return None
+    state = "+".join(part for part, present in
+                     (("contents", has_contents), ("load-note", has_note)) if present)
+    return {"lines": len(lines), "sections": sections, "map": state or "none"}
+
+
 def load_profile(root: Path, text: str, files: list[Path]) -> dict:
     """Per-surface context-load metrics for one skill - read-only."""
     profile: dict = {"skill_md_bytes": len(text.encode("utf-8")),
-                     "sections": [], "dir_bytes": {}, "indexes": []}
+                     "sections": [], "dir_bytes": {}, "indexes": [],
+                     "section_maps": {}}
     current = "(prelude)"
     sizes: dict[str, int] = {}
     for line in text.splitlines(keepends=True):
@@ -179,6 +234,15 @@ def load_profile(root: Path, text: str, files: list[Path]) -> dict:
         directory for directory in RESOURCE_DIRS
         if (root / directory).is_dir() and (root / directory / "README.md").is_file()
     )
+    for path in files:
+        if path.suffix != ".md":
+            continue
+        relative = path.relative_to(root)
+        if relative.parts[0] in SECTION_MAP_EXCLUDED_DIRS:
+            continue
+        state = section_map_state(path)
+        if state:
+            profile["section_maps"][relative.as_posix()] = state
     return profile
 
 
@@ -380,6 +444,9 @@ def print_record(record: dict) -> None:
                           in sorted(profile["dir_bytes"].items()))
         print(f"  dir_bytes {totals}")
         print(f"  indexes {','.join(profile['indexes']) or 'none'}")
+        for name, state in sorted(profile["section_maps"].items()):
+            print(f"  section_map {name} lines={state['lines']} "
+                  f"sections={state['sections']} map={state['map']}")
 
 
 def main() -> int:
@@ -390,7 +457,8 @@ def main() -> int:
     parser.add_argument("--load-profile", action="store_true",
                         help="emit per-surface load metrics for explicit targets: "
                              "description size, SKILL.md section bytes, directory "
-                             "totals, and index presence")
+                             "totals, index presence, and section-map state for "
+                             "long Markdown files")
     parser.add_argument("--json", action="store_true", help="emit JSON instead of key=value lines")
     args = parser.parse_args()
 

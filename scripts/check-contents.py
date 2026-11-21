@@ -3,12 +3,16 @@
 
 Scope:
   - Every Markdown file carrying a `## Contents`, `## Spis treści`, or
-    `## Inhaltsverzeichnis` section is
-    checked: each row's stated line number must sit within `--tolerance` lines of a
-    document-level `## ` heading.
+    `## Inhaltsverzeichnis` section is checked by map shape: a table declaring a
+    numeric `Line`, `Wiersz`, or `Zeile` column has each row's stated line number
+    verified within `--tolerance` of a document-level `## ` heading, while a
+    name-only map - no line column declared - reports a single NOTE and stays
+    unverified, per the name-only-map convention. Only line-numbered maps can
+    drift-anchor.
   - `--fix` re-anchors the Line column instead of only reporting: a table is
-    rewritten only when its data-row count equals the document's `## ` heading
-    count minus the Contents heading itself, so grouped-row tables are skipped
+    rewritten only when it declares a line column and its data-row count equals
+    the document's `## ` heading count minus the Contents heading itself, so
+    grouped-row and name-only tables are skipped
     rather than corrupted. Rewrite the affected tables with `scripts/format-table.py`
     afterwards to restore column alignment.
   - Fenced code blocks are opaque: example tables and headings inside fences, such
@@ -113,14 +117,14 @@ def check_file(
     source: Path,
     label: str,
     tolerance: int,
-    issues: list[str],
+    findings: list[tuple[str, str]],
     fix: bool,
 ) -> tuple[bool, dict[int, str] | None]:
     """Check one file; with fix, return {line_number: rewritten row} when eligible."""
     try:
         text = source.read_text(encoding="utf-8")
     except UnicodeDecodeError:
-        issues.append(f"{label}: file is not UTF-8")
+        findings.append(("FAIL", f"{label}: file is not UTF-8"))
         return False, None
 
     lines = document_lines(text)
@@ -132,12 +136,19 @@ def check_file(
     rewrites: dict[int, str] = {}
     for contents_heading, rows in tables:
         header = cells(rows[0][1])
-        column = 1
+        column: int | None = None
         for position, name in enumerate(header):
             if name.lower() in LINE_COLUMNS:
                 column = position
                 break
         data_rows = rows[2:]
+
+        if column is None:
+            findings.append(
+                ("NOTE", f"{label}:{rows[0][0]}: contents table is name-only - "
+                         "no line column declared, nothing to verify or re-anchor")
+            )
+            continue
 
         if fix:
             eligible = [n for n in heading_lines if n != contents_heading]
@@ -147,34 +158,37 @@ def check_file(
                     if new_row != row:
                         rewrites[row_number] = new_row
                 continue
-            issues.append(
-                f"{label}:{rows[0][0]}: contents table skipped by --fix "
-                f"({len(data_rows)} rows vs {len(eligible)} `## ` headings)"
+            findings.append(
+                ("FAIL", f"{label}:{rows[0][0]}: contents table skipped by --fix "
+                         f"({len(data_rows)} rows vs {len(eligible)} `## ` headings)")
             )
 
         for row_number, row in data_rows:
             row_cells = cells(row)
             if len(row_cells) <= column:
-                issues.append(f"{label}:{row_number}: contents row has no line column: {row}")
+                findings.append(
+                    ("FAIL", f"{label}:{row_number}: contents row has no line column: {row}")
+                )
                 continue
             stated = row_cells[column]
             if not stated.isdigit():
-                issues.append(
-                    f"{label}:{row_number}: contents row has no numeric line: {row_cells[0]}"
+                findings.append(
+                    ("FAIL", f"{label}:{row_number}: contents row has no numeric line: "
+                             f"{row_cells[0]}")
                 )
                 continue
             target = int(stated)
             if not heading_lines:
-                issues.append(
-                    f"{label}:{row_number}: contents entry '{row_cells[0]}' points at line "
-                    f"{target} but the file has no `## ` sections"
+                findings.append(
+                    ("FAIL", f"{label}:{row_number}: contents entry '{row_cells[0]}' points at "
+                             f"line {target} but the file has no `## ` sections")
                 )
                 continue
             nearest = min(heading_lines, key=lambda heading: abs(heading - target))
             if abs(nearest - target) > tolerance:
-                issues.append(
-                    f"{label}:{row_number}: contents entry '{row_cells[0]}' points at line "
-                    f"{target}, nearest `## ` section is at line {nearest}"
+                findings.append(
+                    ("FAIL", f"{label}:{row_number}: contents entry '{row_cells[0]}' points at "
+                             f"line {target}, nearest `## ` section is at line {nearest}")
                 )
     return True, (rewrites or None)
 
@@ -209,14 +223,14 @@ def main() -> int:
         print(f"FAIL path does not exist: {target}")
         return 1
 
-    issues: list[str] = []
+    findings: list[tuple[str, str]] = []
     checked = 0
     fixed_files = 0
     for source in sources:
         relative = source.relative_to(root)
         if relative.parts[0] in EXCLUDED_DIRS or relative.parts[0].startswith("."):
             continue
-        has_table, rewrites = check_file(source, str(relative), tolerance, issues, fix)
+        has_table, rewrites = check_file(source, str(relative), tolerance, findings, fix)
         if has_table:
             checked += 1
         if rewrites:
@@ -227,15 +241,18 @@ def main() -> int:
             fixed_files += 1
             print(f"FIXED {relative} ({len(rewrites)} row(s) re-anchored)")
 
-    if issues:
-        for message in issues:
-            print(f"FAIL {message}")
-        print(f"{len(issues)} issue(s) found")
+    for severity, message in findings:
+        print(f"{severity} {message}")
+    fails = sum(1 for severity, _ in findings if severity == "FAIL")
+    if fails:
+        print(f"{fails} issue(s) found")
         return 1
 
     if fix and fixed_files:
         print("Run scripts/format-table.py on the fixed files to restore column alignment.")
-    print(f"PASS {checked} contents table(s) verified")
+    notes = len(findings) - fails
+    suffix = f" ({notes} note(s))" if notes else ""
+    print(f"PASS {checked} contents table(s) verified{suffix}")
     return 0
 
 

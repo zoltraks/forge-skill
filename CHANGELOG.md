@@ -1,5 +1,51 @@
 # Changelog
 
+## [0.5.1] - 2026-11-21
+
+### Added
+
+- `references/template-standards.md` - the template-standard support pattern for generated skills:
+  the five owned properties, the role-based registration convention, the detection signature,
+  the conversion hooks, and the add-a-standard checklist.
+- `references/optimization-patterns.md` - nine context-economy finding classes from the
+  best-practices intake (`description-routing-gap`, `index-row-no-trigger`, `deep-load-chain`,
+  `load-set-gap`, `exclusive-corpus-merge`, `script-read-missignal`,
+  `known-concept-exposition`, and the ledger-gated `hot-resource` / `cold-resource` pair),
+  the run-read signaling and corpus-domain split restructure patterns,
+  the differentiated resource-file section-map threshold,
+  and the load-set re-resolution verification rule.
+- `scripts/audit-skill.py` - the `--load-profile` `section_maps` surface reports each long
+  Markdown file's map state (`contents`, `load-note`, `contents+load-note`, or `none`),
+  the mechanical `missing-section-map` signal.
+- `references/skill-hygiene.md` - the `suite-coverage-gap` gap class, the phantom-cross-reference
+  caveat, the shared-contract sibling-pointer convention note, the convention-matched
+  load-note/section-map insertion apply gate, and the in-repo-precedent mechanical-confidence
+  signal.
+- `references/optimization-patterns.md` - the `vendored-drift` report-only caveat and the
+  collection shared-skeleton out-of-apply-scope rule.
+- `evals/evals.json` - eval 371 locks the collection-scope, vendored-drift, name-only-map,
+  and baseline-diff expectations.
+
+### Changed
+
+- `references/README.md` - the index row for the new reference with its phase-2 load trigger.
+- `references/skill-anatomy.md` - a conditional pointer loads the reference when phase-2 evidence
+  carries published-standard documents.
+- `process/skill-optimization.md` - the measure stage records estimated tokens, derives per-route
+  load sets, gates the telemetry classes on ledger load evidence, and reads the `section_maps`
+  signal, the apply stage leaves verbatim-vendored files unpatchable, the verify stage re-resolves
+  load sets and unmediated hops and attributes battery findings only after a pre-edit baseline
+  diff, and collection targets pre-mark shared-skeleton files out of apply scope.
+- `references/skill-hygiene.md` - the metadata-tier budget line is distinguished from the
+  ~600-character description-diet ceiling, with the 600-700 corridor still exceeding the tier.
+- `references/optimization-patterns.md` - `index-row-no-trigger` resolves the target's own
+  registration contract before classifying, and the description diet keeps the when-not leg
+  through compression.
+- `scripts/check-contents.py` - name-only Contents maps report a NOTE and skip verification and
+  `--fix`, and only tables declaring a numeric line column drift-check.
+- `scripts/README.md`, `tests/test_audit_skill.py` - tool-contract documentation and
+  section-map test coverage.
+
 ## [0.4.7] - 2026-11-14
 
 ### Added

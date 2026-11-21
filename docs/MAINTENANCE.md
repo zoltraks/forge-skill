@@ -29,7 +29,8 @@ Root files govern the repository: `SKILL.md`, `AGENTS.md`, `README.md`, `CHANGEL
 `work/` is gitignored run scratch - run state, converted text, staged output.
 Its content never promotes into tracked files without provenance review.
 
-Keep rule files one level deep under their directory. Do not nest subdirectories inside `process/`,
+Keep rule files one level deep under their directory.
+Do not nest subdirectories inside `process/`,
 `references/`, `templates/`, or `tests/` beyond the recorded `tests/fixtures/` container.
 A directory that must hold subdirectories keeps only directories at that level - `README.md` is the
 standard exception - and files and child directories do not mix without a recorded reason.
@@ -116,5 +117,6 @@ the host provides one - source-width table alignment is mechanical,
 and running it early avoids a repair cycle when the editorial battery runs.
 
 The gate is manual by design: no CI runs these checks,
-so the maintainer runs the full suite before each commit. Report every check that ran, failed,
+so the maintainer runs the full suite before each commit.
+Report every check that ran, failed,
 or was skipped - never claim a check that did not run.

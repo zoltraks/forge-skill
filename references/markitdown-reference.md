@@ -47,4 +47,5 @@ Forge therefore:
 
 When MarkItDown is unavailable and installation is not approved,
 conversion is blocked - the source records `blocked` and the run degrades per
-`process/research-gathering.md`. Plain text and Markdown sources never need it.
+`process/research-gathering.md`.
+Plain text and Markdown sources never need it.
