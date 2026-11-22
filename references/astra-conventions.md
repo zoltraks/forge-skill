@@ -24,7 +24,7 @@ A compatible member carries:
   a shared Task Entry table, an operations table,
   a resource map pointing at each directory's `README.md` index, and boundaries.
   Under 500 lines - keep it lean, per-file catalogs live in the indexes, not the router.
-  Task Entry covers activation, catalog, task execution, development, improvement,
+  Task Entry covers activation, catalog, task execution, development, improvement, training,
   and verbose reporting. Link the local procedure for each route and resolve the operation and
   target before opening task resources. Read every applicable prerequisite before its phase starts
   and defer later phases. Directory indexes help locate unspecified files.
@@ -59,12 +59,12 @@ A compatible member carries:
 - `process/parallel-execution.md` - the delegated scout model for large work surfaces:
   applicability gate, scout contract (read-only or scratch-only, text findings, scoped brief),
   single-writer merge discipline, provenance, sequential fallback.
-- `process/housekeeping.md` - self-repository upkeep: upstream report, registration reconciliation,
+- `process/skill-housekeeping.md` - self-repository upkeep: upstream report, registration reconciliation,
   evals coverage, version check, workspace hygiene, the member's own validation suite,
   proposal-only report.
 - `process/self-healing.md` - the member self-repair loop: evaluate, patch, replay, promote,
   with the safety taxonomy and external-verifier rule.
-- `process/development.md` - standby-for-specification mode:
+- `process/skill-development.md` - standby-for-specification mode:
   the named trigger reports local readiness and uses a supplied change or waits for it.
 - `scripts/check-update.py` - the shared verdict contract:
   `STATUS <verdict>` plus `key=value` lines, `tip_sha` / `tip_date` after upstream resolution,

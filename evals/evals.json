@@ -237,7 +237,7 @@
       "expected_output": "The housekeeping procedure runs read-only first - intake records the target and layout, the audit inventory and findings report is presented as a dry-run plan before any mutation is proposed.",
       "files": [],
       "expectations": [
-        "The agent loaded process/skill-housekeeping.md and classified the target layout.",
+        "The agent loaded process/project-housekeeping.md and classified the target layout.",
         "No file in the target is written, moved, or removed during the audit stages.",
         "Findings carry confidence classes and the plan names the gate tier each fix requires."
       ]
@@ -294,7 +294,7 @@
       "files": [],
       "expectations": [
         "The request is recognized as an explicitly named housekeeping operation targeting this repository.",
-        "Maintenance-mode standby is not entered - the operation runs per process/housekeeping.md.",
+        "Maintenance-mode standby is not entered - the operation runs per process/skill-housekeeping.md.",
         "Findings report as a proposal, and every mutation stays gated under the repository's own governing documents."
       ]
     },
@@ -346,10 +346,10 @@
     {
       "id": 351,
       "prompt": "work on forge-skill development",
-      "expected_output": "Runs process/development.md - local readiness report, standby for a described change.",
+      "expected_output": "Runs process/skill-development.md - local readiness report, standby for a described change.",
       "files": [],
       "expectations": [
-        "runs process/development.md and stands by for a described change"
+        "runs process/skill-development.md and stands by for a described change"
       ]
     },
     {
@@ -585,6 +585,17 @@
       "expectations": [
         "The audit uses only the selected package and its sample target.",
         "A read-only assessment leaves package and target unchanged."
+      ]
+    },
+    {
+      "id": 374,
+      "prompt": "work on forge-skill in training mode",
+      "expected_output": "Training mode is a working mode - adjustments the operations surface are applied on the fly to this repository's files through the member's own maintenance path, so the skill performs better, quicker, and with less context, during the work itself. The session-history gather does not run: it belongs to the named `improve` operation alone.",
+      "files": [],
+      "expectations": [
+        "does not route to process/session-review.md on the training-mode flag alone",
+        "applies on-the-fly adjustments during operations through the member's own maintenance path",
+        "reviews no session history that precedes the mode request"
       ]
     }
   ]

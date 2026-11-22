@@ -165,7 +165,7 @@ class RenderTemplatesTests(unittest.TestCase):
             router = (target / "SKILL.md").read_text(encoding="utf-8")
             task_entry = router.split("## Task Entry", 1)[1].split("\n## ", 1)[0]
             for procedure in (
-                "skill-activation", "operations-catalog", "development",
+                "skill-activation", "operations-catalog", "skill-development",
                 "session-review", "operation-timing", "json-exchange",
             ):
                 self.assertIn(f"(process/{procedure}.md)", task_entry)

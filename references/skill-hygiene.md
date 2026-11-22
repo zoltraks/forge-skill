@@ -8,7 +8,7 @@
 > **Key items:** behavioral preservation, lifecycle states, drift classes,
 > consistency and gap classes, deduplication passes, confidence matrix, token budgets, safety rules
 
-This file is the evidence layer for `process/skill-housekeeping.md` and `process/skill-healing.md`.
+This file is the evidence layer for `process/project-housekeeping.md` and `process/skill-healing.md`.
 The procedures cite these tables, they do not restate them.
 
 Load it whenever a housekeeping or healing run reaches the audit, plan, or apply stage.

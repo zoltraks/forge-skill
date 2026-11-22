@@ -22,13 +22,13 @@ Read the sections the task needs - grep the `## ` heading for `Procedure` or `Co
 The target is a named directory carrying a `SKILL.md`.
 
 A request whose target is this repository stays in maintenance mode per
-`process/skill-maintenance.md` - self-upkeep routes to `process/housekeeping.md` or
+`process/skill-maintenance.md` - self-upkeep routes to `process/skill-housekeeping.md` or
 `process/self-healing.md`.
 
 A request to repair a defect or misfiring trigger routes to `process/skill-healing.md`,
-and a general cleanup, drift, or deduplication request routes to `process/skill-housekeeping.md`.
+and a general cleanup, drift, or deduplication request routes to `process/project-housekeeping.md`.
 
-Classify the target's layout per the table in `process/skill-housekeeping.md` - collection,
+Classify the target's layout per the table in `process/project-housekeeping.md` - collection,
 astra member, spec skill, plugin package, or foreign - before anything else.
 
 A request naming a single surface - "only the evals",
@@ -73,7 +73,7 @@ Record any request-carried directives - "keep the description under 500 chars",
 Run `python3 <skill-root>/scripts/audit-skill.py --load-profile <target>`.
 Validate each package with `python3 <skill-root>/scripts/validate-skill.py <package> --profile astra`
 for the managed layout or `--profile spec` for a portable package. For plugin and collection roots,
-use the owner checks and the collection checks in `process/skill-housekeeping.md`.
+use the owner checks and the collection checks in `process/project-housekeeping.md`.
 
 When the evals surface is in scope, run `python3 <skill-root>/scripts/compact-evals.py <target>`
 as well.

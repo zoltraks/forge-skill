@@ -224,7 +224,7 @@ member, and local patches to vendored content are forbidden.
 
 A collection target audits per member.
 Findings land as proposals inside each member's own repository - the collection's membership
-contract decides where mutations run, per `process/skill-housekeeping.md`.
+contract decides where mutations run, per `process/project-housekeeping.md`.
 
 ## Gates
 

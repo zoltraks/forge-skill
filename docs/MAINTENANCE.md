@@ -37,14 +37,19 @@ standard exception - and files and child directories do not mix without a record
 
 ## File Naming
 
-- Rule files under `process/` and `references/`:
-  two-word lowercase kebab-case - `skill-activation.md`, `source-conversion.md`.
-  Document exceptions for recognized identifiers.
+Authored filenames are lowercase kebab-case. Conventional uppercase names stay exempt -
+`README.md`, `AGENTS.md`, `LICENSE`, and the governance documents under `docs/` -
+`STYLE.md`, `VERSIONING.md`, `MAINTENANCE.md`, `SECURITY.md`, `CONTRIBUTING.md`.
+
+Procedure and rule documents carry at least two words in `<domain>-<role>` or `<verb>-<object>` form,
+keeping three or more words where meaningful - `process/` and `references/` follow it:
+`skill-development.md`, `project-housekeeping.md`, `source-conversion.md`.
+A file named for a single unambiguous thing may keep one word - `templates/map.json`,
+a fixture, or an operation name. Document exceptions for recognized identifiers.
+
 - Tools under `scripts/`: `<verb>-<object>.py` - `validate-skill.py`, `render-templates.py`.
 - Templates under `templates/`: two words plus `.template` suffix - `skill-router.template`,
-  `collection-router.template`.
-- Governance files: uppercase conventional names - `STYLE.md`, `VERSIONING.md`, `MAINTENANCE.md`,
-  `SECURITY.md`, `CONTRIBUTING.md`, `README.md`.
+  `collection-router.template`, `skill-maintenance.template`.
 
 Every new rule file carries an H1, a `## Purpose` section, and content sections,
 files over 300 lines add a `## Contents` table.

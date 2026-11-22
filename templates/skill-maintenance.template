@@ -31,9 +31,16 @@ exception - and files and child directories do not mix without a recorded reason
 
 ## File Naming
 
-- Rule files under `process/` and domain rule directories: two-word lowercase
-  kebab-case - `skill-activation.md`. Document exceptions for recognized
-  identifiers.
+Authored filenames are lowercase kebab-case. Conventional uppercase names stay
+exempt - `README.md`, `LICENSE`, `SKILL.md`, `AGENTS.md`, `CHANGELOG.md`, and the
+governance documents under `docs/`.
+
+Procedure and rule documents carry at least two words in `<domain>-<role>` or
+`<verb>-<object>` form, keeping three or more words where meaningful.
+A file named for a single unambiguous thing may keep one word - a language or
+technology name, a canonical library document, a template output, a translation
+pair, a decision record, a fixture, or an operation or phase name.
+
 - Tools under `scripts/`: `<verb>-<object>.py` - `check-update.py`.
 - Governance files: uppercase conventional names.
 

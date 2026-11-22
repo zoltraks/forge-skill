@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.3] - 2026-11-22
+
+### Added
+
+- Add the `training` working mode to the shared conventions and router template, and arm it
+  across this skill's development, review, routing, and evaluation surfaces.
+
 ## [0.5.2] - 2026-11-22
 
 ### Changed
