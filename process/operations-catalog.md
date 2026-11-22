@@ -43,6 +43,7 @@ request's language changes the cell text.
 | Layout   | migrate layouts    | adopt into astra, export to spec, package as plugin               |
 | Govern   | audit              | read-only evaluation of instructions, routes, and package hygiene |
 | Govern   | housekeep          | clean or reorganize a skill or collection                         |
+| Govern   | assess and improve | trace routes, assess context and portability, verify repairs      |
 | Govern   | optimize           | context-diet restructure of a named skill                         |
 | Govern   | inventory          | multi-root skill discovery and drift check                        |
 | Govern   | heal               | evidence-gated repair of a named external skill                   |

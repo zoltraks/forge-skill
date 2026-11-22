@@ -32,6 +32,7 @@ REFERENCE_PATTERN = re.compile(
     r"(?<![A-Za-z0-9:/])([A-Za-z0-9_.-]+/[A-Za-z0-9_./-]+\.(?:md|py|json|txt))(?![A-Za-z0-9])"
 )
 LINK_PATTERN = re.compile(r"\]\(([^)]+)\)")
+MEMBER_ROW = re.compile(r"(?m)^\|[^\n|]*\|\s*`?skills/([a-z0-9]+(?:-[a-z0-9]+)*)`?\s*\|")
 
 IGNORED_NAMES = {".git", "work", "__pycache__", ".DS_Store"}
 RESOURCE_DIRS = {"process", "references", "scripts", "templates", "docs",
@@ -79,11 +80,13 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
-def list_files(root: Path) -> list[Path]:
+def list_files(root: Path, exclude_members: bool = False) -> list[Path]:
     files: list[Path] = []
     for current, dirs, names in os.walk(root, followlinks=False):
         dirs[:] = [d for d in dirs if d not in IGNORED_NAMES]
         base = Path(current)
+        if exclude_members and base == root / "skills":
+            dirs.clear()
         for name in names:
             if name in IGNORED_NAMES:
                 continue
@@ -141,10 +144,21 @@ def parse_frontmatter(text: str) -> dict[str, str]:
     return fields
 
 
-def detect_layout(root: Path) -> str:
+def collection_members(root: Path, text: str) -> dict[str, str]:
+    declared = set(MEMBER_ROW.findall(text))
     members = root / "skills"
-    if members.is_dir() and any((child / "SKILL.md").is_file()
-                                for child in members.iterdir() if child.is_dir()):
+    present = {child.name for child in members.iterdir()
+               if child.is_dir() and (child / "SKILL.md").is_file()} if members.is_dir() else set()
+    if not declared:
+        return dict.fromkeys(sorted(present), "present")
+    states = dict.fromkeys(declared - present, "missing")
+    states.update(dict.fromkeys(declared & present, "present"))
+    states.update(dict.fromkeys(present - declared, "unregistered"))
+    return dict(sorted(states.items()))
+
+
+def detect_layout(root: Path, members: dict[str, str]) -> str:
+    if members:
         return "collection"
     if (root / ".claude-plugin" / "plugin.json").is_file():
         return "plugin"
@@ -156,7 +170,7 @@ def detect_layout(root: Path) -> str:
 def referenced_paths(body: str) -> set[str]:
     references = set(REFERENCE_PATTERN.findall(body))
     references.update(
-        match.group(1)
+        match.group(1).split("#", 1)[0]
         for match in LINK_PATTERN.finditer(body)
         if not match.group(1).startswith(("http://", "https://", "#", "mailto:"))
     )
@@ -272,7 +286,10 @@ def audit_skill(root: Path, with_profile: bool = False) -> dict:
     fields = parse_frontmatter(text)
     if fields.get("name"):
         record["name"] = fields["name"]
-    record["layout"] = detect_layout(root)
+    members = collection_members(root, text)
+    record["layout"] = detect_layout(root, members)
+    if members:
+        record["members"] = members
     if record["layout"] == "astra":
         record["operations_surface"] = (
             "ok" if (root / "process" / "operations-catalog.md").is_file()
@@ -289,7 +306,7 @@ def audit_skill(root: Path, with_profile: bool = False) -> dict:
         )
         record["operations_surface"] = "ok" if has_enum else "unstated"
 
-    files = list_files(root)
+    files = list_files(root, exclude_members=bool(members))
     record["files"] = len(files)
     record["package_hash"] = package_hash(root, files)
 
@@ -330,7 +347,7 @@ def audit_skill(root: Path, with_profile: bool = False) -> dict:
     total_chars = len(text)
     lines = len(text.splitlines())
     for path in files:
-        if path.suffix in {".md", ".py", ".json", ".txt", ".template"}:
+        if path != skill_file and path.suffix in {".md", ".py", ".json", ".txt", ".template"}:
             try:
                 content = path.read_text(encoding="utf-8")
             except (OSError, UnicodeDecodeError):
@@ -403,15 +420,9 @@ def audit_target(raw: str, with_profile: bool = False) -> list[dict]:
     if not root.is_dir():
         return [{"path": str(root), "name": root.name, "state": "invalid",
                  "error": "directory does not exist"}]
-    if (root / "skills").is_dir() and any(
-            (child / "SKILL.md").is_file()
-            for child in (root / "skills").iterdir() if child.is_dir()):
-        records = [audit_skill(root, with_profile)]
-        for child in sorted((root / "skills").iterdir()):
-            if child.is_dir() and (child / "SKILL.md").is_file():
-                records.append(audit_skill(child, with_profile))
-        return records
-    return [audit_skill(root, with_profile)]
+    index = audit_skill(root, with_profile)
+    return [index, *(audit_skill(root / "skills" / name, with_profile)
+                     for name, state in index.get("members", {}).items() if state != "missing")]
 
 
 def print_record(record: dict) -> None:
@@ -431,6 +442,8 @@ def print_record(record: dict) -> None:
         print(f"  note_ref={ref}")
     for orphan in record["orphans"]:
         print(f"  orphan={orphan}")
+    for name, state in record.get("members", {}).items():
+        print(f"  member={name} state={state}")
     if record["operations_surface"] not in ("ok", "unknown"):
         print(f"  operations_surface={record['operations_surface']}")
     profile = record.get("load_profile")

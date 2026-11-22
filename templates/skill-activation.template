@@ -4,7 +4,7 @@
 
 > **Scope:** Enablement procedure for requests that activate the skill without naming a
 > task
-> **Key items:** bare activation, referent resolution, update check, enablement response,
+> **Key items:** bare activation, referent resolution, enablement response,
 > standby contract, mode hand-off
 
 This file defines the intake for a request that names the skill but no work.
@@ -61,6 +61,9 @@ Under JSON exchange a genuine ambiguity emits as the `mode-selection` `choice`
 parameter per `process/json-exchange.md`.
 
 ## Procedure
+
+On bare `use`, follow Skill Update Check in `SKILL.md` and reuse the session's result
+for this checkout when available.
 
 1. Confirm the router state - the loaded `SKILL.md` is the enabled state, re-read it
    when it may have changed during the session.

@@ -132,6 +132,38 @@ class AuditSkillTests(unittest.TestCase):
             self.assertEqual(present.returncode, 0, present.stderr)
             self.assertEqual(json.loads(present.stdout)["targets"][0]["operations_surface"], "ok")
 
+    def test_collection_roster_tracks_missing_members_and_hashes_the_index_separately(self) -> None:
+        with tempfile.TemporaryDirectory() as scratch:
+            root = Path(scratch) / "my-collection"
+            root.mkdir()
+            (root / "SKILL.md").write_text(
+                "---\nname: my-collection\ndescription: Collection.\n---\n# Index\n\n"
+                "| Member | Path | Purpose |\n|---|---|---|\n"
+                "| Planned | `skills/member-one` | Example skill |\n",
+                encoding="utf-8",
+            )
+            before = json.loads(run_audit("--json", str(root)).stdout)["targets"]
+            self.assertEqual(before[0]["layout"], "collection")
+            self.assertEqual(before[0]["members"], {"member-one": "missing"})
+            make_skill(root / "skills", "member-one")
+            make_skill(root / "skills", "member-two")
+            after = json.loads(run_audit("--json", str(root)).stdout)["targets"]
+            self.assertEqual(after[0]["members"], {
+                "member-one": "present", "member-two": "unregistered",
+            })
+            self.assertEqual(after[0]["package_hash"], before[0]["package_hash"])
+            self.assertEqual([record["name"] for record in after[1:]], ["member-one", "member-two"])
+
+    def test_local_link_fragment_is_not_a_missing_file(self) -> None:
+        with tempfile.TemporaryDirectory() as scratch:
+            skill = make_skill(Path(scratch))
+            with (skill / "SKILL.md").open("a", encoding="utf-8") as entry:
+                entry.write("\nRead [notes](process/notes.md#notes) and [missing](process/other.md#setup).\n")
+            result = run_audit("--json", str(skill))
+            self.assertEqual(result.returncode, 0, result.stderr)
+            record = json.loads(result.stdout)["targets"][0]
+            self.assertEqual(record["broken_refs"], ["process/other.md"])
+
     def test_discover_reports_exact_duplicate(self) -> None:
         with tempfile.TemporaryDirectory() as scratch:
             base = Path(scratch)

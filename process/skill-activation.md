@@ -4,7 +4,7 @@
 
 > **Scope:** Enablement procedure for requests that activate the skill without naming a task
 >
-> **Key items:** bare activation, referent resolution, update check, enablement response,
+> **Key items:** bare activation, referent resolution, enablement response,
 > standby contract, mode hand-off
 
 This file defines the intake for a request that names the skill but no work.
@@ -35,9 +35,8 @@ Under JSON exchange the referent ask emits as the `skill-selection` `choice` par
 A bare activation names the skill and nothing else - no skill to create, no source to analyze,
 no collection to generate, and no maintenance request.
 
-An `"update forge-skill"` or context-resolved `"update the skill"` request is not a bare activation.
-It routes to `process/session-review.md`, the self-improvement routine,
-on every request without a separate "improve" keyword.
+A standalone `update` request follows Skill Update Check in `SKILL.md`.
+A request to improve from session lessons follows `process/session-review.md`.
 
 An activation may also name a working target - a repository, directory,
 or document set - while still naming no operation: "use forge on the docs repository".
@@ -65,6 +64,10 @@ Under JSON exchange a genuine ambiguity emits as the `mode-selection` `choice` p
 `process/json-exchange.md`.
 
 ## Procedure
+
+On a bare `use`, follow Skill Update Check in `SKILL.md`.
+Reuse this session's result for the checkout when available.
+Continue with the installed package when the check cannot run.
 
 1. Confirm the router state - the loaded `SKILL.md` is the enabled state,
    re-read it when it may have changed during the session.

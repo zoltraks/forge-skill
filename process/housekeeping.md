@@ -16,7 +16,7 @@ instead - this routine owns the repository's own files only.
 
 ## Procedure
 
-1. Run `scripts/check-update.py` once and report upstream state.
+1. Report local Git state when available. Check upstream only if requested and authorized.
 2. Reconcile the resource map against `process/`, `references/`, `templates/`, `scripts/`, `tests/`,
    `docs/`, and `evals/` - every shipped resource must be registered in its directory's `README.md`
    index, every routed procedure must carry an Operations table row in `SKILL.md`,

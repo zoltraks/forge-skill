@@ -52,26 +52,17 @@ the same change set.
 
 ## Usage
 
-- Member packages must be on disk before any use. Whenever a skill is going to be
-  used - a bare collection activation or a request naming a member - first run the
-  fetch step for the collection's membership model: `git submodule update --init`
-  for submodule members, nothing for tracked members. A skill whose files are not
-  on disk cannot be loaded, routed to, or reported on.
-- Read the member skill's own `SKILL.md` before acting - it is the runtime contract
-  for that skill.
-- A request naming a member skill loads that skill directly, fetching it first when
-  its membership model requires. This index only disambiguates requests that name no
-  member.
-- A task that names no member is matched against every member's description, not
-  just the closest one - all members whose scope covers part of the task are
-  fetched and loaded together, and each applies its own procedures to the part it
-  covers. Picking a single recommended member and stopping there is wrong when
-  several members are applicable.
-- A bare `use {{collection-name}}` request enables every member in roster order:
-  ensure every member is on disk first - fetching any missing submodule member -
-  load each member's `SKILL.md` and run its own bare-activation procedure, then
-  answer once with the Enablement Response below and wait for the named task - the
-  index performs no operation itself.
+- On the first bare `use {{collection-name}}` in a session, follow the update procedure in
+  `process/synchronization.md` when access is available. Then read the local roster and wait.
+  Read only local member metadata for version details. Leave missing checkouts as reported.
+- Resolve each requested operation and target. Shortlist from the roster and consult the
+  candidates' frontmatter. Choose one primary member per operation, including the explicitly
+  requested members. Add other members for distinct work the request requires.
+- Load each selected member's `SKILL.md` when its operation begins. Resolve procedure files
+  relative to that member. Hand off relevant artifacts and resolved constraints between operations.
+  Use the host's loader if it resolves to this checkout. Otherwise read the local entry point.
+- Materialize only a selected missing submodule when authorized. If the member remains unavailable,
+  report its affected operation and continue independent work.
 - A request to merge remote, synchronize, or update the collection and its members
   runs `process/synchronization.md` - it resolves fetch, fast-forward, and push per
   the collection's membership model.

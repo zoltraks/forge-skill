@@ -70,8 +70,10 @@ Record any request-carried directives - "keep the description under 500 chars",
 
 ### 2. Measure
 
-Run `python3 <skill-root>/scripts/audit-skill.py --load-profile <target>` and
-`python3 <skill-root>/scripts/validate-skill.py --profile <detected>`.
+Run `python3 <skill-root>/scripts/audit-skill.py --load-profile <target>`.
+Validate each package with `python3 <skill-root>/scripts/validate-skill.py <package> --profile astra`
+for the managed layout or `--profile spec` for a portable package. For plugin and collection roots,
+use the owner checks and the collection checks in `process/skill-housekeeping.md`.
 
 When the evals surface is in scope, run `python3 <skill-root>/scripts/compact-evals.py <target>`
 as well.
@@ -144,7 +146,7 @@ A verbatim-vendored file never takes a local patch - its internal drift findings
 
 ### 6. Verify
 
-Re-run `--load-profile` and both validators on the mutated tree.
+Re-run `--load-profile` and the baseline validators on the mutated tree.
 
 Attribute battery findings only after diffing them against the same checks run before the first
 mutation - a validator or editorial-battery FAIL that existed pre-edit is baseline state,

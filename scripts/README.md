@@ -13,7 +13,7 @@ The tools are self-contained single files, standard library only.
 
 | Tool                  | Class        | What it does                                                                                                             |
 |-----------------------|--------------|--------------------------------------------------------------------------------------------------------------------------|
-| `check-update.py`     | read-only*   | Once-per-session upstream check, `STATUS` + key=value                                                                    |
+| `check-update.py`     | read-only*   | Explicit upstream check, `STATUS` + key=value                                                                    |
 | `validate-skill.py`   | read-only    | Validates Forge or a generated tree per `--profile`, never runs targets                                                  |
 | `render-templates.py` | staged-write | Renders templates to staging, writes target on `--write`                                                                 |
 | `convert-source.py`   | converter    | Converts a local source via an approved MarkItDown                                                                       |

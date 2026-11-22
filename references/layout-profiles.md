@@ -18,7 +18,7 @@ Read the sections the task needs - grep the `## ` heading for `Profiles` or `Har
 
 | Profile  | Package                                                       | Consumed by                        |
 |----------|---------------------------------------------------------------|------------------------------------|
-| `astra`  | Full member contract per `references/astra-conventions.md`    | astra-skills collection members    |
+| `astra`  | Full member contract per `references/astra-conventions.md`    | managed collection members    |
 | `spec`   | Minimal spec package per `references/skills-specification.md` | Any spec-conformant agent host     |
 | `plugin` | A `spec` skill inside Claude Code plugin packaging            | Claude Code plugin and marketplace |
 
@@ -85,7 +85,7 @@ entries are the pattern.
 | Direct placement   | Copy the package into the host's discovery path                      |
 | Plugin marketplace | `.claude-plugin/marketplace.json` registry, install by name          |
 | Registry CLI       | skills.sh and similar one-command installers                         |
-| Git submodule      | Pinned external repository - the astra-skills collection's mechanism |
+| Git submodule      | Pinned external member repository |
 | Tracked directory  | Member lives inside the collection repository as a tracked path      |
 
 ## Special Files

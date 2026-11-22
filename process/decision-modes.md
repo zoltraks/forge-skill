@@ -99,7 +99,7 @@ overwrite existing data, delete files, publish, or commit.
 Even on a no-question run,
 a separately gated action requires its own approval or is skipped.
 
-The Skill Update Check runs normally when network access is already authorized. When it is not,
+A requested upstream check runs when network access is already authorized. When it is not,
 fully autonomous mode records a `network-check-skipped` decision instead of fetching or asking,
 then uses the loaded router.
 

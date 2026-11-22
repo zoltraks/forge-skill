@@ -11,8 +11,8 @@
 This file defines the lifecycle-management path of operation mode: the agent audits and,
 on approval, reorganizes, optimizes, and cleans a named target.
 
-Follow it for requests like "housekeep this skill", "clean up the skill collection",
-"reorganize <skill>", or "check my skills for drift".
+Follow it for assessment, cleanup, or combined improvement requests against an existing skill
+or collection, including "assess and improve these skills" and "check my skills for drift".
 
 A request to optimize a named skill's context cost - "optimize <skill>", "slim <skill>",
 "reduce <skill>'s token cost" - routes to `process/skill-optimization.md` instead.
@@ -68,23 +68,42 @@ Stages 1-4 are read-only - nothing mutates before the plan resolves.
 
 ### 1. Intake
 
-Record the operation, mode, target path,
-and resolved layout in a run ledger at `work/<YYYY-MM>/<YYYY-MM-DD>/housekeep-run-<id>/state.json`
-inside this repository's gitignored workspace.
+Record the operation, mode, target path, and resolved layout in the review notes.
+Use host scratch storage if a persistent ledger is useful. The installed skill can be read-only.
 
 ### 2. Inventory
 
 Run `python3 <skill-root>/scripts/audit-skill.py <target>` - for multi-root discovery add
 `--discover` and load `references/platform-paths.md`.
 
-The inventory records per skill: path, layout, lifecycle state, package hash, file and line counts,
-token estimates, and copy relationships.
+The inventory records the index and each available member separately, with package hash,
+file and line counts, and estimated tokens. Record missing and unregistered members as coverage
+gaps. Keep missing checkouts out of execution and record whether their routes remain usable.
 
 ### 3. Audit
 
 Load `references/skill-hygiene.md` for finding classes and `references/instruction-patterns.md` for
 the Operation Review.
 Trace the affected routes, report any sampled scope, and include evidence for each finding.
+
+**Evidence for portability and context**
+
+- Use the [Agent Skills specification](https://agentskills.io/specification) for format requirements
+  and the [creator guidance](https://agentskills.io/skill-creation/best-practices) for recommendations.
+- Check the target host's primary documentation for discovery, invocation, path handling, and
+  permissions. Consult [Claude Code](https://code.claude.com/docs/en/skills),
+  [Codex](https://learn.chatgpt.com/docs/build-skills), or
+  [DeepSeek Harness](https://deepseek-harness.github.io/deepseek-harness/reference/subsystems/skills)
+  where applicable. Record the host and version examined when behavior is version-sensitive.
+- Trace a positive task, a near miss, and a bare activation from discovery through delivery.
+  For a collection, add an explicit member request and a multi-operation request with a handoff.
+  For each member, resolve the same task with that package alone and its target elsewhere.
+- For each route record the selected operation, first requirement, files needed by phase, optional
+  resources left deferred, and validation outcome. Use `--load-profile` for static size estimates.
+  Record actual files read and token counts only when a host run exposes them.
+- For host replay, use fresh sessions with the same prompts and allowed tools on the baseline and
+  revised copies. Evaluate selection, read order, unnecessary loads, and the output separately.
+  Follow the [Agent Skills eval guide](https://agentskills.io/skill-creation/evaluating-skills).
 
 - Record portable conformance, Forge profile validation, and the owner's validator separately.
   Apply the collection checks below to collection indexes. Apply the resolved profile to members.
@@ -126,8 +145,9 @@ For a phased workflow, state what must be read before the dependent action and w
 For a tooling discrepancy, include a failing fixture and a valid adjacent case when practical.
 Distinguish proposed verification from checks actually run.
 
-Present the plan per the interaction mode.
-Nothing mutates before this point - a bare "audit" or "check" request ends here by design.
+Present the plan per the interaction mode. An assessment-only request ends here.
+For a combined request, apply fixes already authorized within the stated change scope after the
+baseline and plan are recorded. Ask at any unresolved material choice or approval gate.
 
 ### 5. Apply
 
@@ -170,10 +190,15 @@ A collection adds index-level checks on top of per-member audits:
   ahead of its pin is a pending re-pin to report, never a checkout to rewind.
 - Collection documents carry a single version source per the collection's versioning rules.
 
-Member mutations obey the target collection's own membership contract.
-For submodule members, per-member findings produce proposals to apply inside the member's own
-repository - the collection never patches member checkouts on its own authority.
-Tracked members mutate in place under the collection's rules.
+Member mutations obey the target collection's membership contract and each member's own rules.
+Record the owning repository on every finding. For a submodule, authorized member edits run with
+that checkout as the working tree. Root edits and member edits retain separate validation, version
+records, and proposed commits. Update collection pins only after the member commits exist and the
+collection authorizes the re-pin. Tracked members follow the single repository's rules.
+
+For shared instructions, identify the collection-owned contract change first, then apply authorized
+local updates through each affected member's maintenance entry point. Keep member runtime paths
+within the package and cross-member handoffs in the collection router.
 
 ## Multi-Root
 

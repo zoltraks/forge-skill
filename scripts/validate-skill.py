@@ -250,15 +250,14 @@ def strip_code(content: str) -> str:
 
 
 def validate_naming(root: Path, issues: list[str], profile: str) -> None:
-    compass_assets = {"COMPONENT.md", "MEMORY.md", "PREPARATION.md"}
+    canonical_assets = {"COMPONENT.md", "MEMORY.md", "PREPARATION.md"}
     advisory: list[str] = []
     for directory in ("process", "references"):
         base = root / directory
         if not base.is_dir():
             continue
         for path in sorted(base.glob("*.md")):
-            if (profile == "astra" and root.name == "compass-skill"
-                    and directory == "references" and path.name in compass_assets):
+            if profile == "astra" and directory == "references" and path.name in canonical_assets:
                 continue
             if path.name in NAMING_EXEMPTIONS:
                 continue
@@ -279,7 +278,7 @@ def validate_naming(root: Path, issues: list[str], profile: str) -> None:
 
 
 def relative_name(path: Path, root: Path) -> str:
-    return str(path.relative_to(root))
+    return path.relative_to(root).as_posix()
 
 
 def validate_evals(root: Path, fields: dict[str, str], issues: list[str],
@@ -292,28 +291,28 @@ def validate_evals(root: Path, fields: dict[str, str], issues: list[str],
     except (OSError, json.JSONDecodeError) as error:
         issue(f"evals/evals.json is not valid JSON: {error}", issues)
         return
-    if profile == "astra" and root.name == fields.get("name") == "vista-skill" and isinstance(data, list):
+    if profile == "astra" and isinstance(data, list):
         identifiers = set()
         if not data:
-            issue("Vista evals must contain at least one case", issues)
+            issue("Bare-list evals must contain at least one case", issues)
         for position, item in enumerate(data, start=1):
             if not isinstance(item, dict):
-                issue(f"Vista eval {position} is not an object", issues)
+                issue(f"eval {position} is not an object", issues)
                 continue
             identifier = item.get("id")
             if not isinstance(identifier, str) or not identifier.strip() or identifier in identifiers:
-                issue(f"Vista eval {position} has a missing or duplicate string id", issues)
+                issue(f"eval {position} has a missing or duplicate string id", issues)
             else:
                 identifiers.add(identifier)
             if not isinstance(item.get("query"), str) or not item["query"].strip():
-                issue(f"Vista eval {position} has no query", issues)
+                issue(f"eval {position} has no query", issues)
             if not isinstance(item.get("should_trigger"), bool):
-                issue(f"Vista eval {position} has no boolean should_trigger", issues)
+                issue(f"eval {position} has no boolean should_trigger", issues)
             expectations = item.get("expectations")
             if not isinstance(expectations, list) or not expectations or any(
                 not isinstance(value, str) or not value.strip() for value in expectations
             ):
-                issue(f"Vista eval {position} has no valid expectations", issues)
+                issue(f"eval {position} has no valid expectations", issues)
         return
     if not isinstance(data, dict) or not isinstance(data.get("evals"), list):
         issue("evals/evals.json must contain an evals array", issues)

@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.5.2] - 2026-11-22
+
+### Changed
+
+- Assess skill and collection routing, lazy loading, and standalone use with route traces and
+  host-specific replay criteria.
+- Report missing and unregistered collection members and measure index and member packages separately.
+- Validate managed layout variants by their package structure and generate routers with deferred
+  member loading.
+- Preserve once-per-session startup checks and reuse results from coordinated collection updates.
+
 ## [0.5.1] - 2026-11-21
 
 ### Added

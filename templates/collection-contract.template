@@ -25,8 +25,8 @@ operations on assumption.
 
 ## Update Check
 
-Every member runs its `scripts/check-update.py` once per session, before any other step
-of a loaded skill, and never repeats it within the session.
+Run an eligible update check on first bare use in a session, or on request.
+Reuse results for checkouts already covered by a coordinated collection update.
 
 The check reports the upstream tip as a full `tip_sha` commit hash plus `tip_date`. The
 update path applies that reported commit with `git merge --ff-only <tip_sha>` - gated on

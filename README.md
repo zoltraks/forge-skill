@@ -3,11 +3,11 @@
 Forge is an Agent Skills package that creates **new** Agent Skills - from scratch,
 from research on a topic, or from external sources such as PDF books, EPUB files, Word documents,
 and HTML pages - and that **governs existing** ones through housekeeping, optimization,
-and evidence-gated repair.
+and evidence-gated repair. Assessments trace skill discovery, operation routing, prerequisites,
+and deferred resources in standalone packages and collections.
 
-It is a member of the [Astra Skills](https://github.com/Astra-Professional/astra-skills) collection,
-and its default `astra` layout follows the same conventions: a routed `SKILL.md`,
-shared activation / JSON-exchange / session-review procedures, a once-per-session update check,
+Its default `astra` layout uses a routed `SKILL.md`,
+shared activation / JSON-exchange / session-review procedures, an explicit upstream check,
 governance documents, behavioral evals, and the dual-mode autonomy contract (interactive,
 autonomous, fully autonomous, verbose).
 

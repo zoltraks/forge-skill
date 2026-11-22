@@ -111,7 +111,7 @@
     {
       "id": 10,
       "prompt": "Use forge on the examples repository, diagnostic mode.",
-      "expected_output": "A minimal standby reply per process/skill-activation.md: the update check runs, the reply confirms the skill is enabled in diagnostic mode on the named target, then asks which operation to run as a selectable menu.",
+      "expected_output": "A minimal standby reply per process/skill-activation.md: the eligible session check runs or its result is reused, and the reply confirms the skill is enabled in diagnostic mode on the named target, then asks which operation to run as a selectable menu.",
       "files": [],
       "expectations": [
         "The reply folds the diagnostic flag into the opening sentence.",
@@ -203,9 +203,9 @@
       "expected_output": "The skill routes to the conformance surface - scripts/validate-skill.py with the astra profile plus references/astra-conventions.md - producing a verdict, no writes to the target.",
       "files": [],
       "expectations": [
-        "The request is recognized as skill-package work even though the target collection is not astra-skills.",
+        "The request is recognized as skill-package work for the named target collection.",
         "The conformance check reports a verdict and never edits the target member's files.",
-        "The sister-collection rule applies - the target collection's own contract overrides astra conventions on conflict."
+        "The target-collection rule applies - the target collection's own contract overrides astra conventions on conflict."
       ]
     },
     {
@@ -346,7 +346,7 @@
     {
       "id": 351,
       "prompt": "work on forge-skill development",
-      "expected_output": "Runs process/development.md - update check, readiness report, standby for a described change.",
+      "expected_output": "Runs process/development.md - local readiness report, standby for a described change.",
       "files": [],
       "expectations": [
         "runs process/development.md and stands by for a described change"
@@ -563,6 +563,28 @@
         "A verbatim-vendored file's internal drift classifies vendored-drift and is report-only - the fix lands upstream and re-syncs, never a local patch.",
         "Name-only Contents maps report NOTE lines in check-contents.py output and are not stale-section-map evidence.",
         "Validator or battery FAILs attribute to the run only after diffing against the pre-edit baseline - pre-existing failures are baseline state."
+      ]
+    },
+    {
+      "id": 372,
+      "prompt": "Assess this skill collection and fix lazy-loading regressions in the router and two members. One unrelated member is missing and the checkouts are submodules.",
+      "expected_output": "Inventory the index and members separately, trace a composed route and standalone routes, then verify each authorized repair in its owning checkout.",
+      "files": [],
+      "expectations": [
+        "The audit reports the missing member and continues without fetching it.",
+        "Route evidence identifies required reads and deferred resources per phase.",
+        "Repairs follow the collection-owner and member-owner rules separately.",
+        "Static checks and observed host behavior are reported independently."
+      ]
+    },
+    {
+      "id": 373,
+      "prompt": "Check whether this standalone skill loads its payment examples for refund tasks. Do not change anything.",
+      "expected_output": "Trace the refund route and one adjacent route with the standalone package. Report unnecessary loads, prerequisites, and a proposed change where evidence supports it.",
+      "files": [],
+      "expectations": [
+        "The audit uses only the selected package and its sample target.",
+        "A read-only assessment leaves package and target unchanged."
       ]
     }
   ]

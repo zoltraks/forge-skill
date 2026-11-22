@@ -60,9 +60,9 @@ class ValidateSkillTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn("PASS", result.stdout)
 
-    def test_compass_canonical_names_are_scoped(self) -> None:
+    def test_recognized_canonical_names_are_scoped(self) -> None:
         with tempfile.TemporaryDirectory() as scratch:
-            skill = make_skill(Path(scratch), "compass-skill")
+            skill = make_skill(Path(scratch))
             references = skill / "references"
             references.mkdir()
             (references / "PREPARATION.md").write_text("# Canonical asset\n")
@@ -73,9 +73,9 @@ class ValidateSkillTests(unittest.TestCase):
             self.assertIn("references/OTHER.md is not lowercase kebab-case", result.stdout)
             self.assertNotIn("references/PREPARATION.md is not lowercase kebab-case", result.stdout)
 
-    def test_vista_evals_validate_the_member_format(self) -> None:
+    def test_bare_list_evals_validate_by_structure(self) -> None:
         with tempfile.TemporaryDirectory() as scratch:
-            skill = make_skill(Path(scratch), "vista-skill")
+            skill = make_skill(Path(scratch))
             evals = skill / "evals" / "evals.json"
             case = {"id": "example", "query": "Design a site.", "should_trigger": True,
                     "expectations": ["Select the design route."]}

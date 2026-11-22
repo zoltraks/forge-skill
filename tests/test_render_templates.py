@@ -169,8 +169,7 @@ class RenderTemplatesTests(unittest.TestCase):
                 "session-review", "operation-timing", "json-exchange",
             ):
                 self.assertIn(f"(process/{procedure}.md)", task_entry)
-            self.assertIn("read every file required", task_entry)
-            self.assertIn("Defer later-phase material", task_entry)
+            self.assertIn("required resources as each phase begins", task_entry)
             validator = subprocess.run(
                 [sys.executable, str(REPO_ROOT / "scripts" / "validate-skill.py"),
                  str(target)],

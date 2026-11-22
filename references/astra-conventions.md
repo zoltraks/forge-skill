@@ -2,13 +2,12 @@
 
 ## Purpose
 
-> **Scope:** The compatibility contract a generated skill must satisfy to sit beside the
-> astra-skills collection members
+> **Scope:** The managed-member profile for a generated skill or collection
 >
 > **Key items:** shared procedures, update check, review modes, repository conventions,
 > registration contract
 
-This file condenses the astra-skills member contract for generation use.
+This file defines the managed-member profile shipped with Forge.
 It is the authority for phase 2's compatibility matrix when the run's layout profile is `astra` -
 the profile set is defined in `references/layout-profiles.md`,
 and the minimal contract for the `spec` profile lives in `references/skills-specification.md`.
@@ -21,7 +20,7 @@ for `Repository Conventions` or `Collection Membership`.
 A compatible member carries:
 
 - `SKILL.md` - the runtime router with YAML frontmatter (`name`, `description`, `license`,
-  `compatibility`, `metadata.version`), modes, an explicit upstream update check, trigger keywords,
+  `compatibility`, `metadata.version`), scope, and a once-per-session automatic or on-request upstream check,
   a shared Task Entry table, an operations table,
   a resource map pointing at each directory's `README.md` index, and boundaries.
   Under 500 lines - keep it lean, per-file catalogs live in the indexes, not the router.
@@ -66,7 +65,7 @@ A compatible member carries:
 - `process/self-healing.md` - the member self-repair loop: evaluate, patch, replay, promote,
   with the safety taxonomy and external-verifier rule.
 - `process/development.md` - standby-for-specification mode:
-  the named trigger runs the update check, reports readiness, and waits for a described change.
+  the named trigger reports local readiness and uses a supplied change or waits for it.
 - `scripts/check-update.py` - the shared verdict contract:
   `STATUS <verdict>` plus `key=value` lines, `tip_sha` / `tip_date` after upstream resolution,
   always exit 0, merge path via `git merge --ff-only <tip_sha>` gated on `ahead=0` and `dirty=no`.
@@ -129,11 +128,9 @@ A member is a standalone package: a shipped member file never names a sibling me
 never carries a `../<sibling>` path, and never assumes collection files exist - cross-member
 composition is orchestrated only by collection documents.
 
-## Sister Collections
+## Target Collections
 
-A second collection modeled on the same member contract - shared procedures, update check,
-review modes, and repository conventions above - accepts the `astra` profile for conformance checks
-even though it is not the astra-skills collection itself.
+The `astra` profile checks the managed-member conventions described above.
 
 Validate such a member with `scripts/validate-skill.py --profile astra` and treat the collection's
 own member contract as authoritative for per-collection deltas - membership model, member naming,

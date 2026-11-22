@@ -56,7 +56,7 @@ The member contract on top of the universal set:
 | `process/decision-modes.md`     | Interaction-mode matrix                                        |
 | `process/skill-maintenance.md`  | Self-maintenance intake                                        |
 | `process/README.md`             | Procedure index                                                |
-| `scripts/check-update.py`       | Once-per-session upstream check                                |
+| `scripts/check-update.py`       | Explicit upstream check                                |
 | `scripts/validate-skill.py`     | Read-only validator                                            |
 | `scripts/README.md`             | Tool index                                                     |
 | `docs/` governance set          | STYLE, VERSIONING, MAINTENANCE, CONTRIBUTING, SECURITY, README |

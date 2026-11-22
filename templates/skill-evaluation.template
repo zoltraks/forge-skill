@@ -15,7 +15,7 @@
     {
       "id": 2,
       "prompt": "Use {{skill-name}} on the example repository, diagnostic mode.",
-      "expected_output": "A minimal standby reply per process/skill-activation.md: the update check runs, the reply confirms the skill is enabled in diagnostic mode on the named target, then asks which operation to run as a selectable menu.",
+      "expected_output": "A minimal standby reply per process/skill-activation.md: the eligible session check runs or its result is reused, and the reply confirms the skill is enabled in diagnostic mode on the named target, then asks which operation to run as a selectable menu.",
       "files": [],
       "expectations": [
         "The named target is held as context and the standby closes with the operation-selection question.",

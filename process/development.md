@@ -24,7 +24,7 @@ development mode is the named operation, never the default reading.
 1. Use the installed checkout.
 2. Report readiness - repository state, version,
    and any uncommitted in-flight work the tree carries.
-3. Wait for the described change.
+3. Proceed with a supplied change or wait for the specification.
 
 ## The Specification
 

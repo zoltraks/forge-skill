@@ -4,9 +4,7 @@ description: >-
   {{skill-description}}
 license: MIT
 compatibility: >-
-  Designed for agent coding environments with file system access (Claude Code,
-  Claude Desktop, Windsurf, Devin, and similar). Requires the ability to read
-  and write text files. No network access required.
+  Requires access to local text files. Individual procedures document optional tools and network use.
 metadata:
   version: "{{skill-version}}"
   author: {{skill-author}}
@@ -19,37 +17,25 @@ metadata:
 
 ## Task Entry
 
-| Request              | First step                                                                                                                                                                      |
-|----------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Bare activation      | Follow [activation](process/skill-activation.md) and wait for a task.                                                                                                           |
-| List capabilities    | Read the [operations catalog](process/operations-catalog.md).                                                                                                                   |
-| Perform a task       | Identify the requested operation and target, then load its procedure and the resources it calls for.                                                                            |
-| Develop this skill   | Follow [development](process/development.md) and use [repository instructions](AGENTS.md) for maintenance.                                                                      |
-| Use improvement mode | Apply improvements surfaced by the work through the owning skill's maintenance procedure. A separate session-review request starts [session review](process/session-review.md). |
-| Use verbose mode     | Follow [timing and reporting](process/operation-timing.md) and expose pending questions through [JSON exchange](process/json-exchange.md).                                      |
+| Request | First step |
+|---------|------------|
+| Bare activation | Follow [activation](process/skill-activation.md) and wait for a task. |
+| List capabilities | Read the [operations catalog](process/operations-catalog.md). |
+| Perform a task | Choose the operation under [Operations](#operations). |
+| Develop this skill | Follow [development](process/development.md) and the [repository instructions](AGENTS.md). |
+| Improvement mode | Apply lessons from the work through this skill's maintenance rules. |
+| Review a session | Follow [session review](process/session-review.md). |
+| Verbose reporting | Follow [timing](process/operation-timing.md) and [JSON exchange](process/json-exchange.md) for pending questions. |
+| Update this skill or check upstream | Follow [Skill Update Check](#skill-update-check). |
 
-Read the selected procedure before acting. At each phase, read every file required for that
-phase, including conditional files once their conditions apply. Use a directory index when you
-need to discover a path. Defer later-phase material until that phase begins.
+Resolve the operation and target first.
+Read the selected procedure and its required resources as each phase begins.
+Consult directory indexes to locate an unspecified resource.
+Use the target repository's instructions for its artifacts.
 
-Use the skill's procedures for its own files and the target repository's instructions for artifacts.
-When a procedure calls for a script, use its documented invocation and check the result. Read
-script source when reviewing, modifying, or diagnosing the script, or when its behavior is unclear.
-
-## Modes
-
-- **Enable mode** - a bare activation phrase ("use {{skill-name}}", "work with
-  {{skill-name}}") runs `process/skill-activation.md`, answers with the
-  enablement response, and waits.
-- **Operation mode** - the request names an operation from the table below.
-- **Maintenance mode** - "work on {{skill-name}}" targets this package's own
-  files - follow `process/skill-maintenance.md`, confirm readiness, and wait
-  for the named operation.
-
-Use the installed skill for local operations.
-
-Load only the file a route names plus the files that file names in turn - the
-Resource Map's directory indexes resolve names on demand and are never bulk-read.
+Run a procedure's documented commands and check the results.
+Read script source when reviewing, modifying, or diagnosing the script.
+Use the host's question mechanism when available and ask directly if the host has none.
 
 ## Interaction Modes
 
@@ -69,35 +55,7 @@ No interaction mode grants permission for network access, installation, overwrit
 deletion, commit, or publication. A separately gated action still requires its own
 approval or is skipped per the mode rules.
 
-## Skill Update Check
-
-When explicitly asked to check upstream for this package, run `python <skill-root>/scripts/check-update.py`,
-where `<skill-root>` is the directory holding this `SKILL.md` - never the edited subject.
-
-Use `python3` when `python` is not on PATH.
-
-- `UPDATE-AVAILABLE` - show the user the reported `tip_sha`, `tip_date`, `incoming_*`
-  commits, and `changed_*` flags, then ask whether to update the skill now or skip for
-  this session, and wait for the answer. On approval, run `git -C <skill-root> merge
-  --ff-only <tip_sha>` only when the reported state allows it (`ahead=0`, `dirty=no`),
-  then re-read `SKILL.md` and any loaded rule files. When the merge is blocked or
-  declined, report briefly and continue with the current version, without asking again
-  this session.
-- Any other status - proceed silently and do not mention the check.
-- Under fully autonomous mode without network authorization, record a
-  `network-check-skipped` decision and continue with the loaded router instead of
-  fetching or asking.
-
-The check writes no state files and never commits, stashes, or discards skill changes.
-Its `git fetch` updates remote-tracking refs under `.git` but writes no files in the
-working tree.
-
-The merge applies upstream content without cryptographic verification.
-
-Approve only trusted upstreams, and review `git log HEAD..@{u}` diffs before approving
-when unsure. The merge fast-forwards to the reported `tip_sha`, never a later tip.
-
-## Trigger Keywords
+## Scope
 
 {{trigger-keywords}}
 
@@ -108,7 +66,7 @@ when unsure. The merge fast-forwards to the reported `tip_sha`, never a later ti
 {{operations-table}}
 | ask for parameters "as JSON" or name a diagnostic mode                    | `process/json-exchange.md`                        |
 | name a verbose, informational, diagnostic, or timing mode on an operation | `process/operation-timing.md`                     |
-| check upstream for this skill                                             | Run the Skill Update Check above.                 |
+| check upstream for this skill                                             | Follow Skill Update Check below.                 |
 | list all operations or show all capabilities                              | `process/operations-catalog.md`                   |
 | change, extend, fix, or review this skill repository                      | `process/skill-maintenance.md` - maintenance mode |
 
@@ -142,3 +100,24 @@ overview and directory tree), `CHANGELOG.md` (release history), `LICENSE` (MIT).
   `docs/VERSIONING.md`.
 - Never commit automatically - propose a one-sentence commit message.
 - Do not claim validation that did not run.
+
+## Skill Update Check
+
+Run the check on the first bare `use` of this skill in a session, or on an explicit
+`update` or upstream-check request. Reuse a check already attempted for this exact checkout in
+the session, unless the user explicitly requests another one. Record the attempted checkout and
+result in session state. Catalog queries and ordinary tasks use the installed package.
+
+Use the directory containing this `SKILL.md`. Verify that it is the root of its own Git checkout
+before running `python <skill-root>/scripts/check-update.py` with the available Python 3 launcher.
+If Git, an upstream, or authorized network access is unavailable, use the installed package.
+Report the limitation on an explicit request.
+
+For `UPDATE-AVAILABLE`, report the incoming `tip_sha`, `tip_date`, and working-tree state.
+After the user approves the reported update, run `git -C <skill-root> merge --ff-only <tip_sha>`
+only if `ahead=0` and `dirty=no`, then re-read this entry point and the active procedures.
+If the check or merge cannot run, report it for the requested maintenance operation and use the
+installed files. A separately requested merge or push follows repository rules.
+
+The check may update remote-tracking refs but leaves the working tree intact.
+Review incoming changes if the upstream is uncertain.
