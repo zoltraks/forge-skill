@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.4] - 2026-11-22
+
+### Changed
+
+- Reorder the operations-catalog table to `Operation | Family | What it covers` per the
+  updated shared semantics, matching the member contract.
+
 ## [0.5.3] - 2026-11-22
 
 ### Added

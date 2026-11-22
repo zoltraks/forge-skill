@@ -30,28 +30,28 @@ Use the installed catalog for this query.
 Answer with the operations table below, reproduced inline and re-aligned to source width when the
 request's language changes the cell text.
 
-| Family   | Operation          | What it covers                                                    |
-|----------|--------------------|-------------------------------------------------------------------|
-| Create   | create a skill     | research a topic and generate a complete skill document set       |
-| Create   | spec skill         | portable, minimal, spec-conformant package                        |
-| Create   | plugin package     | Claude Code plugin or marketplace entry                           |
-| Create   | collection         | generate an index plus independently owned member skills          |
-| Source   | analyze a source   | convert and survey a document into an evidence report             |
-| Source   | convert a source   | local source conversion through an approved converter             |
-| Source   | generate from run  | render a skill from recorded analysis or resumed run state        |
-| Source   | update with source | propose folding a new source into an existing skill               |
-| Layout   | migrate layouts    | adopt into astra, export to spec, package as plugin               |
-| Govern   | audit              | read-only evaluation of instructions, routes, and package hygiene |
-| Govern   | housekeep          | clean or reorganize a skill or collection                         |
-| Govern   | assess and improve | trace routes, assess context and portability, verify repairs      |
-| Govern   | optimize           | context-diet restructure of a named skill                         |
-| Govern   | inventory          | multi-root skill discovery and drift check                        |
-| Govern   | heal               | evidence-gated repair of a named external skill                   |
-| Govern   | validate           | check a skill against the generation contract                     |
-| Enable   | enablement         | bare-activation standby with version and operations table         |
-| Enable   | self-update check  | explicit upstream check                                           |
-| Enable   | operations catalog | this table                                                        |
-| Maintain | skill maintenance  | changes and session reviews of this skill repository              |
+| Operation          | Family   | What it covers                                                    |
+|--------------------|----------|-------------------------------------------------------------------|
+| create a skill     | Create   | research a topic and generate a complete skill document set       |
+| spec skill         | Create   | portable, minimal, spec-conformant package                        |
+| plugin package     | Create   | Claude Code plugin or marketplace entry                           |
+| collection         | Create   | generate an index plus independently owned member skills          |
+| analyze a source   | Source   | convert and survey a document into an evidence report             |
+| convert a source   | Source   | local source conversion through an approved converter             |
+| generate from run  | Source   | render a skill from recorded analysis or resumed run state        |
+| update with source | Source   | propose folding a new source into an existing skill               |
+| migrate layouts    | Layout   | adopt into astra, export to spec, package as plugin               |
+| audit              | Govern   | read-only evaluation of instructions, routes, and package hygiene |
+| housekeep          | Govern   | clean or reorganize a skill or collection                         |
+| assess and improve | Govern   | trace routes, assess context and portability, verify repairs      |
+| optimize           | Govern   | context-diet restructure of a named skill                         |
+| inventory          | Govern   | multi-root skill discovery and drift check                        |
+| heal               | Govern   | evidence-gated repair of a named external skill                   |
+| validate           | Govern   | check a skill against the generation contract                     |
+| enablement         | Enable   | bare-activation standby with version and operations table         |
+| self-update check  | Enable   | explicit upstream check                                           |
+| operations catalog | Enable   | this table                                                        |
+| skill maintenance  | Maintain | changes and session reviews of this skill repository              |
 
 ## Response
 

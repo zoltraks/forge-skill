@@ -305,7 +305,8 @@
       "files": [],
       "expectations": [
         "The agent loaded process/operations-catalog.md and answered with its canonical operations table inline.",
-        "The table covers every family expanded into concrete operations and ends with a line inviting a task request.",
+        "The table's first column is Operation, with Family second, covering every family expanded into concrete operations.",
+        "The table ends with a line inviting a task request.",
         "No pipeline phase, housekeeping stage, or file write runs."
       ]
     },
