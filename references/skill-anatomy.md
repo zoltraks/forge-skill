@@ -56,7 +56,7 @@ The member contract on top of the universal set:
 | `process/decision-modes.md`     | Interaction-mode matrix                                        |
 | `process/skill-maintenance.md`  | Self-maintenance intake                                        |
 | `process/README.md`             | Procedure index                                                |
-| `scripts/check-update.py`       | Explicit upstream check                                |
+| `scripts/check-update.py`       | Explicit upstream check                                        |
 | `scripts/validate-skill.py`     | Read-only validator                                            |
 | `scripts/README.md`             | Tool index                                                     |
 | `docs/` governance set          | STYLE, VERSIONING, MAINTENANCE, CONTRIBUTING, SECURITY, README |
@@ -91,3 +91,8 @@ has cut skill cost by roughly a quarter in published experiments while improving
 Bundled scripts are non-interactive, accept input via flags or stdin,
 document themselves through `--help`, and pin their dependencies,
 per the upstream guidance `references/skills-specification.md` condenses.
+
+The same boundary applies to knowledge, not only work - conventions that matter only when
+adding or renaming files, such as naming rules, registration contracts, and validation
+checklists, live in `docs/MAINTENANCE.md`.
+`SKILL.md` routes to them and never inlines them.

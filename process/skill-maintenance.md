@@ -68,11 +68,13 @@ Read the smallest useful set before editing:
 3. Register every new or renamed resource in its directory's `README.md` index - routed procedures
    also gain an Operations table row in `SKILL.md` - and mirror layout changes in the `README.md`
    tree, per the registration contract.
-4. Re-anchor every `## Contents` table affected by renamed or removed sections.
-5. Keep `evals/evals.json` in sync when the change alters skill behavior.
-6. When a template changes, check whether Forge's own corresponding file stays the reference
+4. When the change renames or moves a resource, run the sweep `docs/MAINTENANCE.md` defines under
+   `## Renaming Or Moving` - references, tests, and checker-scanned documents move with the file.
+5. Re-anchor every `## Contents` table affected by renamed or removed sections.
+6. Keep `evals/evals.json` in sync when the change alters skill behavior.
+7. When a template changes, check whether Forge's own corresponding file stays the reference
    instance of the same contract, and keep `templates/README.md` and the renderer map in sync.
-7. Bump `metadata.version` by one patch for the change set, per `docs/VERSIONING.md`.
+8. Bump `metadata.version` by one patch for the change set, per `docs/VERSIONING.md`.
 
 ## Validation Gate
 

@@ -63,7 +63,8 @@ files over 300 lines add a `## Contents` table.
 - Mirror every layout change in the `README.md` directory tree.
 - `## Contents` tables carry section names only, no line numbers.
 - Keep `evals/evals.json` in sync when behavior changes - ids stay unique and sequential,
-  and scripted rewrites keep literal non-ASCII and the trailing newline.
+  and scripted rewrites keep literal non-ASCII, the trailing newline, and the file's
+  line-ending convention - a rewrite that splits CRLF pairs reclassifies the whole file.
 - A template change keeps `templates/README.md` and the renderer's map in sync.
 
 ## External Examples
@@ -105,6 +106,31 @@ names do not belong in the rule corpus.
    staged-write, or converter.
 5. Route to it from `SKILL.md` or the workflow step where it runs.
 6. Cover it in `tests/`, including at least one failing fixture.
+
+## Renaming Or Moving
+
+Rename with `git mv` so history follows the file, then sweep every reference class:
+
+- Path-qualified references - `process/old-name.md` links in routers, indexes, catalogs,
+  and `evals/evals.json`.
+- Bare filenames - directory `README.md` indexes cite files without their directory prefix,
+  and a path-only sweep misses them. Guard bare patterns so the old name cannot match inside
+  a longer name - `housekeeping.md` must not rewrite `skill-housekeeping.md`,
+  `shot.ps1` must not rewrite `click-shot.ps1`, `serve.py` must not rewrite `observe.py`,
+  and `development.md` must not rewrite `kotlin-development.md`.
+- Tests and fixtures - assertions and fixtures encode filenames.
+  A rename that updates only shipped documents breaks the suite.
+- Historical documents the checkers treat as live - some validators resolve paths inside
+  `CHANGELOG.md` and decision records, so learn which documents the repository's checks scan
+  before assuming history is exempt.
+
+Before `git mv`, census the destination directory for the target name and audit semantic scope -
+a convention-mandated name may already be claimed by a file with a different scope.
+Resolve a collision by renaming the outlier to a domain-qualified name rather than overloading
+the shared name.
+
+After the sweep, re-census the directory against its naming convention -
+the check proves compliance instead of implying it.
 
 ## Validation After Changes
 

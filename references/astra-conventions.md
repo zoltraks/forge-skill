@@ -87,9 +87,12 @@ and partial reporting - as generated-skill standard.
 
 - Version lives once, in `metadata.version` of the member's `SKILL.md`.
 - Three-part versions, bump one patch per change set, at most once between commits.
-- Rule files use two-word lowercase kebab-case names, tools use `verb-object.py`,
-  governance files use uppercase conventional names.
-  Documented exceptions exist for recognized identifiers.
+- Authored filenames are lowercase kebab-case, and conventional uppercase names stay exempt.
+  Procedure and rule documents carry at least two words in `<domain>-<role>` or `<verb>-<object>`
+  form, keeping three or more words where meaningful, and scripts use two-word kebab-case names.
+  A file named for a single unambiguous thing may keep one word - a language or technology name,
+  a canonical library document, a template output, a translation pair, a decision record,
+  a fixture, or an operation or phase name.
 - Resource directories stay flat - files one level deep, no nesting without a recorded reason,
   `README.md` indexes each distinct directory.
   Directories that must hold child directories keep only directories at that level,
