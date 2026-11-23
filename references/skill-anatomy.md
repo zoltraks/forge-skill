@@ -37,6 +37,13 @@ When the evidence carries documents a published standard shapes,
 `references/template-standards.md` defines the registration, detection,
 and conversion conventions the generated skill follows.
 
+Evidence sometimes names domain-shaped directories - a source design that asks for
+`workflows/`, `scouts/` or `tests/` maps onto the canonical set instead of copying the
+names: workflows and role contracts live in `process/`, test fixtures and scenario
+matrices live in `evals/` or `tests/`, and the domain semantics survive in filenames
+inside those directories.
+The recorded justification belongs in the run's architecture document.
+
 A generated skill ships no empty directory and no placeholder file "for later".
 
 ## Astra Profile Adds

@@ -1,5 +1,25 @@
 # Changelog
 
+## [0.5.5] - 2026-11-23
+
+### Fixed
+
+- Render `operations-catalog.template` in the `single` set - the router's Task Entry
+  linked the file but the set never emitted it, leaving a dangling reference in every
+  generated skill.
+- Separate the catalog's `{{operations-catalog-table}}` placeholder from
+  `{{operations-table}}` - the canonical `Operation | Family | What it covers` schema
+  differs from the router's `Request | Route` rows, and one value could not serve both.
+- Normalize table-typed context values at render: a supplied `| header |` + `|---|`
+  block is stripped when the template slot already carries its own header, so a
+  full-table context never doubles a header.
+
+### Changed
+
+- Document the table placeholder contract in `templates/README.md` and the
+  domain-named-directory mapping (`workflows/`/`scouts/`/`tests/` onto `process/`,
+  `evals/`, `tests/`) in `references/skill-anatomy.md`.
+
 ## [0.5.4] - 2026-11-22
 
 ### Changed

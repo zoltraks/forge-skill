@@ -115,7 +115,8 @@ drops the staged `.gitmodules` and records the decision.
 | `skill-author`           | Target's author convention, never guessed                     |
 | `year`                   | License year                                                  |
 | `trigger-keywords`       | Grouped trigger phrase list                                   |
-| `operations-table`       | Operations table rows                                         |
+| `operations-table`       | Operations table body rows (see table contract below)         |
+| `operations-catalog-table` | Complete `Operation | Family | What it covers` catalog table |
 | `resource-rows`          | Resource Map rows for the skill's domain directories          |
 | `parameter-rows`         | Extra parameter-catalog rows                                  |
 | `collection-name`        | Collection slug                                               |
@@ -140,5 +141,18 @@ drops the staged `.gitmodules` and records the decision.
 | `plugin-author`          | Plugin author name                                            |
 | `marketplace-name`       | Claude Code marketplace slug                                  |
 | `plugin-source-path`     | Plugin path relative to the marketplace root                  |
+
+## Table Placeholder Contract
+
+A table-typed value supplies body rows only when its template slot already carries a
+`| header |` + `|---|` header pair - `operations-table`, `resource-rows`, `member-table`
+and `parameter-rows` in `skill-router`, `skill-readme` and `skill-activation` all work
+this way.
+A slot with no header of its own, like `{{operations-catalog-table}}` in
+`operations-catalog`, takes a complete table including its header - and it carries a
+different schema (`Operation | Family | What it covers`) than the router's two-column
+`Request | Route` rows, which is why they are separate placeholders.
+Supplying a full table either way is safe - the renderer strips a duplicated header
+block when the template already emitted one, so generated output never doubles a header.
 
 The machine-readable map is `templates/map.json`, keep both in sync per `docs/MAINTENANCE.md`.

@@ -23,6 +23,11 @@ BASE_CONTEXT = {
     "year": "2026",
     "trigger-keywords": "- \"do the sample thing\"",
     "operations-table": "| do a sample thing | `process/sample-thing.md` |",
+    "operations-catalog-table": (
+        "| Operation | Family | What it covers |\n"
+        "|-----------|--------|----------------|\n"
+        "| do a sample thing | Execute | `process/sample-thing.md` |"
+    ),
     "resource-rows": "| `assets/` | - | Sample domain assets |",
     "parameter-rows": "",
     "collection-name": "sample-collection",
@@ -152,6 +157,32 @@ class RenderTemplatesTests(unittest.TestCase):
             )
             self.assertEqual(result.returncode, 1)
             self.assertIn("unknown template set", result.stdout)
+
+    def test_full_table_context_does_not_duplicate_header(self) -> None:
+        """A caller supplying a complete table must not produce doubled headers."""
+        with tempfile.TemporaryDirectory() as scratch:
+            scratch_dir = Path(scratch)
+            full_table = (
+                "| Request | Route |\n|---------|-------|\n"
+                "| do a sample thing | `process/sample-thing.md` |"
+            )
+            context = self.write_context(
+                scratch_dir, {"operations-table": full_table})
+            target = scratch_dir / "sample-skill"
+            result = run_script(
+                "--context", str(context), "--target", str(target), "--write",
+            )
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            router = (target / "SKILL.md").read_text(encoding="utf-8")
+            self.assertEqual(router.count("| Request | Route |"), 1)
+            self.assertEqual(router.count("|---------|-------|"), 1)
+            readme = (target / "README.md").read_text(encoding="utf-8")
+            self.assertNotIn("| Request | Route |", readme)
+            self.assertIn("do a sample thing", readme)
+            catalog = (target / "process" / "operations-catalog.md")
+            self.assertTrue(catalog.is_file())
+            self.assertIn("Operation | Family | What it covers",
+                          catalog.read_text(encoding="utf-8"))
 
     def test_rendered_single_set_validates(self) -> None:
         with tempfile.TemporaryDirectory() as scratch:

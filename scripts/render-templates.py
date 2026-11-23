@@ -98,6 +98,29 @@ def load_context(path: Path, failures: list[str]) -> dict[str, str]:
     return context
 
 
+TABLE_SEPARATOR = re.compile(r"^\s*\|[\s:|\-]+\|\s*$")
+
+
+def table_header_before(prefix: str) -> bool:
+    """True when the text before a placeholder already ends a table header."""
+    lines = [line for line in prefix.rstrip("\n").splitlines() if line.strip()]
+    if len(lines) < 2:
+        return False
+    return (lines[-1].lstrip().startswith("|")
+            and bool(TABLE_SEPARATOR.match(lines[-1]))
+            and lines[-2].lstrip().startswith("|"))
+
+
+def strip_table_header(value: str) -> str:
+    """Drop a leading `| header |` + `|---|` pair from a supplied table value."""
+    lines = value.splitlines()
+    if (len(lines) >= 2
+            and lines[0].lstrip().startswith("|")
+            and TABLE_SEPARATOR.match(lines[1])):
+        return "\n".join(lines[2:])
+    return value
+
+
 def render(mapping: dict[str, str], context: dict[str, str],
            templates_dir: Path, staging: Path, failures: list[str]) -> None:
     for template_name, output in sorted(mapping.items()):
@@ -117,7 +140,10 @@ def render(mapping: dict[str, str], context: dict[str, str],
             key = match.group(1)
             if key not in context:
                 return match.group(0)
-            return context[key]
+            value = context[key]
+            if table_header_before(text[: match.start()]):
+                value = strip_table_header(value)
+            return value
 
         rendered = PLACEHOLDER.sub(substitute, text)
 
