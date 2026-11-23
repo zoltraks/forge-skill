@@ -50,7 +50,7 @@ for both readability and coverage review.
 
 The shared query-surface triggers are fixed vocabulary - a generated skill carries "list all
 operations", "show all capabilities", "what operations can this skill perform",
-and "list everything this skill can do" verbatim when it ships `process/operations-catalog.md`.
+and "list everything this skill can do" verbatim when it ships `process/operation-catalog.md`.
 
 ## Exclusion Criteria
 

@@ -184,7 +184,7 @@ A gap is information the skill should provide but does not:
   where a pointer means the relative path or the file stem appearing in the union of the
   skill's Markdown files.
 - Missing operations surface - the skill does not clearly state its supported operations:
-  an `astra` -layout member lacking `process/operations-catalog.md`,
+  an `astra` -layout member lacking `process/operation-catalog.md`,
   or a `SKILL.md` carrying no operations enumeration on any other layout.
 - Missing interaction contract - a skill that asks its user confirmations or selections carries no
   recorded rules for how those questions are delivered, shaped, and answered: delivery channel,

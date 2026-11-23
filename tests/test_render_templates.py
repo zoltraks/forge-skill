@@ -23,7 +23,7 @@ BASE_CONTEXT = {
     "year": "2026",
     "trigger-keywords": "- \"do the sample thing\"",
     "operations-table": "| do a sample thing | `process/sample-thing.md` |",
-    "operations-catalog-table": (
+    "operation-catalog-table": (
         "| Operation | Family | What it covers |\n"
         "|-----------|--------|----------------|\n"
         "| do a sample thing | Execute | `process/sample-thing.md` |"
@@ -179,7 +179,7 @@ class RenderTemplatesTests(unittest.TestCase):
             readme = (target / "README.md").read_text(encoding="utf-8")
             self.assertNotIn("| Request | Route |", readme)
             self.assertIn("do a sample thing", readme)
-            catalog = (target / "process" / "operations-catalog.md")
+            catalog = (target / "process" / "operation-catalog.md")
             self.assertTrue(catalog.is_file())
             self.assertIn("Operation | Family | What it covers",
                           catalog.read_text(encoding="utf-8"))
@@ -196,7 +196,7 @@ class RenderTemplatesTests(unittest.TestCase):
             router = (target / "SKILL.md").read_text(encoding="utf-8")
             task_entry = router.split("## Task Entry", 1)[1].split("\n## ", 1)[0]
             for procedure in (
-                "skill-activation", "operations-catalog", "skill-development",
+                "skill-activation", "operation-catalog", "skill-development",
                 "session-review", "operation-timing", "json-exchange",
             ):
                 self.assertIn(f"(process/{procedure}.md)", task_entry)

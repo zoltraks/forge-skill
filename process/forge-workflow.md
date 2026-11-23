@@ -104,7 +104,7 @@ Map the synthesized knowledge onto the skill contract:
    `references/`, `scripts/`, plus domain-specific directories only when the evidence justifies
    them, per `references/skill-anatomy.md`. The operations
   surface is recorded the same way - the router's operations table plus the catalog procedure per
-  `process/operations-catalog.md`. The router's
+  `process/operation-catalog.md`. The router's
    instructions follow `references/instruction-patterns.md`,
    the trigger surface follows `references/trigger-design.md`,
    and the eval set follows `references/evaluation-design.md`.

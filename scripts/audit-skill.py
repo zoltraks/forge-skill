@@ -292,12 +292,12 @@ def audit_skill(root: Path, with_profile: bool = False) -> dict:
         record["members"] = members
     if record["layout"] == "astra":
         record["operations_surface"] = (
-            "ok" if (root / "process" / "operations-catalog.md").is_file()
+            "ok" if (root / "process" / "operation-catalog.md").is_file()
             else "missing-catalog"
         )
-    elif record["layout"] == "collection" and "process/operations-catalog.md" in referenced_paths(text):
+    elif record["layout"] == "collection" and "process/operation-catalog.md" in referenced_paths(text):
         record["operations_surface"] = (
-            "ok" if (root / "process" / "operations-catalog.md").is_file()
+            "ok" if (root / "process" / "operation-catalog.md").is_file()
             else "missing-catalog"
         )
     else:

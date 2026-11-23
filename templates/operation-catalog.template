@@ -31,7 +31,7 @@ Use the installed catalog for this query.
 Answer with the operations table below, reproduced inline and re-aligned to
 source width when the request's language changes the cell text.
 
-{{operations-catalog-table}}
+{{operation-catalog-table}}
 
 ## Response
 

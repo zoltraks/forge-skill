@@ -201,5 +201,5 @@ the permission boundaries of `process/decision-modes.md` still govern what may r
 ## What Does Not Apply
 
 - No parameter document emits while no question surface is pending.
-- The catalog is not a parameter surface - `process/operations-catalog.md` answers inline
+- The catalog is not a parameter surface - `process/operation-catalog.md` answers inline
   and never emits JSON.

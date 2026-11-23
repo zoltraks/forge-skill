@@ -46,7 +46,7 @@ A compatible member carries:
   Operations past three minutes add a stage breakdown table,
   backgrounded commands get a ~60-second output heartbeat,
   and verbose reports carry an agent/model identity block resolved through the marker ladder.
-- `process/operations-catalog.md` - the canonical operations table for "list all operations"
+- `process/operation-catalog.md` - the canonical operations table for "list all operations"
   requests: `Operation | Family | What it covers`, concrete operations over family names,
   Enable family rows included, delivered inline with a closing invitation line.
 - `process/session-review.md` - gather, findings, approval gate, apply, validate.

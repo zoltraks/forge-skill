@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.5.6] - 2026-11-23
+
+### Changed
+
+- Rename the shared operations-catalog procedure file to
+  `process/operation-catalog.md` and update every reference, index,
+  template mapping, validator contract, and evaluator expectation.
+
 ## [0.5.5] - 2026-11-23
 
 ### Fixed

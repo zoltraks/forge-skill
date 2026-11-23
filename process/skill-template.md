@@ -27,7 +27,7 @@ Read the sections the task needs - grep the `## ` heading for `Fill Rules` or `R
 | `process/skill-activation.md`   | yes          | `skill-activation`           |
 | `process/json-exchange.md`      | yes          | `exchange-procedure`         |
 | `process/operation-timing.md`   | yes          | `operation-timing`           |
-| `process/operations-catalog.md` | yes          | `operations-catalog`         |
+| `process/operation-catalog.md` | yes          | `operation-catalog`         |
 | `process/session-review.md`     | yes          | `review-procedure`           |
 | `process/decision-modes.md`     | yes          | `decision-modes`             |
 | `process/skill-maintenance.md`  | yes          | `skill-maintainer`           |

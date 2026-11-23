@@ -301,10 +301,10 @@
     {
       "id": 28,
       "prompt": "List all operations.",
-      "expected_output": "The operations catalog: the full operations table from process/operations-catalog.md delivered inline, expanded past the family names into the concrete operations, with no file written.",
+      "expected_output": "The operations catalog: the full operations table from process/operation-catalog.md delivered inline, expanded past the family names into the concrete operations, with no file written.",
       "files": [],
       "expectations": [
-        "The agent loaded process/operations-catalog.md and answered with its canonical operations table inline.",
+        "The agent loaded process/operation-catalog.md and answered with its canonical operations table inline.",
         "The table's first column is Operation, with Family second, covering every family expanded into concrete operations.",
         "The table ends with a line inviting a task request.",
         "No pipeline phase, housekeeping stage, or file write runs."
@@ -313,7 +313,7 @@
     {
       "id": 29,
       "prompt": "Audit the example-skill repository.",
-      "expected_output": "The housekeeping audit reports the operations-surface gap: the astra-layout target lacks process/operations-catalog.md, classified per references/skill-hygiene.md.",
+      "expected_output": "The housekeeping audit reports the operations-surface gap: the astra-layout target lacks process/operation-catalog.md, classified per references/skill-hygiene.md.",
       "files": [],
       "expectations": [
         "scripts/audit-skill.py reports operations_surface=missing-catalog for the target.",

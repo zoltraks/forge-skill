@@ -119,13 +119,13 @@ class AuditSkillTests(unittest.TestCase):
             root.mkdir()
             (root / "SKILL.md").write_text(
                 "---\nname: my-collection\ndescription: Collection.\n---\n"
-                "# Index\nList capabilities with [catalog](process/operations-catalog.md).\n",
+                "# Index\nList capabilities with [catalog](process/operation-catalog.md).\n",
                 encoding="utf-8",
             )
             make_skill(root / "skills", "member-one")
             missing = run_audit(str(root))
             self.assertIn("operations_surface=missing-catalog", missing.stdout)
-            catalog = root / "process" / "operations-catalog.md"
+            catalog = root / "process" / "operation-catalog.md"
             catalog.parent.mkdir()
             catalog.write_text("# Operations Catalog\n", encoding="utf-8")
             present = run_audit("--json", str(root))
@@ -190,7 +190,7 @@ class AuditSkillTests(unittest.TestCase):
             (skill / "scripts" / "check-update.py").write_text("", encoding="utf-8")
             result = run_audit(str(skill))
             self.assertIn("operations_surface=missing-catalog", result.stdout)
-            (skill / "process" / "operations-catalog.md").write_text("# C" + chr(10), encoding="utf-8")
+            (skill / "process" / "operation-catalog.md").write_text("# C" + chr(10), encoding="utf-8")
             result = run_audit(str(skill))
             self.assertNotIn("operations_surface=", result.stdout)
 
