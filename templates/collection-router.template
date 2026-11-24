@@ -52,8 +52,9 @@ the same change set.
 
 ## Usage
 
-- On the first bare `use {{collection-name}}` in a session, follow the update procedure in
-  `process/synchronization.md` when access is available. Then read the local roster and wait.
+- On a bare `use {{collection-name}}`, read the local roster and wait - the update check is
+  omitted by default. It runs through `process/synchronization.md` when access is available
+  and the request names `improvement`, `development`, or `training`, or an explicit update.
   Read only local member metadata for version details. Leave missing checkouts as reported.
 - Resolve each requested operation and target. Shortlist from the roster and consult the
   candidates' frontmatter. Choose one primary member per operation, including the explicitly

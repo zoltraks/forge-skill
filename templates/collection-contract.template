@@ -25,7 +25,8 @@ operations on assumption.
 
 ## Update Check
 
-Run an eligible update check on first bare use in a session, or on request.
+Run an eligible update check once per session when the request names `improvement`,
+`development`, or `training` as a working mode, or on an explicit update request.
 Reuse results for checkouts already covered by a coordinated collection update.
 
 The check reports the upstream tip as a full `tip_sha` commit hash plus `tip_date`. The

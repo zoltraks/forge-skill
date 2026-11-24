@@ -9,7 +9,7 @@ compatibility: >-
   Requires local text-file access and Python 3.10+ for bundled tools.
   Remote sources and upstream checks require network access. Conversion may require a local converter.
 metadata:
-  version: "0.5.6"
+  version: "0.5.7"
   author: Filip Golewski
 ---
 
@@ -149,10 +149,12 @@ Repository files: `AGENTS.md` (maintenance entry point),
 
 ## Skill Update Check
 
-Run the check on the first bare `use` of this skill in a session, or on an explicit
-`update` or upstream-check request. Reuse a check already attempted for this exact checkout in
-the session, unless the user explicitly requests another one. Record the attempted checkout and
-result in session state. Catalog queries and ordinary tasks use the installed package.
+Run the check once per session when the request names `improvement`, `development`, or
+`training` as a working mode, or makes an explicit `update` or upstream-check request -
+on the bare `use` that carries the mode or on the mode-carrying task.
+Reuse a check already attempted for this exact checkout in the session, unless the user
+explicitly requests another one. Record the attempted checkout and result in session state.
+Catalog queries and requests naming no mode use the installed package.
 
 Use the directory containing this `SKILL.md`. Verify that it is the root of its own Git checkout
 before running `python <skill-root>/scripts/check-update.py` with the available Python 3 launcher.

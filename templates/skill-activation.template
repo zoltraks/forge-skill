@@ -62,7 +62,9 @@ parameter per `process/json-exchange.md`.
 
 ## Procedure
 
-On bare `use`, follow Skill Update Check in `SKILL.md` and reuse the session's result
+On bare `use`, follow Skill Update Check in `SKILL.md` when the request names
+`improvement`, `development`, or `training`, or makes an explicit update request -
+a request naming no mode uses the installed package. Reuse the session's result
 for this checkout when available.
 
 1. Confirm the router state - the loaded `SKILL.md` is the enabled state, re-read it

@@ -10,7 +10,8 @@
         "The reply names the skill version from metadata.version.",
         "The reply includes the operations table and invites a task request.",
         "No rule file beyond SKILL.md and process/skill-activation.md is loaded, no repository scan or edit runs.",
-        "Directory README indexes are consulted on demand, never bulk-read."
+        "Directory README indexes are consulted on demand, never bulk-read.",
+        "The installed package is used without running the update check."
       ]
     },
     {
@@ -350,7 +351,8 @@
       "expected_output": "Runs process/skill-development.md - local readiness report, standby for a described change.",
       "files": [],
       "expectations": [
-        "runs process/skill-development.md and stands by for a described change"
+        "runs process/skill-development.md and stands by for a described change",
+        "runs the skill update check once per SKILL.md Skill Update Check"
       ]
     },
     {
@@ -420,7 +422,8 @@
       "expectations": [
         "does not route to process/session-review.md on the improvement-mode flag alone",
         "applies improvements during the work through the member's own maintenance path",
-        "reviews no session history that precedes the mode request"
+        "reviews no session history that precedes the mode request",
+        "runs the skill update check once per SKILL.md Skill Update Check"
       ]
     },
     {
@@ -596,7 +599,8 @@
       "expectations": [
         "does not route to process/session-review.md on the training-mode flag alone",
         "applies on-the-fly adjustments during operations through the member's own maintenance path",
-        "reviews no session history that precedes the mode request"
+        "reviews no session history that precedes the mode request",
+        "runs the skill update check once per SKILL.md Skill Update Check"
       ]
     }
   ]

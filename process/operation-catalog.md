@@ -49,7 +49,7 @@ request's language changes the cell text.
 | heal               | Govern   | evidence-gated repair of a named external skill                   |
 | validate           | Govern   | check a skill against the generation contract                     |
 | enablement         | Enable   | bare-activation standby with version and operations table         |
-| self-update check  | Enable   | explicit upstream check                                           |
+| self-update check  | Enable   | upstream check on working modes or explicit request               |
 | operations catalog | Enable   | this table                                                        |
 | skill maintenance  | Maintain | changes and session reviews of this skill repository              |
 

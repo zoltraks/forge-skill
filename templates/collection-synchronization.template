@@ -6,8 +6,9 @@
 > **Key items:** fetch first, report state, fast-forward, pin reconciliation,
 > push order
 
-Follow it on first bare use per session, or when the user asks to synchronize or update
-the collection. Use authorized network access and the collection's own checkout.
+Follow it when the request names `improvement`, `development`, or `training`, or when the
+user asks to synchronize or update the collection. Use authorized network access and the
+collection's own checkout.
 
 {{membership-sync}}
 

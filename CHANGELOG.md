@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.5.7] - 2026-11-24
+
+### Changed
+
+- Gate the skill update check on `improvement`, `development`, and `training`
+  working modes or explicit update requests - a plain bare activation now uses
+  the installed package, and the generated skill and collection templates carry
+  the same trigger.
+
 ## [0.5.6] - 2026-11-23
 
 ### Changed
