@@ -3,6 +3,7 @@
 ## Purpose
 
 > **Scope:** The behavior contract shared by every member skill of this collection.
+
 > **Key items:** bare activation, shared procedure filenames, update check, review modes,
 > repository conventions, member-owned variance.
 

@@ -3,7 +3,7 @@
 ## Purpose
 
 > **Scope:** Standby-for-specification mode for developing this skill.
->
+
 > **Key items:** trigger, local readiness check, readiness report, specification, boundaries.
 
 This file is the contract for a development request aimed at forge-skill.
@@ -34,6 +34,12 @@ a type file, a registration.
 
 The target is this repository's own files,
 edited under `docs/MAINTENANCE.md` and `docs/STYLE.md` through `process/skill-maintenance.md`.
+
+Markdown formatting work under an armed mode - development, improvement, or training -
+follows the conventions the touched documents declare: wrapping is a confirmed feature,
+never introduced on an unwrapped document without an explicit request or a declared style
+rule, and mechanical repairs such as blockquote-block splits run through document tooling
+rather than repeated hand edits.
 
 A development request may also name `improvement` - "work on forge-skill development and
 improvement".

@@ -3,7 +3,7 @@
 ## Purpose
 
 > **Scope:** Index of the procedures under `process/`
->
+
 > **Key items:** load order, shared contracts, pipeline files
 
 Load a procedure only when the task reaches it - progressive disclosure stays lazy.

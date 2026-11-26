@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.5.8] - 2026-11-26
+
+### Changed
+
+- Adopt the separate-blockquote-block convention across the repository and the
+  generated-skill templates - a `>`-only separator row inside a quote is retired;
+  standalone rows such as `**Scope:**` and `**Key items:**` open a new blockquote
+  block after a real blank line.
+- Record the armed-mode formatting rule in `process/skill-development.md` - wrapping
+  is a confirmed feature, never introduced on an unwrapped document without an
+  explicit request or a declared style rule, and mechanical repairs run through
+  document tooling.
+
 ## [0.5.7] - 2026-11-24
 
 ### Changed

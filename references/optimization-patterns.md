@@ -4,7 +4,7 @@
 
 > **Scope:** The context-diet taxonomy and restructure recipe for optimizing an existing
 > skill's context consumption
->
+
 > **Key items:** load-surface model, measurement surfaces, finding classes, restructure patterns,
 > layout variants, verification contract
 

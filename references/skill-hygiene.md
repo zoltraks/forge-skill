@@ -4,7 +4,7 @@
 
 > **Scope:** The audit taxonomy and rule tables for housekeeping and healing an existing skill
 > project or skill collection
->
+
 > **Key items:** behavioral preservation, lifecycle states, drift classes,
 > consistency and gap classes, deduplication passes, confidence matrix, token budgets, safety rules
 

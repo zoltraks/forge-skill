@@ -3,7 +3,7 @@
 ## Purpose
 
 > **Scope:** Contracts and safety classes of the tools under `scripts/`
->
+
 > **Key items:** tool table, safety classes, exit statuses, invocation convention
 
 Run every tool in place - `python3 <skill-root>/scripts/<tool>.py`.

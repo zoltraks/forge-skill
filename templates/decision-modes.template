@@ -4,6 +4,7 @@
 
 > **Scope:** The shared interaction-mode contract for {{skill-name}} procedures - how
 > gates and decision points resolve in each mode.
+
 > **Key items:** mode selection, resolution matrix, precedence, recording,
 > reporting flags, permission boundary
 

@@ -3,7 +3,7 @@
 ## Purpose
 
 > **Scope:** The shared pattern generated skills use to support published-standard documents.
->
+
 > **Key items:** template standard, property ownership, registration convention,
 > detection signature, conversion hooks, adding a standard.
 

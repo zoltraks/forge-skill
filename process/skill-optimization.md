@@ -4,7 +4,7 @@
 
 > **Scope:** The context-diet procedure for a named external skill - measure its load surfaces,
 > classify findings, restructure for lazy loading, and verify the delta
->
+
 > **Key items:** target resolution, mechanical measurement, dry-run plan,
 > archive-before-mutate, byte-delta report
 

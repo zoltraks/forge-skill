@@ -9,14 +9,14 @@ compatibility: >-
   Requires local text-file access and Python 3.10+ for bundled tools.
   Remote sources and upstream checks require network access. Conversion may require a local converter.
 metadata:
-  version: "0.5.7"
+  version: "0.5.8"
   author: Filip Golewski
 ---
 
 # Forge Skill
 
 > **Type:** Root router
->
+
 > **Purpose:** Route skill-creation, source-analysis, collection-generation,
 > and skill-lifecycle requests to the pipeline procedure, the housekeeping or healing procedures,
 > the conversion path, or the maintenance path.

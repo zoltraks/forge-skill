@@ -3,7 +3,7 @@
 ## Purpose
 
 > **Scope:** Behavioral regression prompts for forge-skill
->
+
 > **Key items:** schema, coverage, execution honesty
 
 `evals.json` holds prompts exercised after changes that alter skill behavior - routing,
