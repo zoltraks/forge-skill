@@ -32,6 +32,21 @@ Existing skills migrate between layouts in both directions.
 | Repair a skill         | Evidence-gated patch, replay, and promote for a failing skill    |
 | Maintain Forge         | Changes and session reviews of this repository                   |
 
+## Use Cases
+
+| Situation                                          | Route                                      |
+|----------------------------------------------------|--------------------------------------------|
+| Generate a skill for a new topic                   | Forge workflow, `astra` layout             |
+| Emit a minimal spec-conformant skill               | Forge workflow, `spec` profile             |
+| Package a skill as a Claude Code plugin            | Forge workflow, `plugin` profile           |
+| Generate a skill collection with members           | Forge workflow, collection mode            |
+| Turn a PDF, book, or document into a skill         | Source conversion + forge phases 2-4       |
+| Adopt a foreign skill into the astra layout        | Layout migration                           |
+| Assess a skill's instructions, routing, or loading | Project housekeeping, read-only assessment |
+| Optimize a skill's context cost or compact evals   | Skill optimization                         |
+| Repair a failing skill                             | Skill healing, evidence-gated              |
+| Inventory skills for drift across platform roots   | Housekeeping + the discovery scan          |
+
 ## How It Works
 
 A creation request runs a five-phase pipeline:
@@ -98,6 +113,45 @@ repair the release-notes skill, its trigger misfires
 Every operation accepts `autonomous`, `fully autonomous`,
 and `verbose` flags - see `process/decision-modes.md` for the authoritative matrix.
 
+## Advanced Examples
+
+```
+adopt this external skill into the astra layout, keeping its own procedures
+turn the captured research into a skill collection with three members
+compact the permit-skill evals and cut its context cost in half
+repair the release-notes skill - its trigger misfires, fully autonomous
+inventory the skills across my platform roots and report drift, verbose
+update the routing skill with this new source, proposal only
+```
+
+## Working Modes
+
+Every operation runs in interactive mode by default: recommendations are shown and
+material checkpoints ask through the host's question mechanism.
+
+| Mode                  | Request words                                                           | Effect                                                                             |
+|-----------------------|-------------------------------------------------------------------------|------------------------------------------------------------------------------------|
+| Interactive (default) | -                                                                       | Recommendations shown, material decisions ask                                      |
+| Autonomous            | `autonomous`, `automatic`, `unattended`, `non-interactive`, `automated` | Evidenced recommendations apply without asking, gated actions still surface        |
+| Fully autonomous      | `fully autonomous`, `no questions`, `without asking`                    | No question surfaces, blocked steps skip, and the result reports partial           |
+| Verbose               | `verbose`                                                               | Options, evidence, trade-offs, and rejected alternatives added to decision reports |
+| Diagnostic            | `diagnostic`, `timing`                                                  | The verbose parameter surface plus the operations table                            |
+| Informational         | `informational`                                                         | The elapsed-time report alone                                                      |
+| Timing opt-out        | `no timing`                                                             | Disarms the timing report for that request                                         |
+
+Timing is armed by default on every operation, and a `verbose`, `diagnostic`,
+or `timing` request closes with an operations table.
+
+No interaction mode grants permission for network access, installation, overwrite,
+deletion, commit, or publication - each gated action still needs its own approval or is
+skipped per the mode rules.
+
+Naming `development`, `improvement`, or `training` on a request runs the skill's upstream
+update check once per session and applies rule adjustments during the work.
+
+Running `improve forge-skill` starts the session review - it gathers the session's
+lessons, reports findings for approval, and lands the approved changes in the rule corpus.
+
 ## Limitations
 
 - Forge generates document sets, it does not invent domain expertise.
@@ -114,3 +168,9 @@ and `verbose` flags - see `process/decision-modes.md` for the authoritative matr
 ## License
 
 MIT - see `LICENSE`.
+
+## Credits
+
+Built by Filip Golewski.
+
+If you use this skill in a project, a link back is appreciated but not required.

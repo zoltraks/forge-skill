@@ -9,7 +9,7 @@ compatibility: >-
   Requires local text-file access and Python 3.10+ for bundled tools.
   Remote sources and upstream checks require network access. Conversion may require a local converter.
 metadata:
-  version: "0.5.8"
+  version: "0.5.9"
   author: Filip Golewski
 ---
 

@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.5.9] - 2026-11-27
+
+### Added
+
+- `README.md` gains a Use Cases table, an Advanced Examples block, a Working
+  Modes section documenting the interaction matrix - interactive, autonomous,
+  fully autonomous, verbose, diagnostic, informational, the timing opt-out,
+  and the gated-action boundary - and a closing Credits section.
+
 ## [0.5.8] - 2026-11-26
 
 ### Changed
