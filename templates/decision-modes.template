@@ -53,9 +53,10 @@ that suppresses reporting or skips a gate it cannot resolve.
 `verbose` modifies reporting only and never widens authorization - it composes
 with the resolved mode, including interactive.
 
-`informational` adds nothing beyond the timing paragraph, and `diagnostic` and
-`timing` emit the parameter document of `process/json-exchange.md` for
-information only.
+`informational` adds nothing beyond the timing paragraph, and `diagnostic` emits
+the parameter document of `process/json-exchange.md` for information only.
+`timing` and `context usage` add the operations table of `process/operation-timing.md`
+and never load `process/json-exchange.md`.
 
 ## Permission Boundary
 

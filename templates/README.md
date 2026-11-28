@@ -86,6 +86,17 @@ render - the plugin packaging wraps the skill, it never rewrites it.
 The `marketplace` set renders into a marketplace root - a separate directory that lists
 plugin sources by path.
 
+## Report Set - Template To Output Map
+
+| Template                       | Output path                |
+|--------------------------------|----------------------------|
+| `intake-report.template`       | `intake-report.html`       |
+| `intake-report-arc42.template` | `intake-report-arc42.html` |
+
+The `report` set holds the HTML pages `scripts/trace-intake.py` fills - `intake` is the default
+dashboard style and `arc42` the twelve-section style. The tool writes the file the request names,
+and the map entries keep both templates under the renderer self-test.
+
 ## Collection Set - Template To Output Map
 
 | Template                              | Output path                  |

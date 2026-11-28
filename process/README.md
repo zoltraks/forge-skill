@@ -27,6 +27,7 @@ Load a procedure only when the task reaches it - progressive disclosure stays la
 | `layout-migration.md`     | Converting an existing skill between layout profiles            |
 | `project-housekeeping.md` | Assess or improve a skill or collection, including lazy loading |
 | `skill-optimization.md`   | Optimize a named external skill's context cost or evals         |
+| `intake-analysis.md`      | Trace agent intake paths and context cost of any target         |
 | `skill-healing.md`        | Repair or improve a named external skill, evidence-gated        |
 | `skill-housekeeping.md`   | Self-repository upkeep routine                                  |
 | `self-healing.md`         | Evidence-gated repair of a named defect in this skill           |

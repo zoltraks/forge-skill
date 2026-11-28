@@ -32,6 +32,7 @@ and works with Claude, Codex, Antigravity, Devin, and other agents that load ski
 | Generate from analysis | Render a skill from a recorded analysis or resumed run state     |
 | Update a skill         | Propose folding a new source into an existing skill              |
 | Housekeep a skill      | Inventory, drift, dedup, cleanup, optimize a skill or collection |
+| Analyze agent intake   | Trace read paths and context cost for any project or skill       |
 | Repair a skill         | Evidence-gated patch, replay, and promote for a failing skill    |
 | Maintain Forge         | Changes and session reviews of this repository                   |
 
@@ -47,6 +48,7 @@ and works with Claude, Codex, Antigravity, Devin, and other agents that load ski
 | Adopt a foreign skill into the astra layout        | Layout migration                           |
 | Assess a skill's instructions, routing, or loading | Project housekeeping, read-only assessment |
 | Optimize a skill's context cost or compact evals   | Skill optimization                         |
+| Price agent intake paths of a project or folder    | Intake analysis, arc42-shaped report       |
 | Repair a failing skill                             | Skill healing, evidence-gated              |
 | Inventory skills for drift across platform roots   | Housekeeping + the discovery scan          |
 
@@ -138,12 +140,13 @@ material checkpoints ask through the host's question mechanism.
 | Autonomous            | `autonomous`, `automatic`, `unattended`, `non-interactive`, `automated` | Evidenced recommendations apply without asking, gated actions still surface        |
 | Fully autonomous      | `fully autonomous`, `no questions`, `without asking`                    | No question surfaces, blocked steps skip, and the result reports partial           |
 | Verbose               | `verbose`                                                               | Options, evidence, trade-offs, and rejected alternatives added to decision reports |
-| Diagnostic            | `diagnostic`, `timing`                                                  | The verbose parameter surface plus the operations table                            |
+| Diagnostic            | `diagnostic`                                                            | The verbose parameter surface plus the operations table                            |
+| Timing                | `timing`, `context usage`                                               | The operations table, never the JSON parameter document                            |
 | Informational         | `informational`                                                         | The elapsed-time report alone                                                      |
 | Timing opt-out        | `no timing`                                                             | Disarms the timing report for that request                                         |
 
-Timing is armed by default on every operation, and a `verbose`, `diagnostic`,
-or `timing` request closes with an operations table.
+Timing is armed by default on every operation, and a `verbose`, `diagnostic`, `timing`,
+or `context usage` request closes with an operations table.
 
 No interaction mode grants permission for network access, installation, overwrite,
 deletion, commit, or publication - each gated action still needs its own approval or is

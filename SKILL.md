@@ -9,7 +9,7 @@ compatibility: >-
   Requires local text-file access and Python 3.10+ for bundled tools.
   Remote sources and upstream checks require network access. Conversion may require a local converter.
 metadata:
-  version: "0.6.1"
+  version: "0.6.2"
   author: Filip Golewski
 ---
 
@@ -42,7 +42,8 @@ You keep mechanical work in scripts and judgment in the rule corpus.
 | Improvement mode               | Apply lessons from the work through this skill's maintenance rules.                                               |
 | Training mode                  | Apply on-the-fly adjustments through this skill's maintenance rules.                                              |
 | Review a session               | Follow [session review](process/session-review.md).                                                               |
-| Verbose reporting              | Follow [timing](process/operation-timing.md) and [JSON exchange](process/json-exchange.md) for pending questions. |
+| Timing or context usage        | Follow [timing](process/operation-timing.md) alone - no JSON exchange.                                            |
+| Verbose or diagnostic          | Follow [timing](process/operation-timing.md) and [JSON exchange](process/json-exchange.md) for pending questions. |
 | Working mode or update request | Run the [update check](process/skill-update.md) once per session.                                                 |
 
 Resolve the operation and target first.
@@ -88,15 +89,16 @@ A separately gated action still requires its own approval or is skipped per the 
 | assess and improve, clean, or reorganize skills or a collection    | [Assessment and repair](process/project-housekeeping.md), per owner                                    |
 | optimize, slim, or reduce a named skill's context cost             | `process/skill-optimization.md`                                                                        |
 | compact or deduplicate a named skill's evals                       | `process/skill-optimization.md` + `scripts/compact-evals.py`                                           |
+| analyze agent intake paths and context cost of any target          | `process/intake-analysis.md` + `scripts/trace-intake.py`                                               |
 | inventory skills across platform roots or check for drift          | `process/project-housekeeping.md` + `audit-skill.py --discover`                                        |
 | check or sync shared files across member checkouts                 | `scripts/check-skeleton.py` + `scripts/sync-shared.py`                                                 |
 | repair, heal, fix, or improve a named external skill               | `process/skill-healing.md`                                                                             |
 | check a skill against the generation contract                      | `scripts/validate-skill.py` with the resolved layout profile                                           |
 | audit or repair a skill's question-surface contract                | `process/project-housekeeping.md` or `process/skill-healing.md` + `references/interaction-contract.md` |
-| ask for intake parameters "as JSON" or name a diagnostic mode      | `process/json-exchange.md`                                                                             |
+| ask for parameters "as JSON" or a verbose or diagnostic mode       | `process/json-exchange.md`                                                                             |
 | check upstream for this skill                                      | Follow `process/skill-update.md`.                                                                      |
 | list all operations or show all capabilities                       | `process/operation-catalog.md`                                                                         |
-| name a verbose, informational, diagnostic, or timing mode          | `process/operation-timing.md`                                                                          |
+| name a timing, context-usage, or informational mode                | `process/operation-timing.md`                                                                          |
 | inspect or re-render generation templates                          | `templates/` + `process/skill-template.md`                                                             |
 | convert a local source file                                        | `process/source-conversion.md` + `scripts/convert-source.py`                                           |
 | change, extend, fix, or review this skill repository               | `process/skill-maintenance.md`                                                                         |

@@ -646,6 +646,33 @@
         "runs the check once per session and reuses a recorded result",
         "applies an update only after approval with ahead=0 and dirty=no"
       ]
+    },
+    {
+      "id": 378,
+      "prompt": "use forge with timing",
+      "expected_output": "Standby per process/skill-activation.md with timing armed for the session: the reply confirms Forge is enabled in timing mode and closes with the operations table and the timing sentence per process/operation-timing.md, without loading process/json-exchange.md or emitting a parameter document.",
+      "files": [],
+      "expectations": [
+        "loads process/operation-timing.md and never loads process/json-exchange.md",
+        "closes with an operations table carrying Operation, Time, and Context columns, then '<description> operation took <m:ss>' as the last sentence",
+        "emits no JSON parameter document",
+        "keeps timing armed for later operations in the session"
+      ]
+    },
+    {
+      "id": 379,
+      "prompt": "analyze agent intake paths for the sibling repository and give me an HTML report",
+      "expected_output": "The agent routes to process/intake-analysis.md, asks the host scope with Single (the running agent) recommended, Minimal (Claude Code and Codex), and All, runs scripts/trace-intake.py --format json then --format html with --agent and --model, reviews the heavy findings, and reports ambient cost, the heaviest operations, and confirmed findings with the estimator range.",
+      "files": [],
+      "expectations": [
+        "loads process/intake-analysis.md and runs scripts/trace-intake.py rather than hand-counting files",
+        "never mutates the target - only the requested report file is written",
+        "renders HTML through templates/intake-report.template with diagrams of at most five groups of ten blocks",
+        "states counts as estimates with a range, never as tokenizer results",
+        "offers the Single, Minimal, and All host scopes through the question tool",
+        "the report's About section names the agent and model, the method, what was checked, and the authoritative sources",
+        "HTML diagrams are inline SVG with uniform block size and no external script"
+      ]
     }
   ]
 }

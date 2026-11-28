@@ -27,7 +27,8 @@ metadata:
 | Improvement mode | Apply lessons from the work through this skill's maintenance rules. |
 | Training mode | Apply on-the-fly adjustments through this skill's maintenance rules. |
 | Review a session | Follow [session review](process/session-review.md). |
-| Verbose reporting | Follow [timing](process/operation-timing.md) and [JSON exchange](process/json-exchange.md) for pending questions. |
+| Timing or context usage | Follow [timing](process/operation-timing.md) alone - no JSON exchange. |
+| Verbose or diagnostic | Follow [timing](process/operation-timing.md) and [JSON exchange](process/json-exchange.md) for pending questions. |
 | Working mode or update request | Run the [update check](process/skill-update.md) once per session. |
 
 Resolve the operation and target first.
@@ -66,8 +67,8 @@ approval or is skipped per the mode rules.
 | Request | Route |
 |---------|-------|
 {{operations-table}}
-| ask for parameters "as JSON" or name a diagnostic mode                    | `process/json-exchange.md`                        |
-| name a verbose, informational, diagnostic, or timing mode on an operation | `process/operation-timing.md`                     |
+| ask for parameters "as JSON" or name a verbose or diagnostic mode         | `process/json-exchange.md`                        |
+| name a timing, context-usage, or informational mode on an operation       | `process/operation-timing.md`                     |
 | check upstream for this skill                                             | Follow `process/skill-update.md`.                 |
 | list all operations or show all capabilities                              | `process/operation-catalog.md`                   |
 | change, extend, fix, or review this skill repository                      | `process/skill-maintenance.md` - maintenance mode |

@@ -68,5 +68,9 @@
     "self-healing.template": "process/self-healing.md",
     "skill-development.template": "process/skill-development.md",
     "skill-update.template": "process/skill-update.md"
+  },
+  "report": {
+    "intake-report.template": "intake-report.html",
+    "intake-report-arc42.template": "intake-report-arc42.html"
   }
 }

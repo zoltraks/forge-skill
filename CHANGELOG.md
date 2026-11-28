@@ -1,5 +1,42 @@
 # Changelog
 
+## [0.6.2] - 2026-11-28
+
+### Added
+
+- `process/intake-analysis.md`, `scripts/trace-intake.py`, and `references/intake-analysis.md` - a
+  read-only intake analysis for any skill, collection, project, or folder of projects: ambient
+  files per host, the operation catalog from routing tables, required and conditional read paths,
+  offline token ranges, findings, and text, JSON, Markdown, or HTML output.
+- `templates/intake-report.template` and `templates/intake-report-arc42.template` - the default
+  dashboard report (KPI tiles, phase table, composition bars, severity-labelled findings with
+  savings, collapsible detail) and the twelve-section arc42 report, both drawing uniform
+  inline-SVG diagrams of at most five groups of ten blocks - uniform block size and gaps, rounded
+  corners, pastel role colours - registered as the `report` set.
+- `scripts/trace-intake.py` - host scopes `self` (default), `minimal`, and `all`, an About section
+  naming the generating agent and model with the method, checks, and authoritative sources, and
+  Markdown output that passes Panther's document battery.
+
+### Changed
+
+- `scripts/format-table.py` - a table holding a pipe inside a code span is left unchanged with a
+  warning instead of gaining a phantom column, matching the panther member's formatter.
+- `process/operation-timing.md` - synced to the shared text: `timing` and `context usage` are
+  closing-report modes that never load `process/json-exchange.md`, an armed `context usage` adds a
+  context line above the operations table, and a mode named without a task stays armed for the
+  session.
+- `process/json-exchange.md` - the timing, context-usage, and informational modes never trigger
+  the parameter-document emission.
+- `SKILL.md` - timing and context usage route to `process/operation-timing.md` alone, and verbose
+  or diagnostic add JSON exchange.
+- `process/skill-activation.md` - slimmed to about 3,000 bytes with each rule stated once, and
+  pending questions ask through the host's question tool.
+- `README.md` - the working-modes table separates timing from diagnostic.
+- `evals/evals.json` - a regression prompt for timing without JSON exchange.
+- `templates/operation-timing.template`, `skill-router.template`, `decision-modes.template`, and
+  `skill-activation.template` - generated skills route timing and context usage to the operation
+  timing report without JSON exchange.
+
 ## [0.6.1] - 2026-11-28
 
 ### Added

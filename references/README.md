@@ -29,6 +29,7 @@ grep the class heading and read that section only.
 | `source-integrity.md`      | Phase 1 - every external source, also phase 3 fill review |
 | `skill-hygiene.md`         | Housekeeping and healing runs - audit taxonomy and gates  |
 | `optimization-patterns.md` | Optimization runs - load surfaces, findings, patterns     |
+| `intake-analysis.md`       | Intake analysis - host loading facts, budgets, estimator  |
 | `platform-paths.md`        | Multi-root inventory, precedence, and portability rules   |
 | `interaction-contract.md`  | Housekeeping and healing runs - question-surface findings |
 

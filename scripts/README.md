@@ -20,6 +20,7 @@ The tools are self-contained single files, standard library only.
 | `audit-skill.py`      | read-only    | Inventories skills and collections, `--discover` scans platform roots, `--load-profile` reports per-surface load metrics |
 | `archive-skill.py`    | staged-write | Snapshots, lists, and restores archives, dry-run until `--apply`                                                         |
 | `compact-evals.py`    | read-only    | Reports evals.json compaction candidates - duplicate prompts, repeated checks, savings estimates                         |
+| `trace-intake.py`     | read-only*   | Traces agent intake paths per host and operation, prices them, renders text, JSON, Markdown, or HTML                     |
 | `check-contents.py`   | read-only*   | Verifies numeric `## Contents` line anchors, notes name-only maps, `--fix` re-anchors eligible tables                    |
 | `check-references.py` | read-only    | Verifies relative file references in rule documents resolve                                                              |
 | `check-skeleton.py`   | read-only    | Verifies shared process files carry their required sections                                                              |
@@ -58,19 +59,20 @@ Eval issues name the list position and add the eval `id` when the two differ.
 
 ## Exit Statuses
 
-| Tool                  | 0              | 1                     | 2                     |
-|-----------------------|----------------|-----------------------|-----------------------|
-| `check-update.py`     | always         | -                     | -                     |
-| `validate-skill.py`   | pass           | issues found          | -                     |
-| `render-templates.py` | staged/written | validation failure    | -                     |
-| `convert-source.py`   | converted      | preflight/invoke fail | converter unavailable |
-| `audit-skill.py`      | inspected      | nothing inspectable   | usage error           |
-| `archive-skill.py`    | done/dry-run   | failure               | usage error           |
-| `compact-evals.py`    | inspected      | nothing inspectable   | usage error           |
-| `check-contents.py`   | pass           | issues found          | -                     |
-| `check-references.py` | pass           | issues found          | -                     |
-| `check-skeleton.py`   | inspected      | nothing inspectable   | usage error           |
-| `sync-shared.py`      | inspected/done | refused               | usage error           |
+| Tool                  | 0              | 1                      | 2                     |
+|-----------------------|----------------|------------------------|-----------------------|
+| `check-update.py`     | always         | -                      | -                     |
+| `validate-skill.py`   | pass           | issues found           | -                     |
+| `render-templates.py` | staged/written | validation failure     | -                     |
+| `convert-source.py`   | converted      | preflight/invoke fail  | converter unavailable |
+| `audit-skill.py`      | inspected      | nothing inspectable    | usage error           |
+| `archive-skill.py`    | done/dry-run   | failure                | usage error           |
+| `compact-evals.py`    | inspected      | nothing inspectable    | usage error           |
+| `trace-intake.py`     | traced         | no instruction surface | usage error           |
+| `check-contents.py`   | pass           | issues found           | -                     |
+| `check-references.py` | pass           | issues found           | -                     |
+| `check-skeleton.py`   | inspected      | nothing inspectable    | usage error           |
+| `sync-shared.py`      | inspected/done | refused                | usage error           |
 
 ## Boundaries
 
