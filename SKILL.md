@@ -9,7 +9,7 @@ compatibility: >-
   Requires local text-file access and Python 3.10+ for bundled tools.
   Remote sources and upstream checks require network access. Conversion may require a local converter.
 metadata:
-  version: "0.6.0"
+  version: "0.6.1"
   author: Filip Golewski
 ---
 
@@ -33,17 +33,17 @@ You keep mechanical work in scripts and judgment in the rule corpus.
 
 ## Task Entry
 
-| Request                             | First step                                                                                                        |
-|-------------------------------------|-------------------------------------------------------------------------------------------------------------------|
-| Bare activation                     | Follow [activation](process/skill-activation.md) and wait for a task.                                             |
-| List capabilities                   | Read the [operations catalog](process/operation-catalog.md).                                                      |
-| Perform a task                      | Choose the operation under [Operations](#operations).                                                             |
-| Develop this skill                  | Follow [development](process/skill-development.md) and the [repository instructions](AGENTS.md).                  |
-| Improvement mode                    | Apply lessons from the work through this skill's maintenance rules.                                               |
-| Training mode                       | Apply on-the-fly adjustments through this skill's maintenance rules.                                              |
-| Review a session                    | Follow [session review](process/session-review.md).                                                               |
-| Verbose reporting                   | Follow [timing](process/operation-timing.md) and [JSON exchange](process/json-exchange.md) for pending questions. |
-| Update this skill or check upstream | Follow [Skill Update Check](#skill-update-check).                                                                 |
+| Request                        | First step                                                                                                        |
+|--------------------------------|-------------------------------------------------------------------------------------------------------------------|
+| Bare activation                | Follow [activation](process/skill-activation.md) and wait for a task.                                             |
+| List capabilities              | Read the [operations catalog](process/operation-catalog.md).                                                      |
+| Perform a task                 | Choose the operation under [Operations](#operations).                                                             |
+| Develop this skill             | Follow [development](process/skill-development.md) and the [repository instructions](AGENTS.md).                  |
+| Improvement mode               | Apply lessons from the work through this skill's maintenance rules.                                               |
+| Training mode                  | Apply on-the-fly adjustments through this skill's maintenance rules.                                              |
+| Review a session               | Follow [session review](process/session-review.md).                                                               |
+| Verbose reporting              | Follow [timing](process/operation-timing.md) and [JSON exchange](process/json-exchange.md) for pending questions. |
+| Working mode or update request | Run the [update check](process/skill-update.md) once per session.                                                 |
 
 Resolve the operation and target first.
 Read the selected procedure and its required resources as each phase begins.
@@ -94,7 +94,7 @@ A separately gated action still requires its own approval or is skipped per the 
 | check a skill against the generation contract                      | `scripts/validate-skill.py` with the resolved layout profile                                           |
 | audit or repair a skill's question-surface contract                | `process/project-housekeeping.md` or `process/skill-healing.md` + `references/interaction-contract.md` |
 | ask for intake parameters "as JSON" or name a diagnostic mode      | `process/json-exchange.md`                                                                             |
-| check upstream for this skill                                      | Follow Skill Update Check below.                                                                       |
+| check upstream for this skill                                      | Follow `process/skill-update.md`.                                                                      |
 | list all operations or show all capabilities                       | `process/operation-catalog.md`                                                                         |
 | name a verbose, informational, diagnostic, or timing mode          | `process/operation-timing.md`                                                                          |
 | inspect or re-render generation templates                          | `templates/` + `process/skill-template.md`                                                             |
@@ -147,26 +147,3 @@ Repository files: `AGENTS.md` (maintenance entry point),
   changes are proposed inside each member's own repository.
 - Bump `metadata.version` by one patch with every change set, per `docs/VERSIONING.md`.
 - Do not claim validation that did not run.
-
-## Skill Update Check
-
-Run the check once per session when the request names `improvement`, `development`,
-or `training` as a working mode, or makes an explicit `update` or upstream-check request -
-on the bare `use` that carries the mode or on the mode-carrying task.
-Reuse a check already attempted for this exact checkout in the session, unless the user
-explicitly requests another one. Record the attempted checkout and result in session state.
-Catalog queries and requests naming no mode use the installed package.
-
-Use the directory containing this `SKILL.md`. Verify that it is the root of its own Git checkout
-before running `python <skill-root>/scripts/check-update.py` with the available Python 3 launcher.
-If Git, an upstream, or authorized network access is unavailable, use the installed package.
-Report the limitation on an explicit request.
-
-For `UPDATE-AVAILABLE`, report the incoming `tip_sha`, `tip_date`, and working-tree state.
-After the user approves the reported update, run `git -C <skill-root> merge --ff-only <tip_sha>`
-only if `ahead=0` and `dirty=no`, then re-read this entry point and the active procedures.
-If the check or merge cannot run, report it for the requested maintenance operation and use the
-installed files. A separately requested merge or push follows repository rules.
-
-The check may update remote-tracking refs but leaves the working tree intact.
-Review incoming changes if the upstream is uncertain.

@@ -25,7 +25,8 @@
     "parallel-execution.template": "process/parallel-execution.md",
     "skill-housekeeping.template": "process/skill-housekeeping.md",
     "self-healing.template": "process/self-healing.md",
-    "skill-development.template": "process/skill-development.md"
+    "skill-development.template": "process/skill-development.md",
+    "skill-update.template": "process/skill-update.md"
   },
   "spec": {
     "specification-router.template": "SKILL.md",
@@ -35,21 +36,24 @@
     "parallel-execution.template": "process/parallel-execution.md",
     "skill-housekeeping.template": "process/skill-housekeeping.md",
     "self-healing.template": "process/self-healing.md",
-    "skill-development.template": "process/skill-development.md"
+    "skill-development.template": "process/skill-development.md",
+    "skill-update.template": "process/skill-update.md"
   },
   "plugin": {
     "plugin-manifest.template": ".claude-plugin/plugin.json",
     "parallel-execution.template": "process/parallel-execution.md",
     "skill-housekeeping.template": "process/skill-housekeeping.md",
     "self-healing.template": "process/self-healing.md",
-    "skill-development.template": "process/skill-development.md"
+    "skill-development.template": "process/skill-development.md",
+    "skill-update.template": "process/skill-update.md"
   },
   "marketplace": {
     "plugin-marketplace.template": ".claude-plugin/marketplace.json",
     "parallel-execution.template": "process/parallel-execution.md",
     "skill-housekeeping.template": "process/skill-housekeeping.md",
     "self-healing.template": "process/self-healing.md",
-    "skill-development.template": "process/skill-development.md"
+    "skill-development.template": "process/skill-development.md",
+    "skill-update.template": "process/skill-update.md"
   },
   "collection": {
     "collection-router.template": "SKILL.md",
@@ -62,6 +66,7 @@
     "parallel-execution.template": "process/parallel-execution.md",
     "skill-housekeeping.template": "process/skill-housekeeping.md",
     "self-healing.template": "process/self-healing.md",
-    "skill-development.template": "process/skill-development.md"
+    "skill-development.template": "process/skill-development.md",
+    "skill-update.template": "process/skill-update.md"
   }
 }

@@ -34,6 +34,7 @@ SHARED_PROCEDURES = [
     "process/session-review.md",
     "process/operation-catalog.md",
     "process/decision-modes.md",
+    "process/skill-update.md",
 ]
 
 REQUIRED_FILES = [
@@ -56,6 +57,13 @@ GOVERNANCE_DOCS = [
 
 KNOWN_DIRS = {"process", "references", "scripts", "templates", "docs",
               "evals", "assets", "resources", "examples"}
+
+# Member-contract markers - a tree carrying all of them is astra-layout.
+ASTRA_MARKERS = [
+    "AGENTS.md",
+    "scripts/check-update.py",
+    "process/skill-activation.md",
+]
 
 # Conventional names exempt from the two-word advisory.
 NAMING_EXEMPTIONS = {
@@ -281,6 +289,19 @@ def relative_name(path: Path, root: Path) -> str:
     return path.relative_to(root).as_posix()
 
 
+def eval_label(position: int, item: object) -> str:
+    """Name an eval by list position, adding its id when the two differ."""
+    identifier = item.get("id") if isinstance(item, dict) else None
+    if isinstance(identifier, (int, str)) and not isinstance(identifier, bool) \
+            and str(identifier) != str(position):
+        return f"eval {position} (id {identifier})"
+    return f"eval {position}"
+
+
+def looks_astra_layout(root: Path) -> bool:
+    return all((root / relative).is_file() for relative in ASTRA_MARKERS)
+
+
 def validate_evals(root: Path, fields: dict[str, str], issues: list[str],
                    profile: str) -> None:
     evals_file = root / "evals" / "evals.json"
@@ -296,23 +317,24 @@ def validate_evals(root: Path, fields: dict[str, str], issues: list[str],
         if not data:
             issue("Bare-list evals must contain at least one case", issues)
         for position, item in enumerate(data, start=1):
+            label = eval_label(position, item)
             if not isinstance(item, dict):
-                issue(f"eval {position} is not an object", issues)
+                issue(f"{label} is not an object", issues)
                 continue
             identifier = item.get("id")
             if not isinstance(identifier, str) or not identifier.strip() or identifier in identifiers:
-                issue(f"eval {position} has a missing or duplicate string id", issues)
+                issue(f"{label} has a missing or duplicate string id", issues)
             else:
                 identifiers.add(identifier)
             if not isinstance(item.get("query"), str) or not item["query"].strip():
-                issue(f"eval {position} has no query", issues)
+                issue(f"{label} has no query", issues)
             if not isinstance(item.get("should_trigger"), bool):
-                issue(f"eval {position} has no boolean should_trigger", issues)
+                issue(f"{label} has no boolean should_trigger", issues)
             expectations = item.get("expectations")
             if not isinstance(expectations, list) or not expectations or any(
                 not isinstance(value, str) or not value.strip() for value in expectations
             ):
-                issue(f"eval {position} has no valid expectations", issues)
+                issue(f"{label} has no valid expectations", issues)
         return
     if not isinstance(data, dict) or not isinstance(data.get("evals"), list):
         issue("evals/evals.json must contain an evals array", issues)
@@ -322,23 +344,24 @@ def validate_evals(root: Path, fields: dict[str, str], issues: list[str],
     assertion_key = "expectations" if profile == "astra" else "assertions"
     identifiers: set[int] = set()
     for position, item in enumerate(data["evals"], start=1):
+        label = eval_label(position, item)
         if not isinstance(item, dict):
-            issue(f"eval {position} is not an object", issues)
+            issue(f"{label} is not an object", issues)
             continue
         identifier = item.get("id")
         if not isinstance(identifier, int) or identifier in identifiers:
-            issue(f"eval {position} has a missing or duplicate integer id", issues)
+            issue(f"{label} has a missing or duplicate integer id", issues)
         else:
             identifiers.add(identifier)
         if not isinstance(item.get("prompt"), str) or not item["prompt"].strip():
-            issue(f"eval {position} has no prompt", issues)
+            issue(f"{label} has no prompt", issues)
         if profile == "spec" and (
             not isinstance(item.get("expected_output"), str)
             or not item["expected_output"].strip()
         ):
-            issue(f"eval {position} has no expected_output", issues)
+            issue(f"{label} has no expected_output", issues)
         if not isinstance(item.get(assertion_key), list) or not item[assertion_key]:
-            issue(f"eval {position} has no {assertion_key}", issues)
+            issue(f"{label} has no {assertion_key}", issues)
 
 
 def validate_json_files(root: Path, issues: list[str]) -> None:
@@ -376,14 +399,25 @@ def main() -> int:
         validate_evals(root, fields, issues, args.profile)
         validate_json_files(root, issues)
 
+    # Printed last so a truncated tail of the output still shows it.
+    mismatch = None
+    if args.profile == "spec" and root.is_dir() and looks_astra_layout(root):
+        mismatch = ("ADVISORY the tree carries the astra member layout - "
+                    "the spec profile checks exported spec-layout skills, "
+                    "rerun without --profile spec for the member contract")
+
     if issues:
         for message in issues:
             print(f"FAIL {message}")
         print(f"{len(issues)} issue(s) found")
+        if mismatch:
+            print(mismatch)
         return 1
 
     print(f"PASS {args.profile} profile: frontmatter, structure, references, "
           "and naming")
+    if mismatch:
+        print(mismatch)
     return 0
 
 

@@ -42,6 +42,11 @@ enforces the full member contract, `spec` enforces only the portable specificati
 `SKILL.md`, frontmatter rules, resolvable references, no unresolved placeholders,
 and the canonical evals schema when `evals.json` exists.
 
+A `spec` run on a tree carrying the astra member markers (`AGENTS.md`, `scripts/check-update.py`,
+`process/skill-activation.md`) closes with a profile-mismatch advisory as its last line.
+
+Eval issues name the list position and add the eval `id` when the two differ.
+
 ## Safety Classes
 
 - **read-only** - inspects and reports, no filesystem writes outside `.git` remote-tracking refs,

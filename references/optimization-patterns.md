@@ -74,7 +74,7 @@ Baselines are recorded before diagnosis - the report's byte deltas compare again
 | `deep-load-chain`          | Required resource reachable only through unmediated file-to-file links        | `MEDIUM`                  |
 | `load-set-gap`             | Routed load set misses required resources or pulls files no operation needs   | `MEDIUM`                  |
 | `trigger-bloat`            | Exhaustive trigger-phrase catalogs in the router                              | `HIGH`                    |
-| `contents-overhead`        | Contents table on a file under 300 lines                                      | `HIGH`                    |
+| `contents-overhead`        | Contents table on a file under 100 lines                                      | `HIGH`                    |
 | `missing-section-map`      | File over 300 lines with several `## ` sections and no `## Contents` map      | `MEDIUM`                  |
 | `stale-section-map`        | A `## Contents` map's line anchors drifted from the real `## ` headings       | `HIGH`                    |
 | `inline-detail`            | Large detail blocks in the router that belong in a resource                   | `MEDIUM`                  |
@@ -183,8 +183,10 @@ member, and local patches to vendored content are forbidden.
   so the leg and the compression apply together, never as alternatives.
 - **Trigger compression** - keyword lists compress to one line per family plus the near-miss list.
   Scope-match wording carries the coverage.
-- **Contents threshold** - files under 300 lines carry no Contents table. Drop any that exist,
-  per the target's own style rules.
+- **Contents threshold** - files under 100 lines carry no Contents table. Drop any that exist,
+  per the target's own style rules. Files from 100 to 300 lines may keep one - the Anthropic
+  authoring guidance recommends a table of contents above 100 lines - and files over 300 lines
+  require one.
 - **Section-map retrofit** - a file over 300 lines gains a `## Contents` map placed directly under
   its front matter: one row per `## ` section carrying the heading's line number and a `Read when`
   trigger - `Always -` for sections every task reads, `When ...` for task-scoped sections,

@@ -16,6 +16,9 @@ Two further layouts are supported: the `spec` profile emits a minimal package co
 spec skill in Claude Code plugin packaging.
 Existing skills migrate between layouts in both directions.
 
+This skill is not built for one specific agent, it follows the open Agent Skills format
+and works with Claude, Codex, Antigravity, Devin, and other agents that load skills.
+
 ## What It Does
 
 | Operation              | What it covers                                                   |

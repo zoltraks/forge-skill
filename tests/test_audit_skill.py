@@ -264,6 +264,21 @@ class AuditSkillTests(unittest.TestCase):
             self.assertIn("map=load-note", result.stdout)
             self.assertIn("map=contents", result.stdout)
 
+    def test_load_profile_recognizes_localized_contents_headings(self) -> None:
+        with tempfile.TemporaryDirectory() as scratch:
+            skill = make_skill(Path(scratch))
+            for stem, heading in (("fr", "Sommaire"), ("es", "Tabla de contenidos")):
+                (skill / "process" / f"{stem}-rules.md").write_text(
+                    f"# Rules\n\n## {heading}\n\n| Section | Line |\n|---|---|\n| S0 | 10 |\n"
+                    + "".join(f"## S{i}\n" + "body\n" * 30 for i in range(4)),
+                    encoding="utf-8")
+            result = run_audit(str(skill), "--load-profile")
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            for stem in ("fr", "es"):
+                line = next(row for row in result.stdout.splitlines()
+                            if f"section_map process/{stem}-rules.md" in row)
+                self.assertIn("map=contents", line)
+
     def test_load_profile_absent_without_flag(self) -> None:
         with tempfile.TemporaryDirectory() as scratch:
             skill = make_skill(Path(scratch))

@@ -103,7 +103,7 @@ and partial reporting - as generated-skill standard.
   a `>`-only separator row inside a quote is the retired form.
 - Resource files over 300 lines carry a `## Contents` map - `Section`, `Line`,
   and `Read when` columns - so an agent loads only the sections a task matches.
-  Smaller files carry no Contents table.
+  Files from 100 to 300 lines may carry one, and files under 100 lines carry none.
 - A gitignored `work/` holds local artifacts, shipped files never reference it.
 - Examples and findings stay anonymized.
 - No automatic commits - the agent proposes a one-sentence message.

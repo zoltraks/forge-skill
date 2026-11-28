@@ -64,6 +64,9 @@ SKELETONS = {
         "Purpose", "When This Applies", "Procedure", "The Specification",
         "What Does Not Apply",
     ],
+    "process/skill-update.md": [
+        "Purpose", "When This Applies", "Procedure",
+    ],
 }
 
 HEADING_PATTERN = re.compile(r"^#{2,3}\s+(.+?)\s*$")

@@ -34,7 +34,7 @@ never logic - the renderer is a substitution engine.
 | `skill-activation.template`   | `process/skill-activation.md`   |
 | `exchange-procedure.template` | `process/json-exchange.md`      |
 | `operation-timing.template`   | `process/operation-timing.md`   |
-| `operation-catalog.template` | `process/operation-catalog.md` |
+| `operation-catalog.template`  | `process/operation-catalog.md`  |
 | `review-procedure.template`   | `process/session-review.md`     |
 | `decision-modes.template`     | `process/decision-modes.md`     |
 | `skill-maintainer.template`   | `process/skill-maintenance.md`  |
@@ -47,6 +47,7 @@ never logic - the renderer is a substitution engine.
 | `skill-housekeeping.template` | `process/skill-housekeeping.md` |
 | `self-healing.template`       | `process/self-healing.md`       |
 | `skill-development.template`  | `process/skill-development.md`  |
+| `skill-update.template`       | `process/skill-update.md`       |
 | `skill-security.template`     | `docs/SECURITY.md`              |
 | `skill-evaluation.template`   | `evals/evals.json`              |
 | `skill-updater.template`      | `scripts/check-update.py`       |

@@ -1,5 +1,37 @@
 # Changelog
 
+## [0.6.1] - 2026-11-28
+
+### Added
+
+- `process/skill-update.md` and `templates/skill-update.template` - the once-per-session update
+  check moves out of the entry point into its own shared procedure, and the router keeps a one-line
+  Task Entry trigger.
+
+### Changed
+
+- `scripts/validate-skill.py` - eval issues name the eval `id` beside the list position when
+  the two differ, so a reported eval is found by its id.
+- `scripts/validate-skill.py` - a `--profile spec` run on a tree carrying the astra member
+  markers closes with a profile-mismatch advisory, since the spec profile checks exported
+  spec-layout skills and reports astra-schema evals as failures.
+- `scripts/README.md` - documents the advisory and the eval naming.
+- `tests/test_validate_skill.py` - coverage for the id naming and the mismatch advisory.
+- `evals/evals.json` - a regression prompt for the profile-mismatch reading.
+- `process/json-exchange.md` - a key without a value is omitted, never emitted empty or as a
+  placeholder, and `answer` stays the one empty reply slot right after `question`.
+- `process/operation-timing.md` - closing tables and the timing paragraph are separated by
+  exactly one blank line, like paragraphs.
+- `README.md` - notes that the skill is agent-neutral and works with Claude, Codex,
+  Antigravity, Devin, and other agents that load skills.
+- `scripts/validate-skill.py`, `scripts/check-skeleton.py`, `templates/map.json`,
+  `templates/README.md`, `templates/skill-router.template`, `templates/skill-activation.template` -
+  register the new shared procedure and its skeleton.
+- `scripts/audit-skill.py` - the load profile recognizes French and Spanish Contents headings,
+  so localized maps no longer report as missing.
+- `references/optimization-patterns.md`, `references/astra-conventions.md` - a Contents table is
+  allowed from 100 lines, matching the Anthropic authoring guidance, and required above 300.
+
 ## [0.6.0] - 2026-11-27
 
 ### Added

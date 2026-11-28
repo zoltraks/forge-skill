@@ -37,7 +37,8 @@ def make_skill(root: Path, name: str = "sample-skill", **overrides: str) -> Path
     for directory in ("process", "scripts", "docs", "evals"):
         (skill / directory).mkdir()
     for proc in ("skill-activation", "json-exchange", "operation-timing",
-                 "operation-catalog", "session-review", "decision-modes"):
+                 "operation-catalog", "session-review", "decision-modes",
+                 "skill-update"):
         content = "# Procedure\n\nautonomous fully autonomous verbose\n"
         (skill / "process" / f"{proc}.md").write_text(content, encoding="utf-8")
     for doc in ("STYLE", "VERSIONING", "MAINTENANCE", "CONTRIBUTING", "SECURITY",
@@ -276,6 +277,43 @@ class SpecProfileTests(unittest.TestCase):
             result = run_validator(skill, "--profile", "spec")
             self.assertEqual(result.returncode, 1)
             self.assertIn("assertions", result.stdout)
+
+    def test_eval_issue_names_id_when_it_differs_from_position(self) -> None:
+        with tempfile.TemporaryDirectory() as scratch:
+            skill = make_spec_skill(Path(scratch))
+            (skill / "evals").mkdir()
+            evals = {"skill_name": "spec-skill", "evals": [
+                {"id": 1, "prompt": "p", "expected_output": "e",
+                 "files": [], "assertions": ["x"]},
+                {"id": 7, "prompt": "p", "files": [], "assertions": ["x"]},
+            ]}
+            (skill / "evals" / "evals.json").write_text(json.dumps(evals),
+                                                      encoding="utf-8")
+            result = run_validator(skill, "--profile", "spec")
+            self.assertEqual(result.returncode, 1)
+            self.assertIn("FAIL eval 2 (id 7) has no expected_output", result.stdout)
+
+    def test_spec_profile_on_astra_layout_prints_mismatch_advisory(self) -> None:
+        with tempfile.TemporaryDirectory() as scratch:
+            skill = make_spec_skill(Path(scratch))
+            (skill / "AGENTS.md").write_text("# Agent Instructions\n", encoding="utf-8")
+            (skill / "scripts").mkdir()
+            (skill / "scripts" / "check-update.py").write_text("", encoding="utf-8")
+            (skill / "process").mkdir()
+            (skill / "process" / "skill-activation.md").write_text("# Activation\n",
+                                                                   encoding="utf-8")
+            result = run_validator(skill, "--profile", "spec")
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            last_line = result.stdout.strip().splitlines()[-1]
+            self.assertTrue(last_line.startswith("ADVISORY the tree carries the astra"),
+                            result.stdout)
+
+    def test_spec_profile_on_spec_layout_prints_no_mismatch_advisory(self) -> None:
+        with tempfile.TemporaryDirectory() as scratch:
+            skill = make_spec_skill(Path(scratch))
+            result = run_validator(skill, "--profile", "spec")
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertNotIn("astra member layout", result.stdout)
 
 
 if __name__ == "__main__":

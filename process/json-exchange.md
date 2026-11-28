@@ -57,7 +57,12 @@ and an `intake` array.
 - `date` - the current day in `YYYY-MM-DD` format.
 - `time` - the local time in `hh:mm:ss` followed by the timezone offset.
 
-`task` emits as an empty string when no task is classified yet - enable mode has none.
+`task` is omitted when no task is classified yet - enable mode has none.
+
+A key without a value is omitted - never emitted as an empty string, `null`, or a placeholder
+such as an unread clock, so an unclassified `task` or an unavailable `time` drops out.
+
+The one exception is `answer`, the reply placeholder described below.
 
 Each parameter object keeps a fixed key order: `id`, `question`, `answer`, `description`,
 optional `when`, `type`, `menu`, `open`,
@@ -65,8 +70,9 @@ optional `when`, `type`, `menu`, `open`,
 
 - `id` - a stable kebab-case identifier for the parameter.
 - `question` - the literal question wording presented to the answering side.
-- `answer` - emitted as an empty string, or an empty array for `selection`,
-  to be filled by the answering side.
+- `answer` - the reply placeholder, always present and empty right after `question` - an empty
+  string, or an empty array for `selection` - so the whole document can return with it filled.
+  The answering side may strip the returned document down to `id` and `answer` pairs.
 - `description` - what the parameter controls and the detection evidence behind its default.
 - `when` - an optional condition under which the parameter is asked,
   written as clauses such as `research-depth is A` joined by `and` or `or` and grouped with

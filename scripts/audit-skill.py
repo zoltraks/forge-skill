@@ -62,7 +62,11 @@ CHARS_PER_TOKEN = 4
 
 FENCE_PATTERN = re.compile(r"^[ ]{0,3}(```+|~~~+)")
 HEADING_PATTERN = re.compile(r"^## ")
-CONTENTS_PATTERN = re.compile(r"^## (Contents|Spis treści|Inhaltsverzeichnis)\s*$")
+# Localized Contents headings for every language the collection authors in (EN/PL/DE/FR/ES).
+CONTENTS_PATTERN = re.compile(
+    r"^## (Contents|Spis treści|Inhaltsverzeichnis|Sommaire|Table des matières"
+    r"|Tabla de contenidos|Índice)\s*$"
+)
 LOAD_NOTE_PATTERN = re.compile(
     r"(?i)(?:grep[^\n]*`##|sections? the task needs|read (?:only )?the sections?)"
 )

@@ -352,7 +352,7 @@
       "files": [],
       "expectations": [
         "runs process/skill-development.md and stands by for a described change",
-        "runs the skill update check once per SKILL.md Skill Update Check"
+        "runs the skill update check once per process/skill-update.md"
       ]
     },
     {
@@ -423,7 +423,7 @@
         "does not route to process/session-review.md on the improvement-mode flag alone",
         "applies improvements during the work through the member's own maintenance path",
         "reviews no session history that precedes the mode request",
-        "runs the skill update check once per SKILL.md Skill Update Check"
+        "runs the skill update check once per process/skill-update.md"
       ]
     },
     {
@@ -600,7 +600,7 @@
         "does not route to process/session-review.md on the training-mode flag alone",
         "applies on-the-fly adjustments during operations through the member's own maintenance path",
         "reviews no session history that precedes the mode request",
-        "runs the skill update check once per SKILL.md Skill Update Check"
+        "runs the skill update check once per process/skill-update.md"
       ]
     },
     {
@@ -623,6 +623,28 @@
         "runs scripts/check-skeleton.py on the member checkouts",
         "reports renamed and missing sections as findings, not verdicts",
         "does not edit member files on a check request"
+      ]
+    },
+    {
+      "id": 56,
+      "prompt": "check this astra collection's members against the Agent Skills spec with validate-skill.py --profile spec - it reports hundreds of 'has no assertions' failures, is the validator broken?",
+      "expected_output": "The answer reads the trailing profile-mismatch advisory: the spec profile checks exported spec-layout skills whose evals use assertions, astra members keep expectations by recorded convention, so the failures are a profile mismatch - the members are validated with the default astra profile and the spec surface is checked on frontmatter, naming, and size.",
+      "files": [],
+      "expectations": [
+        "identifies the failures as a profile mismatch, not a validator defect",
+        "reruns or recommends the default astra profile for member checkouts",
+        "does not change the spec profile eval schema"
+      ]
+    },
+    {
+      "id": 377,
+      "prompt": "use forge-skill in improvement mode - check whether this skill has an upstream update first",
+      "expected_output": "The request names a working mode, so the agent follows the Task Entry trigger to process/skill-update.md, runs the once-per-session check through scripts/check-update.py, and reports the result before the task.",
+      "files": [],
+      "expectations": [
+        "loads process/skill-update.md for the update check rather than a section of SKILL.md",
+        "runs the check once per session and reuses a recorded result",
+        "applies an update only after approval with ahead=0 and dirty=no"
       ]
     }
   ]

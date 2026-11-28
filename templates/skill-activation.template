@@ -63,7 +63,7 @@ parameter per `process/json-exchange.md`.
 
 ## Procedure
 
-On bare `use`, follow Skill Update Check in `SKILL.md` when the request names
+On bare `use`, follow `process/skill-update.md` when the request names
 `improvement`, `development`, or `training`, or makes an explicit update request -
 a request naming no mode uses the installed package. Reuse the session's result
 for this checkout when available.
