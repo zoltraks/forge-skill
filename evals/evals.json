@@ -602,6 +602,28 @@
         "reviews no session history that precedes the mode request",
         "runs the skill update check once per SKILL.md Skill Update Check"
       ]
+    },
+    {
+      "id": 375,
+      "prompt": "check whether member copies of a shared tool have drifted and sync them to the canonical copy",
+      "expected_output": "The request resolves the shared-file sync operation and runs scripts/sync-shared.py on the collection root - a read-only drift report first, then --sync with a --canonical member after the user confirms the canonical copy.",
+      "files": [],
+      "expectations": [
+        "routes through the shared-file sync row in SKILL.md",
+        "reports drift with identical, differs, and absent lines before writing",
+        "writes member copies only after the canonical copy is confirmed"
+      ]
+    },
+    {
+      "id": 376,
+      "prompt": "verify each member's shared process files carry the required sections",
+      "expected_output": "The request runs scripts/check-skeleton.py against the member checkouts - --members sweeps a collection - reporting absent files, missing or renamed sections, and out-of-order sections for human classification.",
+      "files": [],
+      "expectations": [
+        "runs scripts/check-skeleton.py on the member checkouts",
+        "reports renamed and missing sections as findings, not verdicts",
+        "does not edit member files on a check request"
+      ]
     }
   ]
 }

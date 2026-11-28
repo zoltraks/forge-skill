@@ -1,5 +1,35 @@
 # Changelog
 
+## [0.6.0] - 2026-11-27
+
+### Added
+
+- `scripts/check-skeleton.py` - verifies each member's shared process files carry the
+  required section names in order, reporting absent files, missing sections, renamed
+  sections (close matches), and out-of-order sections - `--members` sweeps a collection.
+- `scripts/sync-shared.py` - reports drift of a named shared file across member checkouts
+  (`identical`, `differs +n/-m`, `absent`), elects a canonical copy or takes
+  `--canonical <member>`, and `--sync` writes the canonical bytes to differing and
+  absent copies.
+- `scripts/check-references.py` - vendored shared battery tool verifying relative file
+  references in rule documents resolve.
+- `tests/test_check_skeleton.py`, `tests/test_sync_shared.py` - unit coverage.
+- `SKILL.md`, `process/operation-catalog.md` - a shared-file sync operation row under
+  the Govern family.
+
+### Changed
+
+- `scripts/validate-document.py` - synced to the canonical shared battery: adds the
+  sentence-opens-with-code-span, spaced-bold-marker, and dead-link-target checks, and
+  the spaced-bold check matches `** text **` literals only, so correctly closed
+  `**Label:**` headers no longer flag.
+- `AGENTS.md` - the validation suite gains `check-references.py` and `check-contents.py`.
+- `scripts/README.md` - tool, exit-status, footnote, and boundary lines for the new tools.
+
+### Fixed
+
+- `CHANGELOG.md` - the `retired;` semicolon in the 0.5.8 entry becomes a period.
+
 ## [0.5.9] - 2026-11-27
 
 ### Added
@@ -14,8 +44,8 @@
 ### Changed
 
 - Adopt the separate-blockquote-block convention across the repository and the
-  generated-skill templates - a `>`-only separator row inside a quote is retired;
-  standalone rows such as `**Scope:**` and `**Key items:**` open a new blockquote
+  generated-skill templates - a `>`-only separator row inside a quote is retired.
+  Standalone rows such as `**Scope:**` and `**Key items:**` open a new blockquote
   block after a real blank line.
 - Record the armed-mode formatting rule in `process/skill-development.md` - wrapping
   is a confirmed feature, never introduced on an unwrapped document without an

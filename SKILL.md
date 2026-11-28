@@ -9,7 +9,7 @@ compatibility: >-
   Requires local text-file access and Python 3.10+ for bundled tools.
   Remote sources and upstream checks require network access. Conversion may require a local converter.
 metadata:
-  version: "0.5.9"
+  version: "0.6.0"
   author: Filip Golewski
 ---
 
@@ -36,7 +36,7 @@ You keep mechanical work in scripts and judgment in the rule corpus.
 | Request                             | First step                                                                                                        |
 |-------------------------------------|-------------------------------------------------------------------------------------------------------------------|
 | Bare activation                     | Follow [activation](process/skill-activation.md) and wait for a task.                                             |
-| List capabilities                   | Read the [operations catalog](process/operation-catalog.md).                                                     |
+| List capabilities                   | Read the [operations catalog](process/operation-catalog.md).                                                      |
 | Perform a task                      | Choose the operation under [Operations](#operations).                                                             |
 | Develop this skill                  | Follow [development](process/skill-development.md) and the [repository instructions](AGENTS.md).                  |
 | Improvement mode                    | Apply lessons from the work through this skill's maintenance rules.                                               |
@@ -89,12 +89,13 @@ A separately gated action still requires its own approval or is skipped per the 
 | optimize, slim, or reduce a named skill's context cost             | `process/skill-optimization.md`                                                                        |
 | compact or deduplicate a named skill's evals                       | `process/skill-optimization.md` + `scripts/compact-evals.py`                                           |
 | inventory skills across platform roots or check for drift          | `process/project-housekeeping.md` + `audit-skill.py --discover`                                        |
+| check or sync shared files across member checkouts                 | `scripts/check-skeleton.py` + `scripts/sync-shared.py`                                                 |
 | repair, heal, fix, or improve a named external skill               | `process/skill-healing.md`                                                                             |
 | check a skill against the generation contract                      | `scripts/validate-skill.py` with the resolved layout profile                                           |
 | audit or repair a skill's question-surface contract                | `process/project-housekeeping.md` or `process/skill-healing.md` + `references/interaction-contract.md` |
 | ask for intake parameters "as JSON" or name a diagnostic mode      | `process/json-exchange.md`                                                                             |
 | check upstream for this skill                                      | Follow Skill Update Check below.                                                                       |
-| list all operations or show all capabilities                       | `process/operation-catalog.md`                                                                        |
+| list all operations or show all capabilities                       | `process/operation-catalog.md`                                                                         |
 | name a verbose, informational, diagnostic, or timing mode          | `process/operation-timing.md`                                                                          |
 | inspect or re-render generation templates                          | `templates/` + `process/skill-template.md`                                                             |
 | convert a local source file                                        | `process/source-conversion.md` + `scripts/convert-source.py`                                           |
@@ -149,8 +150,8 @@ Repository files: `AGENTS.md` (maintenance entry point),
 
 ## Skill Update Check
 
-Run the check once per session when the request names `improvement`, `development`, or
-`training` as a working mode, or makes an explicit `update` or upstream-check request -
+Run the check once per session when the request names `improvement`, `development`,
+or `training` as a working mode, or makes an explicit `update` or upstream-check request -
 on the bare `use` that carries the mode or on the mode-carrying task.
 Reuse a check already attempted for this exact checkout in the session, unless the user
 explicitly requests another one. Record the attempted checkout and result in session state.

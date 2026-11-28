@@ -10,7 +10,7 @@ This repository is the Forge skill, an Agent Skills package that creates new Age
 research or external sources, optionally generates skill collections,
 and governs existing skill projects and collections through housekeeping and evidence-gated repair.
 
-`SKILL.md` is the runtime router read by agents that use the skill.
+Its `SKILL.md` is the runtime router read by agents that use the skill.
 
 This file is the entry point for agents that modify the skill.
 
@@ -77,6 +77,8 @@ Run the skill-maintenance suite before proposing a change:
 
 ```
 python3 scripts/validate-skill.py .
+python3 scripts/check-references.py .
+python3 scripts/check-contents.py .
 python3 -m unittest discover -s tests -v
 git diff --check
 ```

@@ -13,7 +13,7 @@ The tools are self-contained single files, standard library only.
 
 | Tool                  | Class        | What it does                                                                                                             |
 |-----------------------|--------------|--------------------------------------------------------------------------------------------------------------------------|
-| `check-update.py`     | read-only*   | Explicit upstream check, `STATUS` + key=value                                                                    |
+| `check-update.py`     | read-only*   | Explicit upstream check, `STATUS` + key=value                                                                            |
 | `validate-skill.py`   | read-only    | Validates Forge or a generated tree per `--profile`, never runs targets                                                  |
 | `render-templates.py` | staged-write | Renders templates to staging, writes target on `--write`                                                                 |
 | `convert-source.py`   | converter    | Converts a local source via an approved MarkItDown                                                                       |
@@ -21,6 +21,9 @@ The tools are self-contained single files, standard library only.
 | `archive-skill.py`    | staged-write | Snapshots, lists, and restores archives, dry-run until `--apply`                                                         |
 | `compact-evals.py`    | read-only    | Reports evals.json compaction candidates - duplicate prompts, repeated checks, savings estimates                         |
 | `check-contents.py`   | read-only*   | Verifies numeric `## Contents` line anchors, notes name-only maps, `--fix` re-anchors eligible tables                    |
+| `check-references.py` | read-only    | Verifies relative file references in rule documents resolve                                                              |
+| `check-skeleton.py`   | read-only    | Verifies shared process files carry their required sections                                                              |
+| `sync-shared.py`      | read-only*   | Reports drift of a named shared file across member checkouts, `--sync` writes the canonical copy                         |
 
 The `check-update.py` footnote: it runs `git fetch`,
 which writes remote-tracking refs under `.git` but never touches the working tree.
@@ -28,10 +31,13 @@ which writes remote-tracking refs under `.git` but never touches the working tre
 The `check-contents.py` footnote: `--fix` rewrites Line cells in place - opt-in only,
 and `format-table.py` restores column alignment afterwards.
 
+The `sync-shared.py` footnote: without `--canonical` the tool elects the copy differing from
+fewest others, breaking ties alphabetically - the election is printed on the `canonical=` line.
+
 A table that declares no line column is a name-only map - it reports one NOTE and skips both
 verification and `--fix`, per the name-only-map convention.
 
-`validate-skill.py` takes `--profile astra|spec` - `astra` (the default)
+The `validate-skill.py` tool takes `--profile astra|spec` - `astra` (the default)
 enforces the full member contract, `spec` enforces only the portable specification surface:
 `SKILL.md`, frontmatter rules, resolvable references, no unresolved placeholders,
 and the canonical evals schema when `evals.json` exists.
@@ -57,23 +63,29 @@ and the canonical evals schema when `evals.json` exists.
 | `archive-skill.py`    | done/dry-run   | failure               | usage error           |
 | `compact-evals.py`    | inspected      | nothing inspectable   | usage error           |
 | `check-contents.py`   | pass           | issues found          | -                     |
+| `check-references.py` | pass           | issues found          | -                     |
+| `check-skeleton.py`   | inspected      | nothing inspectable   | usage error           |
+| `sync-shared.py`      | inspected/done | refused               | usage error           |
 
 ## Boundaries
 
 - No tool commits, pushes, deletes, or overwrites existing files without an explicit flag.
-- `validate-skill.py` reads target scripts but never executes them.
-- `audit-skill.py` is read-only end to end - `--discover` scans the platform roots table in
-  `references/platform-paths.md` and writes nothing.
-  `--load-profile` adds per-surface metrics for explicit targets:
-  `description_chars`, `skill_md_bytes` / `skill_md_lines`, a `section` line per `## ` heading,
-  `dir_bytes` totals, `indexes` naming directories with a `README.md` index,
-  and `section_map` lines reporting each long Markdown file's Contents-or-load-note state.
-- `archive-skill.py` never deletes - restores preserve conflicting files as
-  `<name>.conflict-<timestamp>` instead of overwriting them.
-- `compact-evals.py` is read-only end to end - it parses `evals/evals.json` under a skill directory
-  or a direct JSON path and reports findings, it never rewrites the suite.
-- `convert-source.py` treats document content as untrusted data - the only subprocess argument is
-  the resolved file path.
+- The `validate-skill.py` tool reads target scripts but never executes them.
+- The `audit-skill.py` tool is read-only end to end - `--discover` scans the platform roots
+  table in the `references/platform-paths.md` registry and writes nothing.
+  The `--load-profile` flag adds per-surface metrics for explicit targets:
+  the `description_chars`, `skill_md_bytes` / `skill_md_lines` entries, a `section` line
+  per `## ` heading, the `dir_bytes` totals, `indexes` naming directories with
+  a `README.md` index, and `section_map` lines reporting each long Markdown file's
+  Contents-or-load-note state.
+- The `archive-skill.py` tool never deletes - restores preserve conflicting files under
+  a `<name>.conflict-<timestamp>` suffix instead of overwriting them.
+- The `compact-evals.py` tool is read-only end to end - it parses `evals/evals.json` under
+  a skill directory or a direct JSON path and reports findings, it never rewrites the suite.
+- The `convert-source.py` tool treats document content as untrusted data - the only subprocess
+  argument is the resolved file path.
+- The `sync-shared.py` tool writes member copies only on the explicit `--sync` flag - an absent
+  or unlisted `--canonical` member is a hard refusal and the tool never creates the canonical copy.
 
 ## Document-Formatting Tools
 
@@ -85,9 +97,9 @@ tasks: `detect-encoding.py`, `census-document.py`, `normalize-chars.py`, `split-
 Layout handling: `reflow-prose.py` refuses `--wrap` or `--justify` on a document that reads as
 unwrapped - over-width lines that open their own prose units rather than continuing wrapped text.
 Pass `--convert` for an intentional layout conversion.
-`--loose` reflows only multi-line blocks that contain an over-width line and leaves
+The `--loose` flag reflows only multi-line blocks that contain an over-width line and leaves
 unwrapped sentences alone.
 
-`reflow-prose.py` and `format-table.py` accept a directory as well as a file and skip `work/`,
-`.git/`, and every `--exclude NAME` component - produced documents under `assets/`, `examples/`,
+Both `reflow-prose.py` and `format-table.py` accept a directory as well as a file and skip `work/`,
+the `.git/` tree, and every `--exclude NAME` component - produced documents under `assets/`, `examples/`,
 and `templates/` keep their own conventions and stay excluded from format sweeps.

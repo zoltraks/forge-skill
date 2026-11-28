@@ -46,6 +46,7 @@ request's language changes the cell text.
 | assess and improve | Govern   | trace routes, assess context and portability, verify repairs      |
 | optimize           | Govern   | context-diet restructure of a named skill                         |
 | inventory          | Govern   | multi-root skill discovery and drift check                        |
+| sync shared files  | Govern   | cross-checkout shared-file drift report and canonical sync        |
 | heal               | Govern   | evidence-gated repair of a named external skill                   |
 | validate           | Govern   | check a skill against the generation contract                     |
 | enablement         | Enable   | bare-activation standby with version and operations table         |

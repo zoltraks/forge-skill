@@ -53,7 +53,8 @@ confirm the reported behavior - no guessed findings.
 Map each durable lesson to the rule file or files it belongs in.
 
 A lesson about the generation pipeline goes to `process/forge-workflow.md`,
-a lesson about gathering or synthesis goes to the matching `process/research-*.md` file,
+a lesson about gathering or synthesis goes to the matching `process/research-gathering.md`
+or `process/research-synthesis.md` file,
 a lesson about conversion goes to `process/source-conversion.md`,
 a lesson about the generated contract goes to `references/` or `process/skill-template.md`,
 a lesson about interaction modes goes to `process/decision-modes.md`,
@@ -70,12 +71,13 @@ never with names or paths the session supplied.
 Report the findings and the proposed changes per rule file.
 
 Ask for approval before editing.
-Under JSON exchange the gate emits as the `session-review-approval`
-`choice` parameter per `process/json-exchange.md`.
+Under JSON exchange the gate emits as the `session-review-approval` `choice`
+parameter per `process/json-exchange.md`.
 
 The gate offers `Apply` (recommended), `Adjust`, and `Cancel`.
 
-`Adjust` accepts a free-text correction to the findings or the proposal and re-presents the report.
+The `Adjust` option accepts a free-text correction to the findings or the proposal
+and re-presents the report.
 
 Under autonomous mode the gate resolves to `Apply` without asking and the resolution is recorded in
 the decisions list, per Modes above.
@@ -107,4 +109,5 @@ failed, or was skipped.
 
 This file is a path inside maintenance mode, not a mode of its own.
 
-`process/skill-maintenance.md` routes to it, and the governing set read happens under that intake.
+The `process/skill-maintenance.md` file routes to it, and the governing set read happens
+under that intake.
