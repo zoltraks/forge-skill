@@ -6,11 +6,9 @@
 
 > **Key items:** catalog triggers, canonical operations table, inline delivery
 
-This file defines the answer produced when the request asks what operations the skill
-performs or assists with.
+This file defines the answer produced when the request asks what operations the skill performs or assists with.
 
-Follow it when the request says "list all operations", "show all capabilities",
-"what operations can this skill perform", "list everything this skill can do", or an equivalent.
+Follow it when the request says "list all operations", "show all capabilities", "what operations can this skill perform", "list everything this skill can do", or an equivalent.
 
 ## When This Applies
 
@@ -20,15 +18,13 @@ A partial question - "can forge convert a PDF" - is not a catalog request.
 
 Answer it directly instead of reproducing the table.
 
-The catalog is a query surface, not a task - no pipeline phase, housekeeping stage,
-or run-state machinery runs.
+The catalog is a query surface, not a task - no pipeline phase, housekeeping stage, or run-state machinery runs.
 
 Use the installed catalog for this query.
 
 ## The Catalog
 
-Answer with the operations table below, reproduced inline and re-aligned to source width when the
-request's language changes the cell text.
+Answer with the operations table below, reproduced inline and re-aligned to source width when the request's language changes the cell text.
 
 | Operation          | Family   | What it covers                                                    |
 |--------------------|----------|-------------------------------------------------------------------|
@@ -59,8 +55,7 @@ request's language changes the cell text.
 
 Deliver the catalog inline.
 
-Write the response in the language of the request - family and operation names render in that
-language while the `Family` column keeps its canonical grouping.
+Write the response in the language of the request - family and operation names render in that language while the `Family` column keeps its canonical grouping.
 
 Close with one line inviting a task request.
 

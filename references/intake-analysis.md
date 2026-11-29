@@ -4,12 +4,10 @@
 
 > **Scope:** Host loading facts and estimation rules behind `scripts/trace-intake.py`.
 
-> **Key items:** ambient surfaces per host, skill disclosure levels, token estimate,
-> diagram limits, sources
+> **Key items:** ambient surfaces per host, skill disclosure levels, token estimate, diagram limits, sources
 
 Load this file when a trace result needs explaining or a host rule needs checking.
-The facts were checked against the vendors' documentation on 2026-11-28 - recheck a fact before it
-decides a finding, because host behavior changes between releases.
+The facts were checked against the vendors' documentation on 2026-11-28 - recheck a fact before it decides a finding, because host behavior changes between releases.
 
 ## Ambient Surfaces
 
@@ -30,35 +28,24 @@ Claude Code follows them four hops deep.
 
 ## Rule Activation Evidence
 
-Devin rule files carry `trigger` frontmatter: `always_on` loads the body in every session,
-`glob` loads it for matching files, `model_decision` shows only the description until the agent
-chooses the rule, and `manual` loads only when invoked.
+Devin rule files carry `trigger` frontmatter: `always_on` loads the body in every session, `glob` loads it for matching files, `model_decision` shows only the description until the agent chooses the rule, and `manual` loads only when invoked.
 
 A `.devin/rules` or `.windsurf/rules` file without `trigger` frontmatter is treated as always-on:
-the Devin Local customization guide separates always-on rules from rules controlled by trigger
-frontmatter, and its table gives no separate no-trigger activation mode.
+the Devin Local customization guide separates always-on rules from rules controlled by trigger frontmatter, and its table gives no separate no-trigger activation mode.
 
-User-global `.devin/global_rules.md` and `.windsurf/global_rules.md` files sit outside the
-project-local trace boundary.
+User-global `.devin/global_rules.md` and `.windsurf/global_rules.md` files sit outside the project-local trace boundary.
 
 Rule files in both `.devin/rules/` and `.windsurf/rules/` load, recursively.
 
 Cursor recognizes only `.mdc` files under `.cursor/rules` as project rules.
-Its activation matrix is `alwaysApply: true` for always-on, globs for file attachment,
-description alone for agent selection, and neither for manual invocation.
+Its activation matrix is `alwaysApply: true` for always-on, globs for file attachment, description alone for agent selection, and neither for manual invocation.
 
-The trace records each rule's activation, evidence string, immediate token cost,
-and deferred full body cost. Model-decision descriptions count as ambient evidence-bearing context -
-conditional and manual rule bodies do not count as ambient context.
+The trace records each rule's activation, evidence string, immediate token cost, and deferred full body cost. Model-decision descriptions count as ambient evidence-bearing context - conditional and manual rule bodies do not count as ambient context.
 
-Devin project skill discovery covers `.agents/skills/`, `.devin/skills/`, `.windsurf/skills/`,
-`.codeium/skills/`, `.claude/skills/`, `.github/skills/`, `.codex/skills/`, and `.kiro/skills/`.
-The last four roots scan recursively because the configuration-import
-documentation uses `**/SKILL.md`.
+Devin project skill discovery covers `.agents/skills/`, `.devin/skills/`, `.windsurf/skills/`, `.codeium/skills/`, `.claude/skills/`, `.github/skills/`, `.codex/skills/`, and `.kiro/skills/`.
+The last four roots scan recursively because the configuration-import documentation uses `**/SKILL.md`.
 
-The trace is project-local: user-global rules and skills, installed plugin payloads,
-and Devin Cloud configuration outside the target tree are evidence boundaries,
-not silently zero-cost context.
+The trace is project-local: user-global rules and skills, installed plugin payloads, and Devin Cloud configuration outside the target tree are evidence boundaries, not silently zero-cost context.
 
 Devin detection uses the documented shell marker `AI_AGENT=devin_<version>_agent`.
 
@@ -78,30 +65,22 @@ Devin detection uses the documented shell marker `AI_AGENT=devin_<version>_agent
 
 ## Token Estimate
 
-The estimate is about four characters per token for ASCII text and about two for non-ASCII
-characters, reported as a range of -20% to +35%.
+The estimate is about four characters per token for ASCII text and about two for non-ASCII characters, reported as a range of -20% to +35%.
 
 Four characters per token is documented for English prose only.
-Code, Polish, and other diacritic-heavy text run denser,
-and newer Claude tokenizers produce about 30% more tokens for the same text.
+Code, Polish, and other diacritic-heavy text run denser, and newer Claude tokenizers produce about 30% more tokens for the same text.
 
-An exact count needs the model vendor's token-counting service,
-which needs network access and is never called by this skill.
+An exact count needs the model vendor's token-counting service, which needs network access and is never called by this skill.
 
 ## Diagram Limits
 
 Mermaid documents no node limit beyond its 500-edge and 50,000-character defaults.
 
-Flowchart layout ignores a requested grid - a subgraph's direction and invisible links do not stack
-its blocks into a column. The `block-beta` diagram places blocks on an exact grid,
-so every report diagram uses it.
+Flowchart layout ignores a requested grid - a subgraph's direction and invisible links do not stack its blocks into a column. The `block-beta` diagram places blocks on an exact grid, so every report diagram uses it.
 
-Mermaid 11.4.1 carries `block-beta` parser state between diagrams rendered by one call of
-`mermaid.run()` - later diagrams repeat earlier blocks or render empty.
-HTML reports therefore draw diagrams as inline SVG, and only Markdown reports carry Mermaid source,
-where each viewer renders blocks separately.
-This skill keeps each diagram to at most five groups of ten blocks, or one chain of ten steps,
-so a diagram fits the reading column without scrolling.
+Mermaid 11.4.1 carries `block-beta` parser state between diagrams rendered by one call of `mermaid.run()` - later diagrams repeat earlier blocks or render empty.
+HTML reports therefore draw diagrams as inline SVG, and only Markdown reports carry Mermaid source, where each viewer renders blocks separately.
+This skill keeps each diagram to at most five groups of ten blocks, or one chain of ten steps, so a diagram fits the reading column without scrolling.
 
 ## Sources
 

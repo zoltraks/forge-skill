@@ -15,8 +15,7 @@
 | Tool skill   | Capture a tool's command surface and practice      | Router + references + scripts     |
 | Source skill | Convert one authoritative document into skill form | Router + source-mapped rule files |
 
-The type is a decision surface at intake - usually resolvable from the request and
-the source inventory.
+The type is a decision surface at intake - usually resolvable from the request and the source inventory.
 
 ## Depth Levels
 
@@ -26,8 +25,7 @@ the source inventory.
 | Extended   | Supplied sources plus individually approved additions |
 | Exhaustive | Bounded multi-source survey with a recorded stop rule |
 
-Deeper is not better when the question is narrow - match depth to the success signal
-in the research brief.
+Deeper is not better when the question is narrow - match depth to the success signal in the research brief.
 
 ## Source Categories
 
@@ -44,7 +42,6 @@ A claim resting only on category-4 evidence stays `likely` at best.
 
 - **Survey** for breadth questions - what approaches exist.
 - **Deep extraction** for single-source skills - one book, one manual.
-- **Comparative** for conflict-heavy domains - record positions, not verdicts,
-  where sources genuinely disagree.
+- **Comparative** for conflict-heavy domains - record positions, not verdicts, where sources genuinely disagree.
 
 Record the chosen method in the gathering plan with its reason.

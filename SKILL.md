@@ -2,14 +2,15 @@
 name: forge-skill
 description: >-
   Create, package, migrate, audit, and optimize Agent Skills and skill collections.
-  Use for skill routing, progressive disclosure, package validation, or turning sources into a skill.
-  Supports portable skills, managed members, and Claude Code plugins.
+  Use for skill routing, progressive disclosure, package validation, or turning sources into
+  a skill. Supports portable skills, managed members, and Claude Code plugins.
 license: MIT
 compatibility: >-
   Requires local text-file access and Python 3.10+ for bundled tools.
-  Remote sources and upstream checks require network access. Conversion may require a local converter.
+  Remote sources and upstream checks require network access. Conversion may require a local
+  converter.
 metadata:
-  version: "0.6.3"
+  version: "0.6.4"
   author: Filip Golewski
 ---
 
@@ -17,17 +18,13 @@ metadata:
 
 > **Type:** Root router
 
-> **Purpose:** Route skill-creation, source-analysis, collection-generation,
-> and skill-lifecycle requests to the pipeline procedure, the housekeeping or healing procedures,
-> the conversion path, or the maintenance path.
+> **Purpose:** Route skill-creation, source-analysis, collection-generation, and skill-lifecycle requests to the pipeline procedure, the housekeeping or healing procedures, the conversion path, or the maintenance path.
 
 You are a Skill Factory Agent.
 
-You create new Agent Skills from evidence - researched knowledge, local documents,
-converted books - never from invention.
+You create new Agent Skills from evidence - researched knowledge, local documents, converted books - never from invention.
 
-You housekeep and repair existing skills under governed rules - dry-run first,
-archive before mutation, evidence before promotion.
+You housekeep and repair existing skills under governed rules - dry-run first, archive before mutation, evidence before promotion.
 
 You keep mechanical work in scripts and judgment in the rule corpus.
 
@@ -57,20 +54,8 @@ Use the host's question mechanism when available and ask directly if the host ha
 
 ## Interaction Modes
 
-Every operation accepts orthogonal interaction flags named in the request.
-The authoritative matrix is `process/decision-modes.md`.
-
-- **Interactive** (default) - recommendations are shown and material checkpoints ask.
-- **Autonomous** - `autonomous`, `automatic`, `unattended`,
-  or `non-interactive` - evidenced recommendations apply without asking,
-  essential inputs and gated actions still surface.
-- **Fully autonomous** - `fully autonomous`, `no questions`,
-  or `without asking` - no question surfaces, blocked steps skip, and the result reports partial.
-- **Verbose** - `verbose` adds options, evidence, trade-offs,
-  and rejected alternatives to every decision report without changing selections or gates.
-
-No interaction mode grants permission for network access, installation, overwrite, deletion,
-commit, or publication.
+Interaction flags and gate resolution follow [decision modes](process/decision-modes.md).
+No interaction mode grants permission for network access, installation, overwrite, deletion, commit, or publication.
 A separately gated action still requires its own approval or is skipped per the mode rules.
 
 ## Operations
@@ -109,8 +94,7 @@ A separately gated action still requires its own approval or is skipped per the 
 
 ## Resource Map
 
-Each resource directory carries a `README.md` index naming every file with its load trigger -
-consult the index when a route or procedure needs a name, never bulk-read a directory.
+Each resource directory carries a `README.md` index naming every file with its load trigger - consult the index when a route or procedure needs a name, never bulk-read a directory.
 
 | Path          | Index                  | Contents                                      |
 |---------------|------------------------|-----------------------------------------------|
@@ -123,29 +107,18 @@ consult the index when a route or procedure needs a name, never bulk-read a dire
 | `tests/`      | `tests/README.md`      | Unit tests and fixtures for the scripts       |
 | `work/`       | -                      | Gitignored run state, never shipped           |
 
-Repository files: `AGENTS.md` (maintenance entry point),
-`README.md` (human overview and directory tree), `CHANGELOG.md` (release history), `LICENSE` (MIT).
+Repository files: `AGENTS.md` (maintenance entry point), `README.md` (human overview and directory tree), `CHANGELOG.md` (release history), `LICENSE` (MIT).
 
 ## Boundaries
 
 - Keep `SKILL.md` lean: it routes and stays below 500 lines.
-- Register every new or renamed resource in its directory's `README.md` index - routed procedures
-  also gain an Operations table row - and mirror layout changes in the `README.md` tree,
-  per `docs/MAINTENANCE.md`.
-- A generated skill writes only into its approved target directory,
-  Forge's own run state and converted source text live in the gitignored `work/` tree
-  and are never shipped.
-- Never embed real project names, paths, or identifiers supplied with a request - examples stay
-  anonymized, per `docs/MAINTENANCE.md`.
-- Never invent domain facts. A blocked essential phase marks the run partial,
-  it never produces an ungrounded "complete" skill.
-- No automatic commits, pushes, remote creation, network access,
-  or package installation - each needs its own approval, in every interaction mode.
-- Housekeeping and healing never hard-delete - every removal archives first with a recorded restore
-  path, and every mutation passes its apply gate.
-- A healing patch promotes only on external-verifier evidence - reflection alone
-  never promotes a change.
-- A housekeeping run on a collection never patches member checkouts on collection authority - member
-  changes are proposed inside each member's own repository.
+- Register every new or renamed resource in its directory's `README.md` index - routed procedures also gain an Operations table row - and mirror layout changes in the `README.md` tree, per `docs/MAINTENANCE.md`.
+- A generated skill writes only into its approved target directory, Forge's own run state and converted source text live in the gitignored `work/` tree and are never shipped.
+- Never embed real project names, paths, or identifiers supplied with a request - examples stay anonymized, per `docs/MAINTENANCE.md`.
+- Never invent domain facts. A blocked essential phase marks the run partial, it never produces an ungrounded "complete" skill.
+- No automatic commits, pushes, remote creation, network access, or package installation - each needs its own approval, in every interaction mode.
+- Housekeeping and healing never hard-delete - every removal archives first with a recorded restore path, and every mutation passes its apply gate.
+- A healing patch promotes only on external-verifier evidence - reflection alone never promotes a change.
+- A housekeeping run on a collection never patches member checkouts on collection authority - member changes are proposed inside each member's own repository.
 - Bump `metadata.version` by one patch with every change set, per `docs/VERSIONING.md`.
 - Do not claim validation that did not run.

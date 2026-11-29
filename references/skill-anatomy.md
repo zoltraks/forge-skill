@@ -4,13 +4,11 @@
 
 > **Scope:** Required and optional components of a generated skill, per layout profile
 
-> **Key items:** universal vs astra components, file roles, when a directory exists,
-> minimum viable set, separation of concerns
+> **Key items:** universal vs astra components, file roles, when a directory exists, minimum viable set, separation of concerns
 
 This file is the checklist phase 2 designs against and `process/skill-template.md` enforces.
 
-The layout profile decides which table applies - `references/layout-profiles.md` defines the
-profiles and the selection rules.
+The layout profile decides which table applies - `references/layout-profiles.md` defines the profiles and the selection rules.
 
 ## Universal - Every Profile
 
@@ -33,15 +31,9 @@ Domain directories are evidence-justified in every profile:
 | `tests/`                  | The skill ships its own scripts worth testing - root directory, subdirectory containers like `fixtures/` |
 | `evals/`                  | Always for `astra`, and for `spec` when assertions are designed, per `references/evaluation-design.md`   |
 
-When the evidence carries documents a published standard shapes,
-`references/template-standards.md` defines the registration, detection,
-and conversion conventions the generated skill follows.
+When the evidence carries documents a published standard shapes, `references/template-standards.md` defines the registration, detection, and conversion conventions the generated skill follows.
 
-Evidence sometimes names domain-shaped directories - a source design that asks for
-`workflows/`, `scouts/` or `tests/` maps onto the canonical set instead of copying the
-names: workflows and role contracts live in `process/`, test fixtures and scenario
-matrices live in `evals/` or `tests/`, and the domain semantics survive in filenames
-inside those directories.
+Evidence sometimes names domain-shaped directories - a source design that asks for `workflows/`, `scouts/` or `tests/` maps onto the canonical set instead of copying the names: workflows and role contracts live in `process/`, test fixtures and scenario matrices live in `evals/` or `tests/`, and the domain semantics survive in filenames inside those directories.
 The recorded justification belongs in the run's architecture document.
 
 A generated skill ships no empty directory and no placeholder file "for later".
@@ -50,56 +42,46 @@ A generated skill ships no empty directory and no placeholder file "for later".
 
 The member contract on top of the universal set:
 
-| Component                       | Role                                                           |
-|---------------------------------|----------------------------------------------------------------|
-| `AGENTS.md`                     | Maintenance entry point                                        |
-| `CHANGELOG.md`                  | Release history                                                |
-| `.gitignore`                    | Excludes the runtime `work/` tree and Python artifacts         |
-| `process/skill-activation.md`   | Bare-activation standby contract                               |
-| `process/json-exchange.md`      | Parameter exchange contract                                    |
-| `process/operation-timing.md`   | Elapsed-time report contract                                   |
+| Component                      | Role                                                           |
+|--------------------------------|----------------------------------------------------------------|
+| `AGENTS.md`                    | Maintenance entry point                                        |
+| `CHANGELOG.md`                 | Release history                                                |
+| `.gitignore`                   | Excludes the runtime `work/` tree and Python artifacts         |
+| `process/skill-activation.md`  | Bare-activation standby contract                               |
+| `process/json-exchange.md`     | Parameter exchange contract                                    |
+| `process/operation-timing.md`  | Elapsed-time report contract                                   |
 | `process/operation-catalog.md` | Operations surface contract - the canonical operations table   |
-| `process/session-review.md`     | Improvement-routine contract                                   |
-| `process/decision-modes.md`     | Interaction-mode matrix                                        |
-| `process/skill-maintenance.md`  | Self-maintenance intake                                        |
-| `process/README.md`             | Procedure index                                                |
-| `scripts/check-update.py`       | Explicit upstream check                                        |
-| `scripts/validate-skill.py`     | Read-only validator                                            |
-| `scripts/README.md`             | Tool index                                                     |
-| `docs/` governance set          | STYLE, VERSIONING, MAINTENANCE, CONTRIBUTING, SECURITY, README |
-| `evals/evals.json`              | Behavioral regression prompts                                  |
+| `process/session-review.md`    | Improvement-routine contract                                   |
+| `process/decision-modes.md`    | Interaction-mode matrix                                        |
+| `process/skill-maintenance.md` | Self-maintenance intake                                        |
+| `process/README.md`            | Procedure index                                                |
+| `scripts/check-update.py`      | Explicit upstream check                                        |
+| `scripts/validate-skill.py`    | Read-only validator                                            |
+| `scripts/README.md`            | Tool index                                                     |
+| `docs/` governance set         | STYLE, VERSIONING, MAINTENANCE, CONTRIBUTING, SECURITY, README |
+| `evals/evals.json`             | Behavioral regression prompts                                  |
 
 ## Plugin Profile
 
-A `plugin` package is a `spec` skill nested under `skills/<name>/` inside a Claude Code plugin root
-carrying `.claude-plugin/plugin.json`, plus an optional `.claude-plugin/marketplace.json` in a
-marketplace root - per `references/layout-profiles.md`.
+A `plugin` package is a `spec` skill nested under `skills/<name>/` inside a Claude Code plugin root carrying `.claude-plugin/plugin.json`, plus an optional `.claude-plugin/marketplace.json` in a marketplace root - per `references/layout-profiles.md`.
 
 ## Minimum Viable Set
 
-A minimal `astra` skill still carries every member-contract row - the shared contract is what makes
-it a collection member, and shrinking it breaks compatibility.
+A minimal `astra` skill still carries every member-contract row - the shared contract is what makes it a collection member, and shrinking it breaks compatibility.
 
 A minimal `spec` skill is `SKILL.md` alone - everything else waits for evidence.
 
-Every profile states its supported operations - `astra` members carry the catalog file,
-`spec` and `plugin` skills enumerate them in the router's operations table.
+Every profile states its supported operations - `astra` members carry the catalog file, `spec` and `plugin` skills enumerate them in the router's operations table.
 
 ## Separation Of Concerns
 
 Scripts do mechanical work: rendering, validation, conversion, fetching, state checks.
 Rule files do reasoning: procedures, criteria, and judgment the agent applies.
-Never write a script that "decides" or a procedure that re-implements what a script can
-verify deterministically.
+Never write a script that "decides" or a procedure that re-implements what a script can verify deterministically.
 
-The boundary is measured, not just principled - moving mechanical steps from inference into scripts
-has cut skill cost by roughly a quarter in published experiments while improving accuracy.
+The boundary is measured, not just principled - moving mechanical steps from inference into scripts has cut skill cost by roughly a quarter in published experiments while improving accuracy.
 
-Bundled scripts are non-interactive, accept input via flags or stdin,
-document themselves through `--help`, and pin their dependencies,
-per the upstream guidance `references/skills-specification.md` condenses.
+Bundled scripts are non-interactive, accept input via flags or stdin, document themselves through `--help`, and pin their dependencies, per the upstream guidance `references/skills-specification.md` condenses.
 
-The same boundary applies to knowledge, not only work - conventions that matter only when
-adding or renaming files, such as naming rules, registration contracts, and validation
-checklists, live in `docs/MAINTENANCE.md`.
+The same boundary applies to knowledge, not only work - conventions that matter only when adding or renaming files, such as naming rules, registration contracts, and validation checklists, live in `docs/MAINTENANCE.md`.
 `SKILL.md` routes to them and never inlines them.

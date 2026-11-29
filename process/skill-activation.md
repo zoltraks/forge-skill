@@ -8,21 +8,17 @@
 
 ## When This Applies
 
-A bare activation names the skill and no operation - "use forge", "work on forge-skill",
-or host-native invocation without a task.
+A bare activation names the skill and no operation - "use forge", "work on forge-skill", or host-native invocation without a task.
 
-A generic phrase such as "use skill" or "work on this skill" binds to Forge only when the context
-identifies it - otherwise ask which skill is meant and wait.
+A generic phrase such as "use skill" or "work on this skill" binds to Forge only when the context identifies it - otherwise ask which skill is meant and wait.
 
-A named target, mode, or purpose qualifier without an operation is still standby,
-and the target is held as context.
+A named target, mode, or purpose qualifier without an operation is still standby, and the target is held as context.
 
 A request that also names a task enters operation mode, and this procedure does not run.
 
 ## Procedure
 
-On a bare `use`, follow `process/skill-update.md` when the request names
-`improvement`, `development`, or `training`, or makes an explicit update request.
+On a bare `use`, follow `process/skill-update.md` when the request names `improvement`, `development`, or `training`, or makes an explicit update request.
 A request naming no mode uses the installed package.
 Reuse this session's result for the checkout when available.
 Continue with the installed package when the check cannot run.
@@ -33,8 +29,7 @@ Continue with the installed package when the check cannot run.
 
 ## Enablement Response
 
-Confirm the skill is enabled, describe it in one sentence, and name the version from
-`metadata.version`.
+Confirm the skill is enabled, describe it in one sentence, and name the version from `metadata.version`.
 
 A bare activation lists the operation families and invites the task:
 
@@ -47,20 +42,17 @@ A bare activation lists the operation families and invites the task:
 | Update a skill         | Propose folding a new source into an existing skill         |
 | Maintain the skill     | Changes and session reviews of this skill repository        |
 
-A target-scoped activation answers in one or two lines and asks which operation to run on the
-target, offering these families as the question's options.
+A target-scoped activation answers in one or two lines and asks which operation to run on the target, offering these families as the question's options.
 
-A named mode folds into the opening sentence, such as "enabled in timing mode", and stays armed for
-the session.
+A named mode folds into the opening sentence, such as "enabled in timing mode", and stays armed for the session.
 
 Write the response in the language of the request.
 
 ## What Does Not Apply
 
 - No operation classification, parameter resolution, or scan of the target runs.
-- Nothing loads beyond the router and this file, except the file a named mode arms -
-  `process/operation-timing.md` for timing, context usage, or informational,
-  plus `process/json-exchange.md` for verbose or diagnostic, which owns the pending-surface rules.
+- Nothing loads beyond the router and this file, except `process/skill-update.md` when its trigger applies, `process/operation-timing.md` for `timing`, `context usage`, or `informational`, and `process/json-exchange.md` for `verbose`, `diagnostic`, or an explicit JSON request.
+  No README, directory index, sibling procedure, or target file loads for activation.
 - No file is written, and no plan or edit resumes on assumption.
 
 ## Relation To The Modes

@@ -26,36 +26,26 @@ The tools are self-contained single files, standard library only.
 | `check-skeleton.py`   | read-only    | Verifies shared process files carry their required sections                                                              |
 | `sync-shared.py`      | read-only*   | Reports drift of a named shared file across member checkouts, `--sync` writes the canonical copy                         |
 
-The `check-update.py` footnote: it runs `git fetch`,
-which writes remote-tracking refs under `.git` but never touches the working tree.
+The `check-update.py` footnote: it runs `git fetch`, which writes remote-tracking refs under `.git` but never touches the working tree.
 
-The `check-contents.py` footnote: `--fix` rewrites Line cells in place - opt-in only,
-and `format-table.py` restores column alignment afterwards.
+The `check-contents.py` footnote: `--fix` rewrites Line cells in place - opt-in only, and `format-table.py` restores column alignment afterwards.
 
-The `sync-shared.py` footnote: without `--canonical` the tool elects the copy differing from
-fewest others, breaking ties alphabetically - the election is printed on the `canonical=` line.
+The `sync-shared.py` footnote: without `--canonical` the tool elects the copy differing from fewest others, breaking ties alphabetically - the election is printed on the `canonical=` line.
 
-A table that declares no line column is a name-only map - it reports one NOTE and skips both
-verification and `--fix`, per the name-only-map convention.
+A table that declares no line column is a name-only map - it reports one NOTE and skips both verification and `--fix`, per the name-only-map convention.
 
-The `validate-skill.py` tool takes `--profile astra|spec` - `astra` (the default)
-enforces the full member contract, `spec` enforces only the portable specification surface:
-`SKILL.md`, frontmatter rules, resolvable references, no unresolved placeholders,
-and the canonical evals schema when `evals.json` exists.
+The `validate-skill.py` tool takes `--profile astra|spec` - `astra` (the default) enforces the full member contract, `spec` enforces only the portable specification surface:
+`SKILL.md`, frontmatter rules, resolvable references, no unresolved placeholders, and the canonical evals schema when `evals.json` exists.
 
-A `spec` run on a tree carrying the astra member markers (`AGENTS.md`, `scripts/check-update.py`,
-`process/skill-activation.md`) closes with a profile-mismatch advisory as its last line.
+A `spec` run on a tree carrying the astra member markers (`AGENTS.md`, `scripts/check-update.py`, `process/skill-activation.md`) closes with a profile-mismatch advisory as its last line.
 
 Eval issues name the list position and add the eval `id` when the two differ.
 
 ## Safety Classes
 
-- **read-only** - inspects and reports, no filesystem writes outside `.git` remote-tracking refs,
-  no network beyond the documented `git fetch`.
-- **staged-write** - writes only inside a staging directory it created or was given,
-  the target is written only on explicit `--write` after safety checks.
-- **converter** - invokes an external binary via subprocess with a preflighted absolute path,
-  never installs, clones, or fetches on its own.
+- **read-only** - inspects and reports, no filesystem writes outside `.git` remote-tracking refs, no network beyond the documented `git fetch`.
+- **staged-write** - writes only inside a staging directory it created or was given, the target is written only on explicit `--write` after safety checks.
+- **converter** - invokes an external binary via subprocess with a preflighted absolute path, never installs, clones, or fetches on its own.
 
 ## Exit Statuses
 
@@ -78,35 +68,20 @@ Eval issues name the list position and add the eval `id` when the two differ.
 
 - No tool commits, pushes, deletes, or overwrites existing files without an explicit flag.
 - The `validate-skill.py` tool reads target scripts but never executes them.
-- The `audit-skill.py` tool is read-only end to end - `--discover` scans the platform roots
-  table in the `references/platform-paths.md` registry and writes nothing.
+- The `audit-skill.py` tool is read-only end to end - `--discover` scans the platform roots table in the `references/platform-paths.md` registry and writes nothing.
   The `--load-profile` flag adds per-surface metrics for explicit targets:
-  the `description_chars`, `skill_md_bytes` / `skill_md_lines` entries, a `section` line
-  per `## ` heading, the `dir_bytes` totals, `indexes` naming directories with
-  a `README.md` index, and `section_map` lines reporting each long Markdown file's
-  Contents-or-load-note state.
-- The `archive-skill.py` tool never deletes - restores preserve conflicting files under
-  a `<name>.conflict-<timestamp>` suffix instead of overwriting them.
-- The `compact-evals.py` tool is read-only end to end - it parses `evals/evals.json` under
-  a skill directory or a direct JSON path and reports findings, it never rewrites the suite.
-- The `convert-source.py` tool treats document content as untrusted data - the only subprocess
-  argument is the resolved file path.
-- The `sync-shared.py` tool writes member copies only on the explicit `--sync` flag - an absent
-  or unlisted `--canonical` member is a hard refusal and the tool never creates the canonical copy.
+  the `description_chars`, `skill_md_bytes` / `skill_md_lines` entries, a `section` line per `## ` heading, the `dir_bytes` totals, `indexes` naming directories with a `README.md` index, and `section_map` lines reporting each long Markdown file's Contents-or-load-note state.
+- The `archive-skill.py` tool never deletes - restores preserve conflicting files under a `<name>.conflict-<timestamp>` suffix instead of overwriting them.
+- The `compact-evals.py` tool is read-only end to end - it parses `evals/evals.json` under a skill directory or a direct JSON path and reports findings, it never rewrites the suite.
+- The `convert-source.py` tool treats document content as untrusted data - the only subprocess argument is the resolved file path.
+- The `sync-shared.py` tool writes member copies only on the explicit `--sync` flag - an absent or unlisted `--canonical` member is a hard refusal and the tool never creates the canonical copy.
 
 ## Document-Formatting Tools
 
-The document-formatting battery lives in this directory and loads only for document-formatting
-tasks: `detect-encoding.py`, `census-document.py`, `normalize-chars.py`, `split-sentences.py`,
-`reflow-prose.py`, `wrap-prose.py`, `format-table.py`, `align-comments.py`, `validate-document.py`,
-`check-document.py`, `diff-content.py`, `renumber-sections.py`.
+The document-formatting battery lives in this directory and loads only for document-formatting tasks: `detect-encoding.py`, `census-document.py`, `normalize-chars.py`, `split-sentences.py`, `reflow-prose.py`, `wrap-prose.py`, `format-table.py`, `align-comments.py`, `validate-document.py`, `check-document.py`, `diff-content.py`, `renumber-sections.py`.
 
-Layout handling: `reflow-prose.py` refuses `--wrap` or `--justify` on a document that reads as
-unwrapped - over-width lines that open their own prose units rather than continuing wrapped text.
+Layout handling: `reflow-prose.py` refuses `--wrap` or `--justify` on a document that reads as unwrapped - over-width lines that open their own prose units rather than continuing wrapped text.
 Pass `--convert` for an intentional layout conversion.
-The `--loose` flag reflows only multi-line blocks that contain an over-width line and leaves
-unwrapped sentences alone.
+The `--loose` flag reflows only multi-line blocks that contain an over-width line and leaves unwrapped sentences alone.
 
-Both `reflow-prose.py` and `format-table.py` accept a directory as well as a file and skip `work/`,
-the `.git/` tree, and every `--exclude NAME` component - produced documents under `assets/`, `examples/`,
-and `templates/` keep their own conventions and stay excluded from format sweeps.
+Both `reflow-prose.py` and `format-table.py` accept a directory as well as a file and skip `work/`, the `.git/` tree, and every `--exclude NAME` component - produced documents under `assets/`, `examples/`, and `templates/` keep their own conventions and stay excluded from format sweeps.

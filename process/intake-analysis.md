@@ -2,36 +2,28 @@
 
 ## Purpose
 
-> **Scope:** Read-only analysis of how an agent takes in a project, skill, collection, or folder of
-> projects - what loads at session start, which operations the instructions offer,
-> and what each operation's read path costs in context.
+> **Scope:** Read-only analysis of how an agent takes in a project, skill, collection, or folder of projects - what loads at session start, which operations the instructions offer, and what each operation's read path costs in context.
 
-> **Key items:** target resolution, discovery, operation catalog, path tracing, context estimate,
-> findings, report formats, interaction modes
+> **Key items:** target resolution, discovery, operation catalog, path tracing, context estimate, findings, report formats, interaction modes
 
 This file defines the intake-analysis operation.
 
-Follow it for requests like "analyze agent intake paths for <target>",
-"how much context does an agent use on <project>", "trace what an agent reads for <operation>",
-or "report the context cost of <skill>".
+Follow it for requests like "analyze agent intake paths for <target>", "how much context does an agent use on <project>", "trace what an agent reads for <operation>", or "report the context cost of <skill>".
 
-The operation applies to any directory that carries agent instructions - a skill, a collection,
-an application repository, or a folder holding several of them.
+The operation applies to any directory that carries agent instructions - a skill, a collection, an application repository, or a folder holding several of them.
 Its first use case is a skill project, so skill packages get the richest model.
 
 ## When This Applies
 
 The target is a directory. A target without any instruction surface ends with that finding.
 
-A request to reduce a named skill's context cost after the analysis routes to
-`process/skill-optimization.md` - this operation never mutates the target.
+A request to reduce a named skill's context cost after the analysis routes to `process/skill-optimization.md` - this operation never mutates the target.
 
 ## Modes
 
 The run resolves its question surfaces through `process/decision-modes.md`.
 
-- Interactive (default) - ask the report format, the host set, and the operations to draw before
-  rendering.
+- Interactive (default) - ask the report format, the host set, and the operations to draw before rendering.
 - Autonomous - Markdown, every host, and the top eight operations by worst path.
 - Verbose - every finding also reports its evidence file and the estimator caveat.
 
@@ -50,38 +42,27 @@ Resolve the target directory and the host scope:
 Offer the three scopes in that order, Single recommended.
 A named list such as `claude,cursor` is also accepted.
 Resolve the report format: inline summary, Markdown, HTML, or both files.
-Resolve the style: `intake` (default) or `arc42`, the operations to draw, and the window size the
-shares assume.
+Resolve the style: `intake` (default) or `arc42`, the operations to draw, and the window size the shares assume.
 Ask through the host's question mechanism in interactive mode.
 
 ### 2. Trace
 
-Run `python3 <skill-root>/scripts/trace-intake.py <target> --host <hosts> --format json`
-for the model, then the requested format with `--out <file>`.
-Add `--style arc42` for the twelve-section layout, `--top <n>` and `--draw routing` to choose the
-drawn read paths, `--window <tokens>` for the window assumption, and `--title <name>` when the
-target's rules name the project.
-Pass `--agent <product>` and `--model <id>` so the report names who generated it - an unknown value
-prints `NOT SPECIFIED`, never a guess.
+Run `python3 <skill-root>/scripts/trace-intake.py <target> --host <hosts> --format json` for the model, then the requested format with `--out <file>`.
+Add `--style arc42` for the twelve-section layout, `--top <n>` and `--draw routing` to choose the drawn read paths, `--window <tokens>` for the window assumption, and `--title <name>` when the target's rules name the project.
+Pass `--agent <product>` and `--model <id>` so the report names who generated it - an unknown value prints `NOT SPECIFIED`, never a guess.
 
 The tool performs four mechanical stages:
 
-1. Discovery - ambient files per host, `@path` imports up to four hops, rules,
-   and skill or agent metadata, per `references/intake-analysis.md`.
-2. Operation catalog - rows of routing tables whose first column names a task, request, trigger,
-   or operation, each skill's activation, and the rows of each skill's own tables.
-3. Path tracing - required reads named by the row, including `DOC#Heading` sections,
-   headings named in the row text, and `+name` read bundles,
-   then conditional reads those files point to up to `--depth`.
-4. Pricing - an offline token estimate per file or section, with ambient,
-   minimum, and maximum per operation.
+1. Discovery - ambient files per host, `@path` imports up to four hops, rules, and skill or agent metadata, per `references/intake-analysis.md`.
+2. Operation catalog - rows of routing tables whose first column names a task, request, trigger, or operation, each skill's activation, and the rows of each skill's own tables.
+3. Path tracing - required reads named by the row, including `DOC#Heading` sections, headings named in the row text, and `+name` read bundles, then conditional reads those files point to up to `--depth`.
+4. Pricing - an offline token estimate per file or section, with ambient, minimum, and maximum per operation.
 
 ### 3. Review
 
 Read the model before reporting - the tool extracts, the agent judges.
 
-- Confirm the operation list against the target's own routing - add an operation the tables miss
-  and name it in the report as agent-added.
+- Confirm the operation list against the target's own routing - add an operation the tables miss and name it in the report as agent-added.
 - Treat a conditional total as an upper bound, never as an expected cost.
 - Check each `high` finding by opening the file it names.
 
@@ -93,8 +74,7 @@ Deliver the requested format.
 - Markdown - the arc42-shaped report the tool writes, Mermaid diagrams included.
 - HTML - the same model through `templates/intake-report.template`.
 
-Each finding the agent confirmed or rejected in Review is stated in the reply,
-with the estimator range: about -20% to +35% around the reported value.
+Each finding the agent confirmed or rejected in Review is stated in the reply, with the estimator range: about -20% to +35% around the reported value.
 
 ## Report Shape
 
@@ -109,8 +89,7 @@ The default `intake` style leads with the decision data:
 | Findings      | Severity, recommendation, and per-run saving for each finding              |
 | About         | Generating agent and model, summary, method, checks, authoritative sources |
 
-Every number is marked as an estimate, severity reads from icon and text rather than colour alone,
-and detail sits in collapsible blocks that open for print.
+Every number is marked as an estimate, severity reads from icon and text rather than colour alone, and detail sits in collapsible blocks that open for print.
 
 The `arc42` style follows the twelve arc42 sections, mapped to intake:
 
@@ -132,22 +111,16 @@ The `arc42` style follows the twelve arc42 sections, mapped to intake:
 Diagrams stay readable: at most five groups of ten blocks, or one chain of ten steps.
 A larger set splits into numbered parts, and overflow folds into a `+N more` block.
 Every diagram comes from one model with fixed block size, gaps, and font.
-HTML draws it as inline SVG - rounded rectangles in the manner of BPMN activities, pastel fills per
-role, a four-value `viewBox`, and an accessible name - with no external script.
+HTML draws it as inline SVG - rounded rectangles in the manner of BPMN activities, pastel fills per role, a four-value `viewBox`, and an accessible name - with no external script.
 Markdown draws the same model as a Mermaid `block-beta` diagram with rounded blocks.
 
-Both styles close with an About section: the generating agent and model, a summary of how the
-simulation works, the method, what was checked, and the authoritative sources kept apart from the
-tool's own heuristics.
+Both styles close with an About section: the generating agent and model, a summary of how the simulation works, the method, what was checked, and the authoritative sources kept apart from the tool's own heuristics.
 
-The Markdown output follows Panther's conventions - a purpose line, one sentence per paragraph,
-tables aligned by source width, no headings below H3 - and passes the battery
-of the panther member's `check-document.py --english --split` when that member is installed.
+The Markdown output follows Panther's conventions - a purpose line, one sentence per paragraph, tables aligned by source width, no headings below H3 - and passes the battery of the panther member's `check-document.py --english --split` when that member is installed.
 
 ## What Does Not Apply
 
 - No mutation - the operation reads the target and writes only the requested report file.
-- No network access - the HTML report loads Mermaid from a pinned CDN when opened,
-  and shows each diagram's source when the CDN is unreachable.
+- No network access - the HTML report loads Mermaid from a pinned CDN when opened, and shows each diagram's source when the CDN is unreachable.
 - No tokenizer claim - every count is an estimate.
 - A target's own rules govern where the report file may be written.

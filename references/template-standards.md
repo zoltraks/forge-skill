@@ -4,14 +4,11 @@
 
 > **Scope:** The shared pattern generated skills use to support published-standard documents.
 
-> **Key items:** template standard, property ownership, registration convention,
-> detection signature, conversion hooks, adding a standard.
+> **Key items:** template standard, property ownership, registration convention, detection signature, conversion hooks, adding a standard.
 
 A template standard is a document family whose section skeleton a published standard fixes.
 
-Phase 2 loads this file on that evidence - a recurring skeleton,
-kind declarations or attribution lines naming one standard,
-or a request naming a public standard such as arc42.
+Phase 2 loads this file on that evidence - a recurring skeleton, kind declarations or attribution lines naming one standard, or a request naming a public standard such as arc42.
 
 ## The Five Properties
 
@@ -23,13 +20,11 @@ A template standard carries five defining properties, each owned in exactly one 
 - evaluation criteria - mechanical checks plus evaluative dimensions for the standard's role
 - conversion hooks - the declarations a conversion run reads to map material into the skeleton
 
-The type file owns the skeleton, declarations, detection signature, and mechanical checklist,
-the knowledge reference owns the guidance digest, forms, language tables, and mapping hints.
+The type file owns the skeleton, declarations, detection signature, and mechanical checklist, the knowledge reference owns the guidance digest, forms, language tables, and mapping hints.
 
 ## Registration Convention
 
-A standard registers on every surface a document kind or a procedure touches - surfaces are roles,
-not fixed filenames, and the resolved layout profile decides the paths.
+A standard registers on every surface a document kind or a procedure touches - surfaces are roles, not fixed filenames, and the resolved layout profile decides the paths.
 
 | Surface                            | What the standard adds                                    |
 |------------------------------------|-----------------------------------------------------------|
@@ -56,14 +51,11 @@ The signal order is fixed:
 3. the canonical names - the standard's section names matched as headings in every language table
 4. the attribution cue - a row or line crediting the standard the document is based on
 
-Each standard declares its own match threshold - a count of matched names, a single strong cue,
-or a declared combination.
+Each standard declares its own match threshold - a count of matched names, a single strong cue, or a declared combination.
 
-The match runs as one generic cascade step after the metadata-row check and before the generic
-fallback, reading each registered standard's declared signature.
+The match runs as one generic cascade step after the metadata-row check and before the generic fallback, reading each registered standard's declared signature.
 
-Detection is reported to the requester as a proposal, never a silent assumption,
-and a sub-threshold document still resolves through the remaining cascade steps.
+Detection is reported to the requester as a proposal, never a silent assumption, and a sub-threshold document still resolves through the remaining cascade steps.
 
 ## Conversion Hooks
 
@@ -73,23 +65,17 @@ The host skeleton is the type file's skeleton table - the produced document's se
 
 The mapping hints live in the standard's knowledge reference - what feeds each skeleton section.
 
-Gap reports are uniform across standards - each skeleton section reports filled, partial,
-or unfilled, an unfilled section ships as a declared placeholder and is never fabricated,
-and dropped source units are listed with their reasons.
+Gap reports are uniform across standards - each skeleton section reports filled, partial, or unfilled, an unfilled section ships as a declared placeholder and is never fabricated, and dropped source units are listed with their reasons.
 
-Target resolution reuses the document-type question surface for convertible standards - the menu
-asks only when two or more are registered, and a single standard auto-resolves.
+Target resolution reuses the document-type question surface for convertible standards - the menu asks only when two or more are registered, and a single standard auto-resolves.
 
 ## Adding A Standard
 
 A skill gains a standard by copying the pattern, not by redesigning it:
 
-1. Author the type file - the skeleton in canonical order, the declarations the standard needs,
-   the detection-signature block, and the checklist owning mechanical conformance.
-2. Author the knowledge reference - the digest, the forms, the language tables, the mapping hints,
-   and a licensing note where one is required.
-3. Register the standard on every surface the convention table enumerates,
-   including the menu candidate and the review-baselines role block.
+1. Author the type file - the skeleton in canonical order, the declarations the standard needs, the detection-signature block, and the checklist owning mechanical conformance.
+2. Author the knowledge reference - the digest, the forms, the language tables, the mapping hints, and a licensing note where one is required.
+3. Register the standard on every surface the convention table enumerates, including the menu candidate and the review-baselines role block.
 4. Add the regression evals - routing, detection precedence, and conversion.
 5. Ship the optional anonymized exhibit where a produced document exists to anonymize.
 6. Extend the validator's required-file manifest with the new shipped files.

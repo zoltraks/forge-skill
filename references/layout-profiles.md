@@ -8,9 +8,7 @@
 
 A layout profile is the combination of a template set, a file contract, and a validation profile.
 
-Phase 0 resolves and records the profile, phase 2 designs against its file contract,
-phase 3 renders its template set, and phase 4 validates with the matching `--profile` of
-`scripts/validate-skill.py`.
+Phase 0 resolves and records the profile, phase 2 designs against its file contract, phase 3 renders its template set, and phase 4 validates with the matching `--profile` of `scripts/validate-skill.py`.
 
 Read the sections the task needs - grep the `## ` heading for `Profiles` or `Harness Discovery`.
 
@@ -18,18 +16,15 @@ Read the sections the task needs - grep the `## ` heading for `Profiles` or `Har
 
 | Profile  | Package                                                       | Consumed by                        |
 |----------|---------------------------------------------------------------|------------------------------------|
-| `astra`  | Full member contract per `references/astra-conventions.md`    | managed collection members    |
+| `astra`  | Full member contract per `references/astra-conventions.md`    | managed collection members         |
 | `spec`   | Minimal spec package per `references/skills-specification.md` | Any spec-conformant agent host     |
 | `plugin` | A `spec` skill inside Claude Code plugin packaging            | Claude Code plugin and marketplace |
 
-The `astra` profile is the default - every existing generation rule assumes it unless the
-request says otherwise.
+The `astra` profile is the default - every existing generation rule assumes it unless the request says otherwise.
 
-The `spec` profile applies when the request asks for a portable or minimal skill,
-names a non-astra host, or names the specification layout directly.
+The `spec` profile applies when the request asks for a portable or minimal skill, names a non-astra host, or names the specification layout directly.
 
-The `plugin` profile applies when the request names a Claude Code plugin or a marketplace package -
-it wraps a `spec` skill, never an `astra` tree.
+The `plugin` profile applies when the request names a Claude Code plugin or a marketplace package - it wraps a `spec` skill, never an `astra` tree.
 
 An ambiguous profile ask resolves per the active interaction mode.
 
@@ -45,12 +40,10 @@ An ambiguous profile ask resolves per the active interaction mode.
 | `.claude-plugin/plugin.json`                                                                                              | no           | no           | plugin root             |
 | `.claude-plugin/marketplace.json`                                                                                         | no           | no           | marketplace root        |
 
-A `spec` tree may legally carry any additional directories the evidence justifies - the profile
-drops only the astra member contract, not the domain payload.
+A `spec` tree may legally carry any additional directories the evidence justifies - the profile drops only the astra member contract, not the domain payload.
 
 The `plugin` profile renders in two passes:
-the `spec` set into `<plugin-root>/skills/<skill-name>/`,
-then the `plugin` set into the plugin root.
+the `spec` set into `<plugin-root>/skills/<skill-name>/`, then the `plugin` set into the plugin root.
 A marketplace request adds a third pass rendering the `marketplace` set into the marketplace root.
 
 ## Harness Discovery
@@ -68,45 +61,37 @@ The spec package is the portable unit - hosts differ only in where they look for
 | Devin          | `.devin/skills/<name>/`    |                                                               |
 
 These paths come from the 2026-10 source survey - treat them as evidence, not law.
-When the placement matters, verify against the host's current documentation,
-and record the checked source in the run ledger.
+When the placement matters, verify against the host's current documentation, and record the checked source in the run ledger.
 
-Hosts not in the table follow the same pattern under their own dot-directory - check
-`https://agentskills.io/clients` for the supported-product list.
+Hosts not in the table follow the same pattern under their own dot-directory - check `https://agentskills.io/clients` for the supported-product list.
 
-Host-specific behavior belongs in `metadata` keys,
-never in custom top-level frontmatter fields - OpenCode's `opencode/slash` and `opencode/autoinvoke`
-entries are the pattern.
+Host-specific behavior belongs in `metadata` keys, never in custom top-level frontmatter fields - OpenCode's `opencode/slash` and `opencode/autoinvoke` entries are the pattern.
 
 ## Install Methods
 
-| Method             | Mechanism                                                            |
-|--------------------|----------------------------------------------------------------------|
-| Direct placement   | Copy the package into the host's discovery path                      |
-| Plugin marketplace | `.claude-plugin/marketplace.json` registry, install by name          |
-| Registry CLI       | skills.sh and similar one-command installers                         |
-| Git submodule      | Pinned external member repository |
-| Tracked directory  | Member lives inside the collection repository as a tracked path      |
+| Method             | Mechanism                                                       |
+|--------------------|-----------------------------------------------------------------|
+| Direct placement   | Copy the package into the host's discovery path                 |
+| Plugin marketplace | `.claude-plugin/marketplace.json` registry, install by name     |
+| Registry CLI       | skills.sh and similar one-command installers                    |
+| Git submodule      | Pinned external member repository                               |
+| Tracked directory  | Member lives inside the collection repository as a tracked path |
 
 ## Special Files
 
-Optional agent-facing files in a generated tree follow the uppercase entry-point family alongside
-`README.md`, `AGENTS.md`, and `SKILL.md`:
+Optional agent-facing files in a generated tree follow the uppercase entry-point family alongside `README.md`, `AGENTS.md`, and `SKILL.md`:
 
 | File          | Role                                                                                                                                                          |
 |---------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `REGISTRY.md` | A registry directory's selection file - the table resolving a selectable option to its entry, carrying the selection model itself rather than a content index |
 | `INDEX.md`    | An optional per-directory index listing contents - adopted where a project records that navigation convention                                                 |
 
-Both are optional - a directory carries them only when its role needs them,
-`README.md` remains the default directory index, and `REGISTRY.md` never replaces it.
+Both are optional - a directory carries them only when its role needs them, `README.md` remains the default directory index, and `REGISTRY.md` never replaces it.
 
 ## Portability Rule
 
 Keep domain logic in scripts and rule files, keep harness glue thin and generated.
 
-Hardcode sequential steps inside the skill rather than relying on a host's orchestration behavior -
-the same package performs differently across runtimes, and decoupled logic survives the variance.
+Hardcode sequential steps inside the skill rather than relying on a host's orchestration behavior - the same package performs differently across runtimes, and decoupled logic survives the variance.
 
-A skill that only works when force-loaded is a design bug - its `description` must stand
-alone in every host.
+A skill that only works when force-loaded is a design bug - its `description` must stand alone in every host.
