@@ -14,6 +14,8 @@ This file is non-negotiable.
 - Every extracted claim carries its source id and location from the inventory.
 - Converted text carries a content digest so a later run verifies it is working from the same source.
 - Distinguish consulted sources from inaccessible ones - a failed fetch or redirect is recorded, never silently replaced by a snippet or memory.
+- A ruleset or guide copied into a generated skill is pinned to an immutable upstream revision and content digest when the source provides them - record the source URL, commit or version, retrieval date, and digest with the snapshot. A mutable `main` URL is discovery input, never standing authority for a shipped skill.
+- Refreshing such a snapshot is a reviewed change: fetch the intended revision, compare the digest and diff, update the provenance record, and run the owning skill's validation. Never fetch a mutable remote ruleset silently at task time when a pinned snapshot can ship.
 
 ## Copyright Boundary
 

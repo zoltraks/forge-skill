@@ -87,7 +87,7 @@ Trace the affected routes, report any sampled scope, and include evidence for ea
   Preserve raw diagnostics. Before proposing a repair, check whether the owner or collection records an exception. If the applicable contract is unclear, propose resolving ownership or documenting the variance instead of renaming files or migrating a schema on tool output alone.
 - Mechanical findings come from the audit script: broken references, orphans, drift verdicts, token overruns, operations-surface absence.
   Known false-positive classes - workspace-direction references, external-root references, and convention-addressed records - surface as notes or advisories, not findings, per `references/skill-hygiene.md`.
-- Semantic findings are agent work: contradiction tiers, gap classes, ownership violations, semantic dedup candidates, description and progressive-disclosure weaknesses.
+- Semantic findings are agent work: contradiction tiers, gap classes, integrity classes, ownership violations, semantic dedup candidates, description and progressive-disclosure weaknesses.
   Recorded variance resolves per `references/skill-hygiene.md` - recorded in the member's own docs or a resolved collection contract classifies `FALSE_POSITIVE`, unrecorded divergence is a finding.
 - Interaction-contract findings - a skill missing or partially carrying question-surface rules - load `references/interaction-contract.md` for the detection classes and per-layout repair shapes.
 - Placeholder-consistency findings - prescriptive prose naming a concrete directory path where the skill records naming-convention variance - classify per `references/skill-hygiene.md`.

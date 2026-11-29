@@ -4,7 +4,7 @@
 
 > **Scope:** Required and optional components of a generated skill, per layout profile
 
-> **Key items:** universal vs astra components, file roles, when a directory exists, minimum viable set, separation of concerns
+> **Key items:** universal vs astra components, file roles, when a directory exists, minimum viable set, separation of concerns, test separation
 
 This file is the checklist phase 2 designs against and `process/skill-template.md` enforces.
 
@@ -35,6 +35,10 @@ When the evidence carries documents a published standard shapes, `references/tem
 
 Evidence sometimes names domain-shaped directories - a source design that asks for `workflows/`, `scouts/` or `tests/` maps onto the canonical set instead of copying the names: workflows and role contracts live in `process/`, test fixtures and scenario matrices live in `evals/` or `tests/`, and the domain semantics survive in filenames inside those directories.
 The recorded justification belongs in the run's architecture document.
+
+A test surface that outweighs the runtime payload - large captured-output fixtures, a test file per tool, generated scenario matrices - separates into a sibling test package outside the shipped skill directory, so the distributed package stays lean while the tests still run against it.
+
+The separation is a layout decision for test-heavy skills, never a mandate - a small skill keeps its `tests/` inside the package, and forced separation inflates it the way forced granularity does.
 
 A generated skill ships no empty directory and no placeholder file "for later".
 
@@ -82,6 +86,10 @@ Never write a script that "decides" or a procedure that re-implements what a scr
 The boundary is measured, not just principled - moving mechanical steps from inference into scripts has cut skill cost by roughly a quarter in published experiments while improving accuracy.
 
 Bundled scripts are non-interactive, accept input via flags or stdin, document themselves through `--help`, and pin their dependencies, per the upstream guidance `references/skills-specification.md` condenses.
+
+A bundled script that emits machine-readable output emits it deterministically - stable key order, formatting, and list ordering - so equal inputs produce byte-identical output a consumer can diff or cache.
+
+A shape other artifacts consume carries a schema version that bumps when a consumed key is renamed or removed, so a downstream consumer fails loudly on a shape change instead of parsing silently wrong.
 
 The same boundary applies to knowledge, not only work - conventions that matter only when adding or renaming files, such as naming rules, registration contracts, and validation checklists, live in `docs/MAINTENANCE.md`.
 `SKILL.md` routes to them and never inlines them.

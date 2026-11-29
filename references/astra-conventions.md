@@ -31,7 +31,7 @@ A compatible member carries:
 - `process/decision-modes.md` - the interaction-mode matrix.
   The canonical autonomous tier is named `autonomous` with `automatic`, `unattended`, `non-interactive`, and `automated` as accepted aliases - Forge additionally documents `fully autonomous` as a real second tier.
 - `process/parallel-execution.md` - the delegated scout model for large work surfaces:
-  applicability gate, scout contract (read-only or scratch-only, text findings, scoped brief), single-writer merge discipline, provenance, sequential fallback.
+  applicability gate, scout contract (read-only or scratch-only, text findings in structured envelopes, narrowed evidence scope, malformed-item abstention), deterministic collection, single-writer merge discipline, provenance with negative transparency, sequential fallback.
 - `process/skill-housekeeping.md` - self-repository upkeep: upstream report, registration reconciliation, evals coverage, version check, workspace hygiene, the member's own validation suite, proposal-only report.
 - `process/self-healing.md` - the member self-repair loop: evaluate, patch, replay, promote, with the safety taxonomy and external-verifier rule.
 - `process/skill-development.md` - standby-for-specification mode:

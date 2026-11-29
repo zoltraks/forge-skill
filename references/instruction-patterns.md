@@ -75,6 +75,12 @@ Apply the patterns the domain's procedures need - not all of them:
 | Loop                  | A step repeats until a condition holds - research-until-confident                                                    |
 | Parallel              | Independent sub-tasks whose outputs combine - speed with a merge step                                                |
 
+## Rule-Pack Indexing
+
+A skill that ships a rule corpus indexes that corpus by decision value, not only by topic: stable rule ids or prefixes, a priority or impact ordering where the domain supports one, and a compact quick reference that names when each detailed rule file loads.
+
+The router carries the index and selection rules, while the detailed incorrect/correct examples stay in the lazy-loaded rule files. Do not compile the whole corpus into an always-loaded ambient file - that defeats progressive disclosure even when it is convenient for humans.
+
 ## Skill Granularity
 
 Scope one skill to one coherent unit of work - a skill that also covers a neighboring domain triggers imprecisely, and a skill split too fine forces several loads for one task.

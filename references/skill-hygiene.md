@@ -4,7 +4,7 @@
 
 > **Scope:** The audit taxonomy and rule tables for housekeeping and healing an existing skill project or skill collection
 
-> **Key items:** behavioral preservation, lifecycle states, drift classes, consistency and gap classes, deduplication passes, confidence matrix, token budgets, safety rules
+> **Key items:** behavioral preservation, lifecycle states, drift classes, consistency and gap classes, integrity classes, deduplication passes, confidence matrix, token budgets, safety rules
 
 This file is the evidence layer for `process/project-housekeeping.md` and `process/skill-healing.md`.
 The procedures cite these tables, they do not restate them.
@@ -13,17 +13,18 @@ Load it whenever a housekeeping or healing run reaches the audit, plan, or apply
 
 ## Contents
 
-| Section                 | What it covers                                    |
-|-------------------------|---------------------------------------------------|
-| Behavioral Preservation | The prime rule - instruction, never behavior      |
-| Lifecycle States        | The five states an inventoried skill carries      |
-| Drift Classes           | Duplicate, stale, collision, and divergence kinds |
-| Consistency Classes     | Contradictions, ownership, false-positive classes |
-| Gap Classes             | Missing content, shared-surface drift, variance   |
-| Deduplication Passes    | Exact, ownership, and semantic passes             |
-| Token Budgets           | Per-layer budgets and description guidance        |
-| Confidence Matrix       | Confidence tiers and the apply-gate table         |
-| Safety Rules            | Dry-run, archive, verify, and audit-log rules     |
+| Section                 | What it covers                                            |
+|-------------------------|-----------------------------------------------------------|
+| Behavioral Preservation | The prime rule - instruction, never behavior              |
+| Lifecycle States        | The five states an inventoried skill carries              |
+| Drift Classes           | Duplicate, stale, collision, and divergence kinds         |
+| Consistency Classes     | Contradictions, ownership, false-positive classes         |
+| Gap Classes             | Missing content, shared-surface drift, variance           |
+| Integrity Classes       | Remote fetches, corpora, tool claims, probes, test weight |
+| Deduplication Passes    | Exact, ownership, and semantic passes                     |
+| Token Budgets           | Per-layer budgets and description guidance                |
+| Confidence Matrix       | Confidence tiers and the apply-gate table                 |
+| Safety Rules            | Dry-run, archive, verify, and audit-log rules             |
 
 ## Behavioral Preservation
 
@@ -168,6 +169,26 @@ Recorded variance classifies `FALSE_POSITIVE`, and the same difference unrecorde
 Sanctioned shapes include: `CHANGELOG.md` presence or absence, test-layout depth or missing `tests/`, `docs/MAINTENANCE.md` beside or instead of `process/skill-maintenance.md`, vendored canonical `references/` corpora, `process/` subdirectories, extra interaction modes, prose-profile variance, sanctioned non-ASCII, evals schema variants, `docs/decisions/` and `docs/standard/` subtrees, missing `parameter-configuration.md`, and multilingual `languages/` / `translations/` corpora.
 
 A discovery of legitimate but unrecorded variance produces a proposal naming the owning document - the member's own docs always, the collection contract only when a collection resolves - never a patch on collection authority.
+
+## Integrity Classes
+
+An integrity finding is an instruction that draws authority, state, or weight from outside the package's controlled surface.
+
+Detection is mechanical where the signal allows it, and classification follows the confidence matrix - most integrity repairs shift runtime behavior, so they stay human-gated even when the finding itself is unambiguous.
+
+- **Remote instruction fetch** - an actionable instruction directs the agent to fetch remote content at task time and treat it as instructions: a ruleset pulled from a mutable URL and obeyed live, a `main`-branch document followed as procedure.
+  The generation-side contract is `references/source-integrity.md` - a mutable URL is discovery input, never standing authority - and the repair ships a pinned snapshot at an immutable revision with its provenance, or removes the fetch-and-obey wording.
+  Remote content handled as data - input the user named or a document under analysis - is the sanctioned shape and classifies `FALSE_POSITIVE`.
+- **Compiled-corpus entry file** - an always-loaded instruction entry file, `AGENTS.md` or a host-equivalent instructions file, carries a compiled rule corpus: hundreds or thousands of lines of expanded rules with incorrect/correct examples inline, where the detail belongs in lazy-loaded rule files indexed by decision value per the Rule-Pack Indexing rule in `references/instruction-patterns.md`.
+  Detection signals are generated or compiled banners, rule-id catalogs followed by full expansions, and an entry file dwarfing the rest of the corpus.
+  The repair extracts the corpus behind an index and never deletes rules - behavioral preservation covers the rule content, not its placement.
+- **Unpinned tool-version claim** - the corpus asserts behavior of a versioned external tool, output shapes or flag semantics or exit statuses, without naming the tool version the claim was verified against or the evidence that proves it.
+  The repair pins a compatibility floor and records the verification, a dated real-output capture per `references/evaluation-design.md` or a documented manual check, or softens the claim into a probe the agent runs at runtime.
+- **Mutating probe** - an instruction probes state through a command that mutates, installs, locks, or blocks where a read-only probe serves: installing to check installation, restarting to check liveness, or an interactive command that hangs the run waiting for input.
+  The repair substitutes the read-only probe or gates the mutation behind explicit approval, and a probe documented as mutating with its reason classifies `FALSE_POSITIVE`.
+- **Overweight test tree** - the shipped package's test and fixture trees outweigh the runtime payload, the part of the package that loads or executes in a consuming session.
+  A test-heavy skill separates the test surface into a sibling test package outside the shipped directory, per the layout decision in `references/skill-anatomy.md`.
+  The separation is a judgment call, never mandatory, and a small in-package `tests/` directory classifies `FALSE_POSITIVE`.
 
 ## Deduplication Passes
 

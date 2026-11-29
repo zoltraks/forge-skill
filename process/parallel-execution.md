@@ -4,7 +4,7 @@
 
 > **Scope:** Delegation model for splitting large document work across parallel scout agents when the host environment supports subagents
 
-> **Key items:** applicability, scout roles, scout contract, merge discipline, provenance, sequential fallback
+> **Key items:** applicability, scout roles, scout contract, worker envelopes, merge discipline, provenance, sequential fallback
 
 This file defines how Forge splits a large work surface across parallel agents for wall-clock efficiency.
 
@@ -37,14 +37,34 @@ State which roles ran and why in the delivery.
 Every scout prompt carries the same invariants.
 
 - Scouts never edit the live document or the skill repository - evidence scouts are read-only, and drafting scouts write only to their assigned scratch path.
-- The scout returns findings or drafts as text in its reply, with `file:line` or section evidence for every claim.
+- The scout returns findings or drafts as text in its reply, with `file:line` or section evidence for every claim, and closes with the structured envelope below.
 - The brief scopes the work to named boundaries - a chapter, a checklist family, a file set - and names the generated trees to skip.
+- The brief narrows the evidence surface to the assignment: a scout reads only the files and sections its brief names plus the local context they pull in, cites only the sources the brief supplies, and a scout that needs material outside its scope reports the need instead of widening the search.
+- A work item that does not constrain its own search is malformed - the scout abstains on it with the reason, and the parent drops or re-scopes it.
+  Scope is never widened to compensate for a malformed assignment.
 - The brief carries the context already resolved upstream - document type, methodology, conventions - so a scout never re-derives decisions the parent already locked.
 - A scout that cannot finish reports partial coverage and the gap it hit - the parent covers the gap itself.
+
+## Worker Envelopes
+
+Every scout reply closes with a structured envelope, so collection is mechanical rather than interpretive:
+
+| Field    | Content                                                                          |
+|----------|----------------------------------------------------------------------------------|
+| ids      | The assignment or reference ids the brief handed the worker                      |
+| status   | `complete`, `partial`, or `abstain`                                              |
+| findings | One line per finding or draft, each carrying its `file:line` or section evidence |
+| gap      | For `partial` or `abstain`, what is missing and why                              |
+
+The envelope serializes as labeled lines at the reply's tail - the ids line, the status line, one line per finding, and the gap line when the status is not `complete` - and a brief may tighten this shape further, never loosen it.
+
+The parent collects against the envelope, not the prose around it - the prose carries the detail, the envelope carries the contract, and a reply without its envelope is a failed worker output rather than evidence.
 
 ## Merge Discipline
 
 The parent agent owns synthesis and is the single writer of the deliverable.
+
+Collection is deterministic and its failures are loud: an expected worker output that is missing, duplicated, or carrying an unknown or mismatched assignment or reference id fails the collection step, and the parent re-runs the worker or covers the gap itself - a silent drop, an invented output, or a guessed id is a defect, not a merge.
 
 Deduplicate overlapping scout output, ranking items more than one scout surfaced higher.
 
@@ -55,6 +75,8 @@ Merge regions in document order, and run a global reconciliation pass over the m
 ## Provenance
 
 The delivery records that scouts ran - roles used, scout count, and any gap the parent filled directly.
+
+The delivery surfaces negative results with their reasons - assignments that were skipped, dropped as malformed, or abstained on appear with the cause, because silence about what was not done reads as coverage that never happened.
 
 A finding never cites "the scout" as evidence - the `file:line` or section reference is the evidence.
 

@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.6.5] - 2026-11-29
+
+### Added
+
+- The `references/evaluation-design.md` gains generated-output verification guidance for typed claims, citation applicability and freshness, recorded sanitizer chains, bounded regeneration loops, and versioned sanitized external-tool fixtures.
+- The `process/parallel-execution.md` strengthens delegated work with structured worker envelopes, deterministic collection failures, malformed-item abstention, narrowed evidence scope, and negative transparency for skipped or dropped assignments.
+- The `references/skill-hygiene.md` adds integrity finding classes for mutable remote instructions, compiled corpora masquerading as entry files, unpinned tool-version claims, mutating probes, and overweight test trees.
+- The `references/skill-anatomy.md` records the test/runtime separation layout decision, deterministic machine-readable output, and schema-versioned consumed shapes.
+- The generated member templates propagate the strengthened parallel-worker contract, and the review-procedure template uses the shared `Relation To Maintenance` skeleton heading.
+
 ## [0.6.4] - 2026-11-29
 
 ### Changed
