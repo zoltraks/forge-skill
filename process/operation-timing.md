@@ -23,7 +23,7 @@ request only.
 | `diagnostic`    | Same as `verbose`                                                 |
 | `informational` | Nothing beyond the timing sentence                                |
 
-`timing` and `context usage` never load `process/json-exchange.md` - only `verbose`, `diagnostic`,
+The `timing` mode and `context usage` never load `process/json-exchange.md` - only `verbose`, `diagnostic`,
 or an explicit JSON request emit the parameter document, which that file owns.
 
 A mode named on a request without a task stays armed for the session and closes every later
@@ -48,7 +48,7 @@ The closing elements print in this order, each a separate block divided by exact
    |-----------|----------|----------|
    | `<name>`  | `<m:ss>` | `+<n>k`  |
 
-   `Context` is what the operation consumed, in tokens or as a window share.
+   The `Context` column is what the operation consumed, in tokens or as a window share.
 4. Timing sentence - `<description> operation took <m:ss>`, the last sentence of the response,
    where `<description>` names the operation the last request asked for.
 

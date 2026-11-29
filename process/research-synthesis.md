@@ -22,7 +22,7 @@ Every candidate rule keeps, in `evidence.md` or the synthesis document:
 - Supporting or contradicting evidence from other sources.
 - Status: `confirmed`, `likely`, or `uncertain`.
 
-`confirmed` means independent sources genuinely corroborate the same claim,
+The `confirmed` means independent sources genuinely corroborate the same claim,
 or one authoritative source states it directly.
 Multiple citations of one original work are one source, not corroboration.
 
@@ -47,8 +47,8 @@ The synthesis document ends in a rule map - the architecture phase's input:
 Promote only actionable, evidenced rules into the generated skill's resources:
 
 - Router material: what the skill does, when it fires, when it must not.
-- `process/` material: deterministic procedures with ordered steps.
-- `references/` material: domain knowledge the procedures consult.
+- The `process/` material: deterministic procedures with ordered steps.
+- The `references/` material: domain knowledge the procedures consult.
 - Dropped: everything below the evidence bar, with a one-line reason.
 
 A blank rule never becomes generic best-practice filler.

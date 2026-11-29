@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import importlib.util
 import json
 import os
 import subprocess
@@ -12,13 +13,20 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SCRIPT = REPO_ROOT / "scripts" / "trace-intake.py"
+SPEC = importlib.util.spec_from_file_location("trace_intake", SCRIPT)
+TRACE = importlib.util.module_from_spec(SPEC)
+sys.modules.setdefault("trace_intake", TRACE)
+SPEC.loader.exec_module(TRACE)
 
 
-def run_trace(*args: str) -> subprocess.CompletedProcess:
+def run_trace(*args: str, env_extra: dict[str, str] | None = None) -> subprocess.CompletedProcess:
     if "--host" not in args:
         args = (*args, "--host", "all")
     env = {k: v for k, v in os.environ.items()
            if not k.startswith(("CLAUDE", "CODEX_", "CURSOR_", "GEMINI_"))}
+    env.pop("AI_AGENT", None)
+    if env_extra:
+        env.update(env_extra)
     return subprocess.run([sys.executable, str(SCRIPT), *args], capture_output=True,
                           encoding="utf-8", errors="replace", timeout=60, env=env)
 
@@ -110,7 +118,76 @@ class TraceIntakeTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as scratch:
             project = make_project(Path(scratch))
             self.assertEqual(self.model(project, "--host", "minimal")["hosts"], ["claude", "codex"])
-            self.assertEqual(len(self.model(project, "--host", "all")["hosts"]), 6)
+            self.assertEqual(len(self.model(project, "--host", "all")["hosts"]), 7)
+
+    def test_devin_self_scope_detection(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            project = make_project(Path(scratch))
+            result = run_trace(str(project), "--host", "self", "--format", "json",
+                               env_extra={"AI_AGENT": "devin_3000-15-14_agent"})
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(json.loads(result.stdout)["hosts"], ["devin"])
+
+    def test_devin_rule_activation_and_recursive_skills(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            project = make_project(Path(scratch))
+            rule_dir = project / ".devin" / "rules" / "nested"
+            rule_dir.mkdir(parents=True)
+            (project / ".devin" / "global_rules.md").write_text("# Global\n", encoding="utf-8")
+            (rule_dir / "always.md").write_text("---\ntrigger: always_on\n---\n\nAlways.\n",
+                                                encoding="utf-8")
+            (rule_dir / "smart.md").write_text(
+                "---\ntrigger: model_decision\ndescription: Backend rules\n---\n\nLong body.\n",
+                encoding="utf-8")
+            (rule_dir / "glob.md").write_text(
+                "---\ntrigger: glob\nglobs: '**/*.py'\n---\n\nGlob body.\n", encoding="utf-8")
+            skill_dir = project / ".claude" / "skills" / "nested" / "deep"
+            skill_dir.mkdir(parents=True)
+            (skill_dir / "SKILL.md").write_text(
+                "---\nname: deep\ndescription: Deep skill\n---\n\n# Deep\n", encoding="utf-8")
+            data = self.model(project, "--host", "devin")["projects"][0]
+            items = {item["file"]: item for item in data["ambient"]["devin"]}
+            self.assertNotIn(".devin/global_rules.md", items)
+            self.assertEqual(items[".devin/rules/nested/always.md"]["kind"], "rule")
+            smart = items[".devin/rules/nested/smart.md"]
+            self.assertEqual(smart["kind"], "rule-description")
+            self.assertGreater(smart["tokens"], 0)
+            self.assertGreater(smart["deferred_tokens"], smart["tokens"])
+            self.assertEqual(items[".devin/rules/nested/glob.md"]["kind"], "conditional-rule")
+            self.assertIn(".claude/skills/nested/deep/SKILL.md", items)
+
+    def test_cursor_rules_require_mdc(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            project = make_project(Path(scratch))
+            rules = project / ".cursor" / "rules"
+            rules.mkdir(parents=True)
+            (rules / "plain.md").write_text("# Ignored\n", encoding="utf-8")
+            (rules / "real.mdc").write_text("---\nalwaysApply: true\n---\n\nReal.\n",
+                                            encoding="utf-8")
+            data = self.model(project, "--host", "cursor")["projects"][0]
+            files = [item["file"] for item in data["ambient"]["cursor"]]
+            self.assertIn(".cursor/rules/real.mdc", files)
+            self.assertNotIn(".cursor/rules/plain.md", files)
+
+    def test_scoped_rule_with_description_stays_conditional(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            project = make_project(Path(scratch))
+            rules = project / ".github" / "instructions"
+            rules.mkdir(parents=True)
+            (rules / "python.instructions.md").write_text(
+                "---\napplyTo: '**/*.py'\ndescription: Python rules\n---\n\nBody.\n",
+                encoding="utf-8")
+            data = self.model(project, "--host", "copilot")["projects"][0]
+            item = next(i for i in data["ambient"]["copilot"]
+                        if i["file"] == ".github/instructions/python.instructions.md")
+            self.assertEqual(item["kind"], "conditional-rule")
+
+    def test_draw_routing_includes_skill_route_rows(self):
+        ops = [{"kind": "routing", "name": "plain", "max_tokens": 10},
+               {"kind": "skill-route", "name": "skill", "max_tokens": 20},
+               {"kind": "activation", "name": "activation", "max_tokens": 30}]
+        names = [op["name"] for op in TRACE.drawn(ops, 0, {"routing"})]
+        self.assertEqual(names, ["plain", "skill"])
 
     def test_self_scope_needs_a_detectable_agent(self):
         with tempfile.TemporaryDirectory() as scratch:

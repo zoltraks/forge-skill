@@ -673,6 +673,32 @@
         "the report's About section names the agent and model, the method, what was checked, and the authoritative sources",
         "HTML diagrams are inline SVG with uniform block size and no external script"
       ]
+    },
+    {
+      "id": 380,
+      "prompt": "analyze agent intake paths for this repository in Devin and include evidence for the measurements",
+      "expected_output": "The intake trace uses the Devin host profile: AI_AGENT self-detection resolves to devin, documented project rule files and rule activation modes are measured separately, model-decision descriptions count as ambient context, conditional and manual rule bodies stay deferred, recursive skill discovery applies where documented, and the report's ambient table and About section carry the evidence and authoritative sources.",
+      "files": [],
+      "expectations": [
+        "detects Devin from AI_AGENT=devin_<version>_agent instead of failing --host self",
+        "prices always-on rule bodies separately from model-decision descriptions and deferred conditional or manual bodies",
+        "excludes user-global Devin rule files while applying recursive .devin/.windsurf project rule discovery",
+        "discovers recursive third-party skill locations documented for Devin imports",
+        "states the project-local scope boundary and cites the Devin and Cursor authoritative sources"
+      ]
+    },
+    {
+      "id": 381,
+      "prompt": "improve forge-skill from this session",
+      "expected_output": "The session review verifies durable findings, asks the approval gate, then applies only approved corrections to their owning rule files and validates them.",
+      "files": [],
+      "expectations": [
+        "checks git status before maintenance edits and separates pre-existing dirty work",
+        "keeps template payload paths and historical changelog entries outside check-references scope",
+        "keeps user-global Devin rules outside the project-local intake measurement",
+        "treats skill-route rows as routing rows for --draw routing",
+        "validates tool fixes with deterministic regression tests"
+      ]
     }
   ]
 }

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check relative file references across all Compass rule documents.
+"""Check relative file references across Forge rule documents.
 
 Scope:
   - SKILL.md and README.md are checked strictly: every backticked or linked path
@@ -9,8 +9,9 @@ Scope:
     known skill directory are verified, so filename examples such as
     `hardware/chip.md` or `CHANGELOG.md` are ignored.
 
-Repository-governance documents under `docs/`, payload files under `templates/`, and
-`work/` scratch material are not rule documents, so they are not scanned.
+Repository-governance documents under `docs/`, payload files under `templates/`,
+historical `CHANGELOG.md` entries, and `work/` scratch material are not rule documents,
+so they are not scanned.
 """
 
 from __future__ import annotations
@@ -29,7 +30,7 @@ KNOWN_DIRS = {
     "scripts", "references", "sections", "orchestrations", "conventions",
     "practices", "sources", "process", "evals",
 }
-EXCLUDED_DIRS = ("docs", "references", "work")
+EXCLUDED_DIRS = ("docs", "references", "templates", "work")
 
 
 def candidates(text: str) -> set[str]:
@@ -98,7 +99,7 @@ def main() -> int:
 
     for source in sorted(root.rglob("*.md")):
         relative = source.relative_to(root)
-        if str(relative) in ROOT_FILES:
+        if str(relative) in ROOT_FILES or str(relative) == "CHANGELOG.md":
             continue
         if relative.parts[0] in EXCLUDED_DIRS:
             continue

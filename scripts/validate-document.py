@@ -307,13 +307,23 @@ def main(path, width, payload_markdown):
                 issues.append(f"line {n}: semicolon in prose")
 
             if re.match(r"^[-*+]?\s*`[^`]+`\s+\w", line):
-                issues.append(
-                    f"line {n}: sentence opens with a code span - lead with a word")
+                bullet_opener = bool(re.match(r"^[-*+]\s", line))
+                prev_indent = len(prev) - len(prev.lstrip())
+                cur_indent = len(line) - len(line.lstrip())
+                continuation = (
+                    prev.strip() != ""
+                    and not HEADING.match(prev)
+                    and not prev.lstrip().startswith(("|", ">", "```"))
+                    and cur_indent >= prev_indent
+                )
+                if bullet_opener or not continuation:
+                    issues.append(
+                        f"line {n}: sentence opens with a code span - lead with a word")
 
-            if re.search(r"\*\* \S[^*]*\S \*\*", line):
+            if re.search(r"\*\* \S[^*]*\S \*\*", prose):
                 issues.append(f"line {n}: spaced bold markers render literally")
 
-            for m in re.finditer(r"\]\(([^)\s#]+)", line):
+            for m in re.finditer(r"\]\(([^)\s#]+)", prose):
                 target = m.group(1).split("?")[0]
                 if target and not target.startswith(
                         ("http", "mailto", "javascript:", "<")):

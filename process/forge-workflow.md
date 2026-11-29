@@ -49,7 +49,7 @@ gitignored workspace, recording:
 
 - `schema` - the ledger schema version.
 - `run_id` - a unique run identifier.
-- `operation` and `mode` - the classified operation and interaction mode.
+- The `operation` and `mode` - the classified operation and interaction mode.
 - `inputs` - the explicit user inputs: topic, source paths, target directory,
   and the resolved layout profile.
 - `sources` - inventoried sources with fingerprints per `process/research-gathering.md`.
@@ -181,5 +181,5 @@ Resolution per `process/decision-modes.md`:
 A run with skipped or blocked phases is partial. The delivery report says so,
 names the uncovered ground, and never calls the output complete.
 
-`skipped` means the mode rules dropped a step that could not resolve - `blocked` means a
+The `skipped` means the mode rules dropped a step that could not resolve - `blocked` means a
 precondition failed. Both keep their reason in the ledger.

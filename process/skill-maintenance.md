@@ -27,8 +27,8 @@ For every other request the target decides the mode, not the trigger phrase.
 
 "Work on forge-skill" phrasing signals the start of adjustment, extension,
 or fixing of the skill's documents.
-Expect the following requests in the same session
-to stay in this mode.
+
+Expect the following requests in the same session to stay in this mode.
 
 A request to create or analyze something outside this repository follows the Operations table
 through operation mode instead.
@@ -64,17 +64,20 @@ Read the smallest useful set before editing:
 ## Execution
 
 1. Read the governing set above.
-2. Make the change per `docs/STYLE.md` and `docs/MAINTENANCE.md`.
-3. Register every new or renamed resource in its directory's `README.md` index - routed procedures
+2. Run `git status --short` before editing and identify pre-existing dirty paths.
+   Never revert, merge, or claim ownership of unrelated open work - report the boundary and keep the
+   change set separate.
+3. Make the change per `docs/STYLE.md` and `docs/MAINTENANCE.md`.
+4. Register every new or renamed resource in its directory's `README.md` index - routed procedures
    also gain an Operations table row in `SKILL.md` - and mirror layout changes in the `README.md`
    tree, per the registration contract.
-4. When the change renames or moves a resource, run the sweep `docs/MAINTENANCE.md` defines under
+5. When the change renames or moves a resource, run the sweep `docs/MAINTENANCE.md` defines under
    `## Renaming Or Moving` - references, tests, and checker-scanned documents move with the file.
-5. Re-anchor every `## Contents` table affected by renamed or removed sections.
-6. Keep `evals/evals.json` in sync when the change alters skill behavior.
-7. When a template changes, check whether Forge's own corresponding file stays the reference
+6. Re-anchor every `## Contents` table affected by renamed or removed sections.
+7. Keep `evals/evals.json` in sync when the change alters skill behavior.
+8. When a template changes, check whether Forge's own corresponding file stays the reference
    instance of the same contract, and keep `templates/README.md` and the renderer map in sync.
-8. Bump `metadata.version` by one patch for the change set, per `docs/VERSIONING.md`.
+9. Bump `metadata.version` by one patch for the change set, per `docs/VERSIONING.md`.
 
 ## Validation Gate
 

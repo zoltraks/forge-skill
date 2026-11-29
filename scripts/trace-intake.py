@@ -45,25 +45,39 @@ SKIP_DIRS = {".git", "node_modules", "dist", "build", "coverage", "__pycache__",
              "venv", "work", "data", ".next", ".turbo", "target", "vendor"}
 
 # Ambient surfaces per host. Sources: Claude Code memory and skills docs, Codex AGENTS.md
-# docs, Cursor rules docs, GitHub Copilot repository-instructions docs, Gemini CLI GEMINI.md
-# docs, agentskills.io specification - see references/intake-analysis.md.
+# docs, Cursor rules docs, Devin Local customization and CLI rules docs, GitHub Copilot
+# repository-instructions docs, Gemini CLI GEMINI.md docs, agentskills.io specification -
+# see references/intake-analysis.md.
 HOSTS = {
     "claude": {"files": ["CLAUDE.md", ".claude/CLAUDE.md", "CLAUDE.local.md"],
                "rules": ".claude/rules", "skills": [".claude/skills"], "agents": ".claude/agents",
                "imports": True, "fallback": ["AGENTS.md"]},
     "codex": {"files": ["AGENTS.override.md", "AGENTS.md"], "skills": [".agents/skills"],
               "agents": ".codex/agents", "limit": 32 * 1024, "first_only": True},
-    "cursor": {"files": ["AGENTS.md"], "rules": ".cursor/rules"},
+    "cursor": {"files": ["AGENTS.md"], "rules": ".cursor/rules", "rule_scheme": "cursor",
+               "rule_exts": (".mdc",)},
     "copilot": {"files": [".github/copilot-instructions.md", "AGENTS.md"],
                 "rules": ".github/instructions"},
     "gemini": {"files": ["GEMINI.md"], "imports": True},
+    "devin": {"files": ["AGENTS.md", "AGENTS.local.md", "AGENT.md", ".windsurfrules", "CLAUDE.md"],
+              "rule_sets": [
+                  {"root": ".devin/rules", "scheme": "trigger", "exts": (".md",)},
+                  {"root": ".windsurf/rules", "scheme": "trigger", "exts": (".md",)},
+                  {"root": ".cursor/rules", "scheme": "cursor", "exts": (".md", ".mdc")},
+              ],
+              "skills": [".agents/skills", ".devin/skills", ".windsurf/skills",
+                         ".codeium/skills"],
+              "skills_recursive": [".claude/skills", ".github/skills", ".codex/skills",
+                                   ".kiro/skills"],
+              "root_skill": True},
     "skills": {"files": [], "skills": ["skills", ".agents/skills", ".claude/skills"],
                "root_skill": True},
 }
 
-PROJECT_MARKERS = ["AGENTS.md", "CLAUDE.md", "GEMINI.md", "SKILL.md",
+PROJECT_MARKERS = ["AGENTS.md", "CLAUDE.md", "GEMINI.md", "SKILL.md", ".windsurfrules",
                    ".github/copilot-instructions.md", ".cursor/rules", ".claude/skills",
-                   ".agents/skills"]
+                   ".agents/skills", ".devin/rules", ".devin/skills", ".windsurf/rules",
+                   ".windsurf/skills"]
 
 BUDGETS = {
     "ambient": 5000,        # tokens loaded every session before any task
@@ -331,14 +345,19 @@ def find_projects(target: Path) -> list[Path]:
     return found
 
 
-def skill_dirs(project: Project, roots: list[str]) -> list[str]:
+def skill_dirs(project: Project, roots: list[str], recursive: bool = False) -> list[str]:
     out: list[str] = []
     for root in roots:
         base = project.root / root
-        if base.is_dir():
-            for child in sorted(base.iterdir()):
-                if (child / "SKILL.md").is_file():
-                    out.append(f"{root}/{child.name}/SKILL.md")
+        if not base.is_dir():
+            continue
+        if recursive:
+            out.extend(path.relative_to(project.root).as_posix()
+                       for path in sorted(base.rglob("SKILL.md")) if path.is_file())
+            continue
+        for child in sorted(base.iterdir()):
+            if (child / "SKILL.md").is_file():
+                out.append(f"{root}/{child.name}/SKILL.md")
     return out
 
 
@@ -370,6 +389,45 @@ def expand_imports(project: Project, rel: str, seen: set[str], depth: int = 0) -
     return out
 
 
+def rule_activation(meta: dict[str, str], scheme: str) -> tuple[str, str]:
+    """Classify a rule file from its frontmatter under the host's documented scheme."""
+    trigger = meta.get("trigger", "").strip().lower().replace("-", "_")
+    always_apply = meta.get("alwaysApply", "").lower() == "true"
+    scoped = bool(meta.get("paths") or meta.get("globs") or meta.get("applyTo"))
+    description = meta.get("description", "")
+    if scheme == "trigger":
+        if not trigger:
+            return "always", "no trigger frontmatter - always on"
+        if trigger == "always_on":
+            return "always", "trigger: always_on"
+        if trigger in ("model_decision", "agent", "agent_decided"):
+            return "model-decision", f"trigger: {trigger} - description shown, body on demand"
+        if trigger == "glob":
+            return "glob", "trigger: glob - body loads for matching files"
+        if trigger == "manual":
+            return "manual", "trigger: manual - body loads only when invoked"
+        return "manual", f"trigger: {trigger} - unrecognized, treated as manual"
+    if scheme == "cursor":
+        if always_apply:
+            return "always", "alwaysApply: true"
+        if scoped:
+            return "glob", "globs or path scope - body loads for matching files"
+        if description:
+            return "model-decision", "description shown, body on demand"
+        return "manual", "no activation metadata - manual only"
+    if always_apply or not (trigger or scoped or description):
+        return "always", "alwaysApply: true or no activation metadata"
+    if trigger == "always_on":
+        return "always", "trigger: always_on"
+    if trigger == "manual":
+        return "manual", "trigger: manual - body loads only when invoked"
+    if scoped:
+        return "glob", "path-scoped or glob-triggered - body loads for matching files"
+    if trigger in ("model_decision", "agent", "agent_decided") or description:
+        return "model-decision", "description shown, body on demand"
+    return "glob", "path-scoped or glob-triggered - body loads for matching files"
+
+
 def ambient_for(project: Project, host: str) -> list[dict]:
     spec = HOSTS[host]
     items: list[dict] = []
@@ -381,31 +439,55 @@ def ambient_for(project: Project, host: str) -> list[dict]:
         files = [f for f in spec.get("fallback", []) if (project.root / f).is_file()]
     for rel in files:
         seen.add(rel)
-        items.append({"file": rel, "kind": "instructions", "tokens": project.cost(Ref(rel))})
+        items.append({"file": rel, "kind": "instructions", "tokens": project.cost(Ref(rel)),
+                      "evidence": "host-documented always-on project instructions"})
         if spec.get("imports"):
             for imported in expand_imports(project, rel, seen):
                 items.append({"file": imported, "kind": "import",
-                              "tokens": project.cost(Ref(imported))})
-    rules = spec.get("rules")
-    if rules and (project.root / rules).is_dir():
-        for path in sorted((project.root / rules).rglob("*")):
-            if path.suffix not in (".md", ".mdc"):
+                              "tokens": project.cost(Ref(imported)),
+                              "evidence": f"@path import of {rel}"})
+    # User-global rule files are outside this project-local trace boundary.
+    rule_sets = spec.get("rule_sets")
+    if rule_sets is None and spec.get("rules"):
+        rule_sets = [{"root": spec["rules"], "scheme": spec.get("rule_scheme", "legacy"),
+                      "exts": spec.get("rule_exts", (".md", ".mdc"))}]
+    for rule_set in rule_sets or []:
+        root = rule_set["root"]
+        if not (project.root / root).is_dir():
+            continue
+        exts = tuple(rule_set.get("exts", (".md", ".mdc")))
+        for path in sorted((project.root / root).rglob("*")):
+            if not path.is_file() or path.suffix not in exts:
                 continue
             rel = path.relative_to(project.root).as_posix()
-            _, meta = frontmatter(path.read_text(encoding="utf-8", errors="replace"))
-            always = meta.get("alwaysApply", "").lower() == "true" or not (
-                meta.get("paths") or meta.get("globs") or meta.get("applyTo")
-                or meta.get("description"))
-            items.append({"file": rel, "kind": "rule" if always else "conditional-rule",
-                          "tokens": project.cost(Ref(rel)) if always else 0})
-    skill_roots = list(spec.get("skills", []))
-    skills = skill_dirs(project, skill_roots)
-    if spec.get("root_skill") and (project.root / "SKILL.md").is_file():
+            text = path.read_text(encoding="utf-8", errors="replace")
+            _, meta = frontmatter(text)
+            activation, evidence = rule_activation(meta, rule_set.get("scheme", "legacy"))
+            full_tokens = project.cost(Ref(rel))
+            if activation == "always":
+                kind, tokens, deferred = "rule", full_tokens, 0
+            elif activation == "model-decision":
+                kind = "rule-description"
+                tokens = estimate_tokens(meta.get("description", ""))
+                deferred = full_tokens
+            elif activation == "glob":
+                kind, tokens, deferred = "conditional-rule", 0, full_tokens
+            else:
+                kind, tokens, deferred = "manual-rule", 0, full_tokens
+            items.append({"file": rel, "kind": kind, "tokens": tokens,
+                          "deferred_tokens": deferred, "activation": activation,
+                          "evidence": evidence})
+    skills = skill_dirs(project, list(spec.get("skills", [])))
+    for rel in skill_dirs(project, list(spec.get("skills_recursive", [])), recursive=True):
+        if rel not in skills:
+            skills.append(rel)
+    if spec.get("root_skill") and (project.root / "SKILL.md").is_file() and "SKILL.md" not in skills:
         skills.insert(0, "SKILL.md")
     for rel in skills:
         block, meta = frontmatter(project.doc(rel).text if project.doc(rel) else "")
         listing = (meta.get("name", "") + " " + meta.get("description", ""))[:1536]
-        items.append({"file": rel, "kind": "skill-metadata", "tokens": estimate_tokens(listing)})
+        items.append({"file": rel, "kind": "skill-metadata", "tokens": estimate_tokens(listing),
+                      "evidence": "progressive disclosure - name and description only"})
     for rel in agent_files(project, spec.get("agents")):
         doc = project.doc(rel)
         _, meta = frontmatter(doc.text if doc else "")
@@ -414,7 +496,8 @@ def ambient_for(project: Project, host: str) -> list[dict]:
             match = re.search(r'description\s*=\s*"([^"]*)"', doc.text)
             desc = match.group(1) if match else ""
         items.append({"file": rel, "kind": "agent-metadata",
-                      "tokens": estimate_tokens(meta.get("name", "") + " " + desc)})
+                      "tokens": estimate_tokens(meta.get("name", "") + " " + desc),
+                      "evidence": "agent metadata - name and description only"})
     limit = spec.get("limit")
     if limit:
         budget = limit // 4
@@ -1001,7 +1084,11 @@ def drawn(ops: list[dict], top: int, draw: set[str]) -> list[dict]:
     """The heaviest `top` operations plus every operation of a kind named in `draw`."""
     ranked = sorted(ops, key=lambda o: -o["max_tokens"])
     chosen = ranked[:top]
-    chosen += [o for o in ops if o.get("kind") in draw and o not in chosen]
+    for op in ops:
+        kind = op.get("kind")
+        matched = kind in draw or (kind == "skill-route" and "routing" in draw)
+        if matched and op not in chosen:
+            chosen.append(op)
     return chosen
 
 
@@ -1189,10 +1276,12 @@ def build_sections(model: dict, top: int, draw: set[str] | None = None) -> list[
 
 
 KIND_LABEL = {"instructions": "instructions", "import": "imports", "rule": "rules",
-              "skill-metadata": "skill listings", "agent-metadata": "agent listings"}
+              "rule-description": "rule descriptions", "skill-metadata": "skill listings",
+              "agent-metadata": "agent listings"}
 LOAD_MODE = {"instructions": "always", "import": "always", "rule": "always",
              "skill-metadata": "listing only", "agent-metadata": "listing only",
-             "conditional-rule": "on matching path"}
+             "rule-description": "description always; body on demand",
+             "conditional-rule": "on matching path", "manual-rule": "manual only"}
 
 
 def build_intake(model: dict, top: int, draw: set[str] | None, window: int) -> list[dict]:
@@ -1267,14 +1356,18 @@ def build_intake(model: dict, top: int, draw: set[str] | None, window: int) -> l
             for item in items:
                 row = ranking.setdefault(item["file"], [item["file"], item["tokens"],
                                                         LOAD_MODE.get(item["kind"], item["kind"]),
-                                                        []])
+                                                        [], item.get("evidence", ""),
+                                                        item.get("deferred_tokens", 0)])
                 row[3].append(host)
-        rows = [[f"`{f}`", f"~{t:,}", f"{100 * t / base:.0f}%" if base else "-", mode,
-                 ", ".join(h)] for f, t, mode, h in
-                sorted(ranking.values(), key=lambda r: -r[1])]
+        rows = []
+        for f, t, mode, h, evidence, deferred in sorted(ranking.values(), key=lambda r: -r[1]):
+            if deferred:
+                evidence = f"{evidence}; full body ~{deferred:,} on demand"
+            rows.append([f"`{f}`", f"~{t:,}", f"{100 * t / base:.0f}%" if base else "-", mode,
+                         evidence, ", ".join(h)])
         start.append(("details", f"{prefix}Ambient files ranked by tokens ({len(rows)})",
                       [("table", ["File", "Tokens", f"Share of {primary} ambient", "Load mode",
-                                  "Hosts"], rows)], False))
+                                  "Evidence", "Hosts"], rows)], False))
 
         operations_b.append(("p", f"{prefix}Dark bars are the required path (ambient plus the "
                                   f"row's reads). Light bars add every conditional read - an "
@@ -1373,6 +1466,16 @@ AUTHORITATIVE_SOURCES = [
      "Session-start versus working context, the phase framing of the summary"),
     ("Codex - AGENTS.md", "https://learn.chatgpt.com/docs/agent-configuration/agents-md",
      "One file per directory from the root down, 32 KiB combined limit"),
+    ("Cursor - rules", "https://cursor.com/docs/context/rules",
+     "Project-rule activation matrix, .mdc recognition, description and glob behavior"),
+    ("Devin Local - customizations", "https://docs.devin.ai/desktop/devin-local/customizations",
+     "Always-on project rules, trigger activation, progressive skill disclosure, skill locations"),
+    ("Devin CLI - rules and AGENTS.md", "https://docs.devin.ai/cli/extensibility/rules",
+     "Supported rule files, .devin precedence, imported Cursor/Windsurf/Claude rule surfaces"),
+    ("Devin CLI - configuration import", "https://docs.devin.ai/cli/reference/configuration/read-config-from",
+     "Imported skill directories and provider-specific rule surfaces"),
+    ("Devin CLI - stable changelog", "https://docs.devin.ai/cli/changelog/stable",
+     "AI_AGENT detection marker and recursive .devin/.windsurf rule discovery"),
     ("Agent Skills specification", "https://agentskills.io/specification",
      "Progressive disclosure levels, 500-line and 5,000-token body guidance"),
     ("OpenAI - what are tokens", "https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them",
@@ -1417,8 +1520,11 @@ def about_blocks(model: dict) -> list:
         ("h3", "Method"),
         ("list", [
             "**Session start**: each host's documented always-loaded files, `@path` imports up to "
-            "four hops, rules without a path scope, and the name and description of each skill and "
-            "agent.",
+            "four hops, always-on rule bodies, model-decision rule descriptions, and the name and "
+            "description of each skill and agent. Ambient rows carry the activation evidence, and "
+            "conditional or manual rules carry their full-body cost as deferred tokens.",
+            "**Scope boundary**: the trace is project-local - user-global rules and skills, cloud "
+            "configuration, and installed plugin payloads outside the target are not priced.",
             "**Operations**: rows of routing tables whose first column names a task, request, "
             "trigger, or operation, each `DOC#<phrase>` placeholder expanded to one operation per "
             "heading, and each skill activation.",
@@ -1712,6 +1818,8 @@ def skill_version() -> str:
 def detect_agent() -> tuple[str, str] | None:
     """Host key and product name from environment markers, or None."""
     import os
+    if os.environ.get("AI_AGENT", "").startswith("devin_"):
+        return "devin", "Devin"
     for marker, host, product in AGENT_MARKERS:
         if any(name == marker or (marker.endswith("_") and name.startswith(marker))
                for name in os.environ):
@@ -1749,8 +1857,8 @@ def main() -> int:
                         help="context window size the shares assume (default 200000)")
     parser.add_argument("--title", help="project name shown in the report title")
     parser.add_argument("--draw", default="",
-                        help="also draw every operation of these kinds: routing, expanded, "
-                             "activation, skill-route (comma list)")
+                        help="also draw operation kinds: routing includes skill-route rows; "
+                             "expanded, activation, skill-route draw exact kinds (comma list)")
     args = parser.parse_args()
 
     target = Path(args.target).resolve()
@@ -1791,7 +1899,7 @@ def main() -> int:
         text = render_md(model, secs) if args.format == "md" else \
             render_html(model, secs, template, args.style)
     if args.out:
-        Path(args.out).write_text(text, encoding="utf-8", newline="\n")
+        Path(args.out).write_text(text, encoding="utf-8")
         print(f"wrote {args.out} ({len(text.encode('utf-8')):,} bytes)")
     else:
         sys.stdout.reconfigure(encoding="utf-8")

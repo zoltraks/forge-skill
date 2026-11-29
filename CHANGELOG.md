@@ -1,5 +1,49 @@
 # Changelog
 
+## [0.6.3] - 2026-11-28
+
+### Added
+
+- `scripts/trace-intake.py` - a Devin host profile covering the documented always-on rule files,
+  `.devin` and `.windsurf` global-rule precedence, recursive rule discovery, trigger activation,
+  imported Cursor rules, project skill locations, recursive third-party skill discovery, and
+  `AI_AGENT=devin_<version>_agent` self-detection.
+- Ambient intake entries now carry activation evidence, immediate cost, and deferred full-body cost
+  for conditional, manual, and model-decision rules, and the HTML report shows that evidence in the
+  ambient-file table.
+- The `references/intake-analysis.md` records the Devin and Cursor evidence rules, the project-local
+  scope boundary, the authoritative source set, and the token-estimation caveats checked on
+  2026-11-28.
+- The `tests/test_trace_intake.py` covers Devin self-detection, recursive rule and skill discovery,
+  trigger activation classes, Cursor `.mdc` recognition, and the seven-host `all` scope.
+- The `tests/test_check_references.py` covers the reference checker's live-rule scope and its
+  template/history exclusions.
+- The `process/skill-maintenance.md` records the dirty-worktree boundary check before maintenance
+  edits.
+
+### Changed
+
+- Cursor intake follows the vendor rule matrix: only `.mdc` rule files are project rules,
+  description-only rules count their description as ambient context, and metadata-free rules are
+  manual rather than always-on.
+- The `scripts/check-references.py` excludes template payload documentation and historical changelog
+  entries, matching its declared rule-document scope.
+- The `scripts/validate-document.py` syncs to the collection canonical: continuation lines no
+  longer flag as code-span sentence opens, inline code is stripped before the spaced-bold
+  and dead-link checks, and the shared section skeleton converges - `Resolution Precedence`,
+  `Autonomous Recording`, `Reporting Flags` in `process/decision-modes.md` and
+  `Relation To Maintenance` in `process/session-review.md`.
+- The changelog bullet style leads with a word - artifact-first openers across the file
+  are reworded and rewrapped at the 100-character width.
+- The `scripts/trace-intake.py` treats skill-route rows as routing rows for `--draw routing`,
+  keeps path-scoped rules conditional even when they carry descriptions, and leaves user-global
+  Devin rules outside the project-local trace.
+
+### Fixed
+
+- The `scripts/trace-intake.py` writes reports through the Python-compatible `Path.write_text` call
+  instead of the unsupported `newline` keyword.
+
 ## [0.6.2] - 2026-11-28
 
 ### Added
@@ -8,7 +52,7 @@
   read-only intake analysis for any skill, collection, project, or folder of projects: ambient
   files per host, the operation catalog from routing tables, required and conditional read paths,
   offline token ranges, findings, and text, JSON, Markdown, or HTML output.
-- `templates/intake-report.template` and `templates/intake-report-arc42.template` - the default
+- The `templates/intake-report.template` and `templates/intake-report-arc42.template` - the default
   dashboard report (KPI tiles, phase table, composition bars, severity-labelled findings with
   savings, collapsible detail) and the twelve-section arc42 report, both drawing uniform
   inline-SVG diagrams of at most five groups of ten blocks - uniform block size and gaps, rounded
@@ -41,7 +85,7 @@
 
 ### Added
 
-- `process/skill-update.md` and `templates/skill-update.template` - the once-per-session update
+- The `process/skill-update.md` and `templates/skill-update.template` - the once-per-session update
   check moves out of the entry point into its own shared procedure, and the router keeps a one-line
   Task Entry trigger.
 
@@ -103,7 +147,7 @@
 
 ### Added
 
-- `README.md` gains a Use Cases table, an Advanced Examples block, a Working
+- The `README.md` gains a Use Cases table, an Advanced Examples block, a Working
   Modes section documenting the interaction matrix - interactive, autonomous,
   fully autonomous, verbose, diagnostic, informational, the timing opt-out,
   and the gated-action boundary - and a closing Credits section.
@@ -178,7 +222,8 @@
 
 - Assess skill and collection routing, lazy loading, and standalone use with route traces and
   host-specific replay criteria.
-- Report missing and unregistered collection members and measure index and member packages separately.
+- Report missing and unregistered collection members and measure index and member packages
+  separately.
 - Validate managed layout variants by their package structure and generate routers with deferred
   member loading.
 - Preserve once-per-session startup checks and reuse results from coordinated collection updates.
@@ -395,16 +440,16 @@
   the Operations table keeps routed procedures - applied across `AGENTS.md`, `docs/MAINTENANCE.md`,
   `process/skill-maintenance.md`, `process/housekeeping.md`, `process/skill-template.md`,
   `references/astra-conventions.md`, and the generation templates.
-- `templates/skill-router.template` emits the slim router shape - every generated skill inherits the
-  lazy-load contract. The `process-listings` placeholder became `resource-rows` for the
-  Resource Map's domain rows.
-- `references/README.md` records section-level loading for large references.
+- The `templates/skill-router.template` emits the slim router shape - every generated skill inherits
+  the lazy-load contract. The `process-listings` placeholder became `resource-rows` for the Resource
+  Map's domain rows.
+- The `references/README.md` records section-level loading for large references.
 
 ### Fixed
 
-- `templates/map.json` carried a stray `templates/parallel-execution.template` key that resolved to
-  no file and duplicated the `parallel-execution` output path - every render and the
-  self-test failed on it.
+- The `templates/map.json` carried a stray `templates/parallel-execution.template` key that resolved
+  to no file and duplicated the `parallel-execution` output path - every render and the self-test
+  failed on it.
 
 ## [0.2.9] - 2026-10-30
 
@@ -418,16 +463,16 @@
   and `process/development.md` shared surfaces.
 - Removed sibling-skill references per member independence - validation now describes the editorial
   battery capability generically.
-- `references/astra-conventions.md` updated to the ten-file shared contract,
+- The `references/astra-conventions.md` updated to the ten-file shared contract,
   the superset JSON envelope, default-armed timing, and member independence.
-- `references/skill-hygiene.md` adds shared-surface drift and sibling-reference finding classes.
+- The `references/skill-hygiene.md` adds shared-surface drift and sibling-reference finding classes.
   Templates regenerated to the unified texts plus four new shared-surface templates.
 
 ## [0.2.6] - 2026-10-26
 
 ### Added
 
-- `references/skill-hygiene.md` records the recorded-variance class:
+- The `references/skill-hygiene.md` records the recorded-variance class:
   member divergence from the shared contract classifies `FALSE_POSITIVE` when recorded in the
   member's own docs or a resolved collection contract,
   with the sanctioned-shape enumeration and member-docs-first resolution order.
@@ -446,7 +491,7 @@
   `references/instruction-patterns.md`, `references/trigger-design.md`,
   and `process/forge-workflow.md` record the operations surface as a required recommendation
   for generated skills.
-- `references/skill-hygiene.md` adds the missing-operations-surface gap class and
+- The `references/skill-hygiene.md` adds the missing-operations-surface gap class and
   `scripts/audit-skill.py` reports `operations_surface` mechanically,
   so a housekeeping audit flags a skill that does not clearly state its supported operations.
 
@@ -454,15 +499,15 @@
 
 ### Fixed
 
-- `scripts/validate-skill.py` and `scripts/audit-skill.py` classify the three recurring
+- The `scripts/validate-skill.py` and `scripts/audit-skill.py` classify the three recurring
   false-positive reference shapes instead of reporting them as findings:
   `work/…` root references surface as workspace advisories,
   root references whose first segment exists nowhere in the tree surface as external-root advisories
   or notes, and only references into an existing tree stay failures.
-- `scripts/audit-skill.py` counts a file as referenced when its leading `<word>-<number>` identifier
-  appears in the corpus, so convention-addressed archive records like
+- The `scripts/audit-skill.py` counts a file as referenced when its leading `<word>-<number>`
+  identifier appears in the corpus, so convention-addressed archive records like
   `docs/changes/change-042-slug.md` no longer surface as orphans.
-- `references/skill-hygiene.md` documents the mechanical false-positive classes and
+- The `references/skill-hygiene.md` documents the mechanical false-positive classes and
   `process/skill-housekeeping.md` records that they surface as notes or advisories
   rather than findings.
 
@@ -470,17 +515,17 @@
 
 ### Fixed
 
-- `references/skill-hygiene.md` refines the multi-maintenance defect signal:
+- The `references/skill-hygiene.md` refines the multi-maintenance defect signal:
   a prose bound deliberately mirrored by a checking script that is constrained by tests is a
   sanctioned parity classified `FALSE_POSITIVE`,
   and the signal fires only on unguarded hand synchronization.
-- `references/skill-hygiene.md` adds the workspace-reference classification:
+- The `references/skill-hygiene.md` adds the workspace-reference classification:
   an instruction directing artifacts into the gitignored `work/` tree states the convention itself,
   only a shipped file that depends on workspace content is a defect.
-- `references/skill-hygiene.md` exempts contract-mandated pairings from the multi-maintenance
+- The `references/skill-hygiene.md` exempts contract-mandated pairings from the multi-maintenance
   signal: "keep in sync" instructions a registration rule requires,
   and their echoes in scope files that teach the convention, classify `FALSE_POSITIVE`.
-- `references/skill-hygiene.md` records two dedup exemptions:
+- The `references/skill-hygiene.md` records two dedup exemptions:
   a documented deprecation marker makes a file a sanctioned compatibility twin,
   and tools with documented distinct scopes are not overlap.
 
@@ -488,31 +533,31 @@
 
 ### Fixed
 
-- `process/skill-housekeeping.md` narrows the this-repository exclusion:
+- The `process/skill-housekeeping.md` narrows the this-repository exclusion:
   a request that names the housekeeping operation explicitly runs it on this repository under its
   own governing documents, while bare maintenance phrasing still resolves to maintenance mode.
-- `references/skill-hygiene.md` sharpens the audit taxonomy from the first dogfood run - hashing
+- The `references/skill-hygiene.md` sharpens the audit taxonomy from the first dogfood run - hashing
   separates exact duplicates from divergent copies and stale-twin versus name-collision is a
   semantic call, a file counts as pointed to when its relative path or stem appears in the union of
   the skill's Markdown files, and a byte-identical restore target is not a conflict.
-- `docs/MAINTENANCE.md` records the `format-table.py` pre-step for change sets that edit tables,
+- The `docs/MAINTENANCE.md` records the `format-table.py` pre-step for change sets that edit tables,
   ahead of the editorial battery.
-- `evals/evals.json` gains a regression prompt covering the explicitly named housekeeping
+- The `evals/evals.json` gains a regression prompt covering the explicitly named housekeeping
   operation on this repository.
 
 ## [0.2.1] - 2026-10-23
 
 ### Fixed
 
-- `tests/` gains its `README.md` index - every distinct directory now carries one,
+- The `tests/` gains its `README.md` index - every distinct directory now carries one,
   per the member contract's directory rule.
-- `SKILL.md` registers the `process/README.md` and `tests/README.md` indexes - `process/` was the
-  only indexed directory whose index lacked a bullet.
-- `AGENTS.md` refreshes the stale purpose sentence - it now names lifecycle management alongside
+- The `SKILL.md` registers the `process/README.md` and `tests/README.md` indexes - `process/` was
+  the only indexed directory whose index lacked a bullet.
+- The `AGENTS.md` refreshes the stale purpose sentence - it now names lifecycle management alongside
   creation and collection generation.
-- `SKILL.md` aligns its `process/` Contents cell with the owning role text in `docs/MAINTENANCE.md`,
-  and the Operations table and persona prose are tightened - shorter route cells,
-  trimmed restatements - pulling the body back toward the ~5,000-token budget.
+- The `SKILL.md` aligns its `process/` Contents cell with the owning role text in
+  `docs/MAINTENANCE.md`, and the Operations table and persona prose are tightened - shorter route
+  cells, trimmed restatements - pulling the body back toward the ~5,000-token budget.
 
 ## [0.2.0] - 2026-10-23
 
@@ -541,21 +586,21 @@
   token estimates, and cross-root duplicate and collision reporting.
 - `scripts/archive-skill.py` - staged-write archiver: snapshot, list,
   and conflict-preserving restore, dry-run until `--apply`, never deletes.
-- `tests/test_audit_skill.py` and `tests/test_archive_skill.py` covering both tools,
+- The `tests/test_audit_skill.py` and `tests/test_archive_skill.py` covering both tools,
   including dry-run writes-nothing and restore conflict preservation.
-- `evals/evals.json` gains housekeeping, collection housekeeping, healing, mode-resolution,
+- The `evals/evals.json` gains housekeeping, collection housekeeping, healing, mode-resolution,
   and multi-root regression prompts.
 
 ### Fixed
 
-- `CHANGELOG.md` re-anchors the `0.1.9` entries:
+- The `CHANGELOG.md` re-anchors the `0.1.9` entries:
   the change set shipped under `0.1.9` while its entries still sat under `## [Unreleased]`.
 
 ## [0.1.9] - 2026-10-23
 
 ### Added
 
-- `templates/operation-timing.template` rendering `process/operation-timing.md` for generated
+- The `templates/operation-timing.template` rendering `process/operation-timing.md` for generated
   `astra` -profile skills - the elapsed-time routine armed by the verbose, informational,
   diagnostic, and timing request modes.
 - Registration of the new template across the generation surface:
@@ -570,17 +615,17 @@
 
 ### Changed
 
-- `process/operation-timing.md` and `process/json-exchange.md` split the shared request modes on the
-  diagnostic surface: `verbose`, `diagnostic`, and `timing` emit the parameter document,
-  while `informational` arms the elapsed-time report alone - no parameter document,
-  no expanded option lists.
-- `process/skill-activation.md` acknowledges the informational flag in the enablement opening and
-  loads `process/operation-timing.md` for it.
-- `templates/exchange-procedure.template` and `templates/skill-activation.template` carry the same
-  split for generated skills.
-- `evals/evals.json` strengthens the informational-mode prompt with an explicit
+- The `process/operation-timing.md` and `process/json-exchange.md` split the shared request modes on
+  the diagnostic surface: `verbose`, `diagnostic`, and `timing` emit the parameter document, while
+  `informational` arms the elapsed-time report alone - no parameter document, no expanded option
+  lists.
+- The `process/skill-activation.md` acknowledges the informational flag in the enablement opening
+  and loads `process/operation-timing.md` for it.
+- The `templates/exchange-procedure.template` and `templates/skill-activation.template` carry the
+  same split for generated skills.
+- The `evals/evals.json` strengthens the informational-mode prompt with an explicit
   no-parameter-document expectation.
-- `SKILL.md` and `AGENTS.md` record the merge-commit-and-push contract for upstream merges:
+- The `SKILL.md` and `AGENTS.md` record the merge-commit-and-push contract for upstream merges:
   a real merge may end in a commit, pushing stays a separate request.
 
 ## [0.1.7] - 2026-10-22
@@ -595,22 +640,22 @@
 
 ### Added
 
-- `process/operation-timing.md` records operation timing: under a verbose, informational,
+- The `process/operation-timing.md` records operation timing: under a verbose, informational,
   or diagnostic flag a named operation's response ends with a separate paragraph reporting
   `<description> operation took <m:ss>` as its last sentence.
-- `evals/evals.json` gains a diagnostic-timing regression prompt.
+- The `evals/evals.json` gains a diagnostic-timing regression prompt.
 
 ## [0.1.4] - 2026-10-21
 
 ### Changed
 
-- `references/astra-conventions.md` gains a Sister Collections section - the astra profile applies
-  as a conformance check to collections modeled on the same member contract,
-  with the target collection's own contract winning on conflicts.
-- `SKILL.md` triggers cover member-addition and collection-adjustment requests in any collection,
-  and the operations table gains a conformance-check row (validator plus conventions file,
-  verdict only, no writes).
-- `evals/evals.json` adds a member-addition regression prompt.
+- The `references/astra-conventions.md` gains a Sister Collections section - the astra profile
+  applies as a conformance check to collections modeled on the same member contract, with the target
+  collection's own contract winning on conflicts.
+- The `SKILL.md` triggers cover member-addition and collection-adjustment requests in any
+  collection, and the operations table gains a conformance-check row (validator plus conventions
+  file, verdict only, no writes).
+- The `evals/evals.json` adds a member-addition regression prompt.
 
 ## [0.1.3] - 2026-10-19
 
@@ -627,22 +672,22 @@
   registered in `templates/README.md`.
 - Member directory naming follows two-word kebab-case - the `-skill` suffix is a
   standalone-repository convention, not required inside a collection.
-- `evals/evals.json` adjusts the collection eval for both models and adds a
+- The `evals/evals.json` adjusts the collection eval for both models and adds a
   tracked-membership regression prompt.
-- `templates/collection-readme.template` and `templates/decision-modes.template` drop the `text`
+- The `templates/collection-readme.template` and `templates/decision-modes.template` drop the `text`
   fence tag - plain-text blocks ship untagged fences.
-- `process/skill-template.md` records the required context keys every render input carries,
+- The `process/skill-template.md` records the required context keys every render input carries,
   and `process/forge-workflow.md` adds the staged-tree editorial pass to phase 3.
 
 ## [0.1.2] - 2026-10-19
 
 ### Changed
 
-- `CHANGELOG.md` drops the `Unreleased` section:
+- The `CHANGELOG.md` drops the `Unreleased` section:
   change-set entries record directly under `## [<version>] - <date>` headings opened with the set's
   version bump, and `docs/VERSIONING.md` and `SKILL.md` carry the new release-record rule.
   The `0.1.1` release entries are re-anchored to their shipped version heading.
-- `references/skill-anatomy.md` records the collection test layout:
+- The `references/skill-anatomy.md` records the collection test layout:
   script tests live in `tests/` at the repository root,
   with subdirectory containers such as `fixtures/`.
 
@@ -653,18 +698,18 @@
 - Layout profiles: generation targets now include the astra member layout (default),
   a minimal spec-conformant package per the Agent Skills specification,
   and Claude Code plugin/marketplace packaging - resolved at intake and recorded in the run state.
-- `process/layout-migration.md` migrates existing skills between layouts in both directions - adopt
-  a foreign skill into astra, export a member to a minimal spec package,
-  or package a skill as a plugin.
+- The `process/layout-migration.md` migrates existing skills between layouts in both directions -
+  adopt a foreign skill into astra, export a member to a minimal spec package, or package a skill as
+  a plugin.
 - `references/layout-profiles.md`, `references/instruction-patterns.md`,
   and `references/evaluation-design.md` codify the profile contracts,
   process-driven instruction design, and evaluation/security guardrails for generated skills.
-- `references/skills-specification.md` now condenses the canonical `agentskills.io/specification` -
-  full field table, naming limits, progressive-disclosure budgets, file-reference rules,
-  and the `skills-ref` validator.
+- The `references/skills-specification.md` now condenses the canonical
+  `agentskills.io/specification` - full field table, naming limits, progressive-disclosure budgets,
+  file-reference rules, and the `skills-ref` validator.
 - New template sets `spec`, `plugin`, and `marketplace` render the minimal package and the
   `.claude-plugin/` manifests.
-- `scripts/validate-skill.py` gains `--profile astra|spec` - the spec profile enforces only the
+- The `scripts/validate-skill.py` gains `--profile astra|spec` - the spec profile enforces only the
   portable specification surface.
 
 ### Changed
@@ -677,7 +722,7 @@
 
 ### Fixed
 
-- `CHANGELOG.md` anchors the `## [0.1.0]` release heading:
+- The `CHANGELOG.md` anchors the `## [0.1.0]` release heading:
   the initial package change set shipped under `0.1.0` while its entries still sat
   under `## [Unreleased]`.
 

@@ -57,7 +57,7 @@ and an `intake` array.
 - `date` - the current day in `YYYY-MM-DD` format.
 - `time` - the local time in `hh:mm:ss` followed by the timezone offset.
 
-`task` is omitted when no task is classified yet - enable mode has none.
+The `task` is omitted when no task is classified yet - enable mode has none.
 
 A key without a value is omitted - never emitted as an empty string, `null`, or a placeholder
 such as an unread clock, so an unclassified `task` or an unavailable `time` drops out.

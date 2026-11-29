@@ -22,7 +22,7 @@ Classify the operation first, then select the interaction mode once at intake an
 the run, including resume.
 
 - An explicit "fully autonomous", "no questions", or "without asking" wins over a bare "autonomous".
-- `verbose` modifies reporting, never authorization.
+- The `verbose` mode modifies reporting, never authorization.
 - Explicit user instructions and governing project rules outrank detected defaults.
 - A bare activation with no task stays informational standby in every mode - no decision
   surfaces exist to resolve.
@@ -58,7 +58,7 @@ accepting every recommendation and answering the current and remaining questions
 A canceled questionnaire resumes on `repeat` - the last question is re-asked and the task continues.
 A `selection` answer mixing a no-answer entry with content entries warns and re-asks.
 
-## Recommendation Precedence
+## Resolution Precedence
 
 Resolve each surface in this order, and record which tier supplied the answer:
 
@@ -71,22 +71,22 @@ Resolve each surface in this order, and record which tier supplied the answer:
 Never manufacture a recommendation from a missing or failed source, invent domain facts,
 or claim a draft skill is complete when a blocked step is essential to its validity.
 
-## Decision Log
+## Autonomous Recording
 
 Record every resolved or skipped decision in the run-state ledger with:
 
 - `surface` - the parameter id or checkpoint name.
-- `selected` or `skipped` - the value taken, or the skip verdict.
-- `evidence` or `default` - which precedence tier supplied it.
+- The `selected` or `skipped` - the value taken, or the skip verdict.
+- The `evidence` or `default` - which precedence tier supplied it.
 - `reason` - one line.
 - `mode` - the interaction mode in effect.
 - `impact` - what the choice or skip changes downstream.
 
 Report a brief reason inline at each phase and a compact `Decisions:` recap at the end of the run.
 
-## Verbose Reporting
+## Reporting Flags
 
-`verbose` adds, for every decision row: the complete options considered,
+The `verbose` mode adds, for every decision row: the complete options considered,
 the evidence and trade-offs behind the recommendation, why each alternative was not selected,
 and the impact of any skipped step.
 
@@ -119,4 +119,4 @@ rather than emitting an ungrounded "complete" skill.
 If other independent,
 already readable sources exist, continue synthesizing them and label the coverage gap.
 
-`fully autonomous` means zero question surfaces, not unconditional success.
+The `fully autonomous` mode means zero question surfaces, not unconditional success.

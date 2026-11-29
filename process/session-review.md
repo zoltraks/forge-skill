@@ -105,7 +105,7 @@ failed, or was skipped.
 - The session's produced artifacts are not part of the review - the review extracts transferable
   rules, not a report of the work itself.
 
-## Relation To Maintenance Mode
+## Relation To Maintenance
 
 This file is a path inside maintenance mode, not a mode of its own.
 

@@ -21,7 +21,7 @@ source skill's own repository rules always apply, and Forge never commits the re
 | Export    | `astra` member          | `spec` minimal package               |
 | Package   | `spec` or `astra` skill | `plugin` - Claude Code plugin layout |
 
-`layout-profiles.md` in `references/` defines what each profile carries - the migration computes the
+The `layout-profiles.md` file in `references/` defines what each profile carries - the migration computes the
 delta between the source's layout and the target profile's contract.
 
 ## Procedure
