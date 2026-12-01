@@ -41,6 +41,12 @@ SKELETONS = {
         "Purpose", "Modes", "Gather", "Findings", "Approval", "Apply",
         "Validate", "What Does Not Apply", "Relation To Maintenance",
     ],
+    "process/knowledge-transfer.md": [
+        "Purpose", "When This Applies", "Inputs",
+        "Source Capture And Trust Boundary", "Extraction",
+        "Verification And Reconciliation", "Adoption Plan", "Approval",
+        "Apply", "Validate", "Report", "What Does Not Apply",
+    ],
     "process/operation-catalog.md": [
         "Purpose", "When This Applies", "The Catalog", "Response",
         "What Does Not Apply",

@@ -85,6 +85,7 @@ Follow with a compact operations table - one row per family, columns `Operation`
 | Operation | What it covers |
 |-----------|----------------|
 {{operations-table}}
+| knowledge transfer | verified external knowledge adopted into owning rule files |
 
 Close with a line inviting the task request.
 

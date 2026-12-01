@@ -44,18 +44,24 @@ never commits, stashes, or discards skill changes.
 
 ## Shared Procedures
 
-Five procedure filenames are shared across every member's `process/` directory:
+Twelve procedure filenames are shared across every member's `process/` directory:
 
-| File                            | Role                                                     |
-|---------------------------------|----------------------------------------------------------|
-| `process/skill-activation.md`   | Bare-activation standby procedure                        |
-| `process/json-exchange.md`      | JSON parameter exchange format                           |
-| `process/operation-timing.md`   | Elapsed-time report for named request modes              |
-| `process/session-review.md`     | Member session review the collection delegates to        |
-| `process/operation-catalog.md` | Full operations table for "list all operations" requests |
+| File                            | Role                                                      |
+|---------------------------------|-----------------------------------------------------------|
+| `process/skill-activation.md`   | Bare-activation standby procedure                         |
+| `process/json-exchange.md`      | JSON parameter exchange format                            |
+| `process/operation-timing.md`   | Elapsed-time report, armed by default                     |
+| `process/session-review.md`     | Member session review the collection delegates to         |
+| `process/knowledge-transfer.md` | External-source knowledge extraction and adoption         |
+| `process/operation-catalog.md`  | Full operations table for "list all operations" requests  |
+| `process/decision-modes.md`     | Interaction-mode matrix for gates and decision points     |
+| `process/parallel-execution.md` | Delegated read-only scout model for large work surfaces   |
+| `process/skill-housekeeping.md` | Self-repository upkeep routine                            |
+| `process/self-healing.md`       | Member self-repair loop: evaluate, patch, replay, promote |
+| `process/skill-development.md`  | Standby-for-specification development mode                |
+| `process/skill-update.md`       | Once-per-session upstream check and fast-forward update   |
 
-A member may carry additional procedures beside them - the shared filenames exist so the
-collection and cross-member maintenance can locate the common surface by name.
+A member may carry additional procedures beside them - the shared filenames exist so the collection and cross-member maintenance can locate the common surface by name.
 
 ## Review Modes
 

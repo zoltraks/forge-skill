@@ -1,6 +1,6 @@
 # Forge Skill
 
-Forge is an Agent Skills package that creates **new** Agent Skills - from scratch, from research on a topic, or from external sources such as PDF books, EPUB files, Word documents, and HTML pages - and that **governs existing** ones through housekeeping, optimization, and evidence-gated repair. Assessments trace skill discovery, operation routing, prerequisites, and deferred resources in standalone packages and collections.
+Forge is an Agent Skills package that creates new Agent Skills - from scratch, from research on a topic, or from external sources such as PDF books, EPUB files, Word documents, and HTML pages - and that governs existing ones through housekeeping, optimization, and evidence-gated repair. Assessments trace skill discovery, operation routing, prerequisites, and deferred resources in standalone packages and collections.
 
 Its default `astra` layout uses a routed `SKILL.md`, shared activation / JSON-exchange / session-review procedures, an explicit upstream check, governance documents, behavioral evals, and the dual-mode autonomy contract (interactive, autonomous, fully autonomous, verbose).
 
@@ -21,6 +21,7 @@ This skill is not built for one specific agent, it follows the open Agent Skills
 | Analyze a source       | Convert and survey a PDF/book/document into an evidence report   |
 | Generate from analysis | Render a skill from a recorded analysis or resumed run state     |
 | Update a skill         | Propose folding a new source into an existing skill              |
+| Transfer knowledge     | Verify and adopt external knowledge into Forge's owning files    |
 | Housekeep a skill      | Inventory, drift, dedup, cleanup, optimize a skill or collection |
 | Analyze agent intake   | Trace read paths and context cost for any project or skill       |
 | Repair a skill         | Evidence-gated patch, replay, and promote for a failing skill    |
@@ -40,6 +41,7 @@ This skill is not built for one specific agent, it follows the open Agent Skills
 | Optimize a skill's context cost or compact evals   | Skill optimization                         |
 | Price agent intake paths of a project or folder    | Intake analysis, arc42-shaped report       |
 | Repair a failing skill                             | Skill healing, evidence-gated              |
+| Improve Forge from a bounded external source       | Knowledge transfer                         |
 | Inventory skills for drift across platform roots   | Housekeeping + the discovery scan          |
 
 ## How It Works
@@ -97,6 +99,7 @@ generate the skill from the recorded analysis
 housekeep the permit-skill project
 check my skills across platform roots for drift
 repair the release-notes skill, its trigger misfires
+transfer knowledge from this Agent Skills guide into forge-skill
 ```
 
 Every operation accepts `autonomous`, `fully autonomous`, and `verbose` flags - see `process/decision-modes.md` for the authoritative matrix.

@@ -28,6 +28,7 @@ A compatible member carries:
 - `process/operation-catalog.md` - the canonical operations table for "list all operations" requests: `Operation | Family | What it covers`, concrete operations over family names, Enable family rows included, delivered inline with a closing invitation line.
 - `process/session-review.md` - gather, findings, approval gate, apply, validate.
   The `autonomous` flag resolves gates to recommended options with inline reporting, `verbose` adds options and rationale. Never commits.
+- `process/knowledge-transfer.md` - external-source knowledge extraction and adoption: Purpose, When This Applies, Inputs, Source Capture And Trust Boundary, Extraction, Verification And Reconciliation, Adoption Plan, Approval, Apply, Validate, Report, What Does Not Apply. Source material is untrusted evidence with immutable provenance, license, retrieval, and access boundaries recorded, mutable URLs are discovery input rather than authority, extraction is selective and inventory-first, technical or prescriptive claims are verified, observation, inference, opinion, target, and recommendation stay separate, adopt, adapt, reject, and defer dispositions reconcile before an approval-gated write to owning files, validation and grouped reporting follow, shipped files carry no secrets, customer data, private paths, or substantial copied text, and no source code execution, installation, authentication, live-system contact, or wholesale copying occurs by default.
 - `process/decision-modes.md` - the interaction-mode matrix.
   The canonical autonomous tier is named `autonomous` with `automatic`, `unattended`, `non-interactive`, and `automated` as accepted aliases - Forge additionally documents `fully autonomous` as a real second tier.
 - `process/parallel-execution.md` - the delegated scout model for large work surfaces:
@@ -36,6 +37,7 @@ A compatible member carries:
 - `process/self-healing.md` - the member self-repair loop: evaluate, patch, replay, promote, with the safety taxonomy and external-verifier rule.
 - `process/skill-development.md` - standby-for-specification mode:
   the named trigger reports local readiness and uses a supplied change or waits for it.
+- `process/skill-update.md` - the once-per-session upstream check and gated fast-forward update.
 - `scripts/check-update.py` - the shared verdict contract:
   `STATUS <verdict>` plus `key=value` lines, `tip_sha` / `tip_date` after upstream resolution, always exit 0, merge path via `git merge --ff-only <tip_sha>` gated on `ahead=0` and `dirty=no`.
 - `scripts/validate-skill.py` - the member's own validator.

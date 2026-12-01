@@ -10,7 +10,7 @@ compatibility: >-
   Remote sources and upstream checks require network access. Conversion may require a local
   converter.
 metadata:
-  version: "0.6.5"
+  version: "0.6.6"
   author: Filip Golewski
 ---
 
@@ -70,6 +70,7 @@ A separately gated action still requires its own approval or is skipped per the 
 | analyze a source for a future skill                                | `process/research-gathering.md` + `process/source-conversion.md`                                       |
 | generate a skill from an existing analysis or run state            | `process/forge-workflow.md` phases 2-4                                                                 |
 | update an existing skill with a new source                         | `process/research-synthesis.md` - proposal only                                                        |
+| transfer or feed knowledge from a named source into this skill     | `process/knowledge-transfer.md`                                                                        |
 | assess skill instructions, routing, prerequisites, or lazy loading | [Assessment](process/project-housekeeping.md), read-only                                               |
 | assess and improve, clean, or reorganize skills or a collection    | [Assessment and repair](process/project-housekeeping.md), per owner                                    |
 | optimize, slim, or reduce a named skill's context cost             | `process/skill-optimization.md`                                                                        |

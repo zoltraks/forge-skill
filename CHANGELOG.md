@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.6.6] - 2026-12-01
+
+### Added
+
+- `process/knowledge-transfer.md` - a standalone member operation for transferring durable external knowledge into Forge through provenance capture, inventory-first selective extraction, authoritative verification, adopt, adapt, reject, or defer reconciliation, approval-gated writes to owning files, validation, and grouped reporting.
+- `templates/knowledge-transfer.template` - the concise generic member procedure propagated to future astra-profile generated skills, with generated routing, catalog, activation, README, eval, validator, registry, and renderer-test coverage.
+- Eval coverage for routing a knowledge-transfer request and for distinguishing it from generating a new skill.
+
+### Changed
+
+- The astra member contract, generated-skill anatomy, skeleton checker, structural validator, collection member-contract template, and generation guidance now include the shared knowledge-transfer surface, and the generated validator template now matches the repository validator's existing skill-update requirement.
+
 ## [0.6.5] - 2026-11-29
 
 ### Added

@@ -67,6 +67,7 @@ approval or is skipped per the mode rules.
 | Request | Route |
 |---------|-------|
 {{operations-table}}
+| transfer or feed knowledge from a named source into this skill            | `process/knowledge-transfer.md`                   |
 | ask for parameters "as JSON" or name a verbose or diagnostic mode         | `process/json-exchange.md`                        |
 | name a timing, context-usage, or informational mode on an operation       | `process/operation-timing.md`                     |
 | check upstream for this skill                                             | Follow `process/skill-update.md`.                 |

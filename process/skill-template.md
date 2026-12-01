@@ -13,28 +13,29 @@ Read the sections the task needs - grep the `## ` heading for `Fill Rules` or `R
 
 ## Astra Profile - The Member Contract
 
-| File / directory               | Required     | Template                     |
-|--------------------------------|--------------|------------------------------|
-| `SKILL.md`                     | yes          | `skill-router`               |
-| `AGENTS.md`                    | yes          | `skill-agents`               |
-| `README.md`                    | yes          | `skill-readme`               |
-| `CHANGELOG.md`                 | yes          | `skill-changelog`            |
-| `LICENSE`                      | yes          | `skill-license`              |
-| `.gitignore`                   | yes          | `skill-gitignore`            |
-| `process/skill-activation.md`  | yes          | `skill-activation`           |
-| `process/json-exchange.md`     | yes          | `exchange-procedure`         |
-| `process/operation-timing.md`  | yes          | `operation-timing`           |
-| `process/operation-catalog.md` | yes          | `operation-catalog`          |
-| `process/session-review.md`    | yes          | `review-procedure`           |
-| `process/decision-modes.md`    | yes          | `decision-modes`             |
-| `process/skill-maintenance.md` | yes          | `skill-maintainer`           |
-| `process/README.md`            | yes          | written by the agent         |
-| `scripts/check-update.py`      | yes          | `skill-updater`              |
-| `scripts/validate-skill.py`    | yes          | `skill-validator`            |
-| `scripts/README.md`            | yes          | written by the agent         |
-| `docs/` (governance set)       | yes          | `skill-docs-index` + 5 files |
-| `evals/evals.json`             | yes          | `skill-evaluation`           |
-| domain directories             | as evidenced | written by the agent         |
+| File / directory                | Required     | Template                     |
+|---------------------------------|--------------|------------------------------|
+| `SKILL.md`                      | yes          | `skill-router`               |
+| `AGENTS.md`                     | yes          | `skill-agents`               |
+| `README.md`                     | yes          | `skill-readme`               |
+| `CHANGELOG.md`                  | yes          | `skill-changelog`            |
+| `LICENSE`                       | yes          | `skill-license`              |
+| `.gitignore`                    | yes          | `skill-gitignore`            |
+| `process/skill-activation.md`   | yes          | `skill-activation`           |
+| `process/json-exchange.md`      | yes          | `exchange-procedure`         |
+| `process/operation-timing.md`   | yes          | `operation-timing`           |
+| `process/operation-catalog.md`  | yes          | `operation-catalog`          |
+| `process/session-review.md`     | yes          | `review-procedure`           |
+| `process/knowledge-transfer.md` | yes          | `knowledge-transfer`         |
+| `process/decision-modes.md`     | yes          | `decision-modes`             |
+| `process/skill-maintenance.md`  | yes          | `skill-maintainer`           |
+| `process/README.md`             | yes          | written by the agent         |
+| `scripts/check-update.py`       | yes          | `skill-updater`              |
+| `scripts/validate-skill.py`     | yes          | `skill-validator`            |
+| `scripts/README.md`             | yes          | written by the agent         |
+| `docs/` (governance set)        | yes          | `skill-docs-index` + 5 files |
+| `evals/evals.json`              | yes          | `skill-evaluation`           |
+| domain directories              | as evidenced | written by the agent         |
 
 ## Spec Profile - The Minimal Contract
 
@@ -82,6 +83,7 @@ The run resolves one of two membership models at intake and records it in the ru
   A collection context aliases them to the collection values, while the `collection-*` keys carry the real text the index templates consume.
 - Frontmatter follows `references/skills-specification.md`: `name` matches the directory slug, `description` states purpose and triggers within limits, `metadata.version` starts at `0.1.0` where the profile carries one.
 - Every `astra` skill ships both autonomy modes in its router and `process/decision-modes.md`, even when its own procedures ask nothing - the modes are documented no-ops with identical safety semantics.
+- An `astra` render treats knowledge transfer as a fixed shared operation: the generated router and operations catalog carry the `process/knowledge-transfer.md` route, the generated README and activation surfaces summarize it, and the agent-written `process/README.md` indexes the file. The domain `operations-table` value does not duplicate that fixed row.
 - Router instructions follow `references/instruction-patterns.md`: procedures over declarations, calibrated prescriptiveness, defaults over menus.
 - Author metadata comes from the target's convention or an explicit value - never guessed or hardcoded from Forge's own author.
 - Generated prose follows the shipped style contract: one sentence per paragraph, unwrapped logical lines, tables aligned by source width.
@@ -93,17 +95,17 @@ Phase 2 fills the matrix for the resolved profile before generation - every row 
 
 ### Astra
 
-| Check             | Requirement                                                         |
-|-------------------|---------------------------------------------------------------------|
-| Router            | `SKILL.md` routes, frontmatter complete, under 500 lines            |
-| Shared procedures | activation, JSON exchange, session review, operation timing present |
-| Decision modes    | both autonomy modes plus verbose documented                         |
-| Update check      | `check-update.py` present with shared verdict semantics             |
-| Registration      | indexed in its directory `README.md`, routed ones in the router     |
-| Evals             | `evals/evals.json` valid, `skill_name` matches                      |
-| Naming            | two-word kebab-case rule files, `verb-object.py` tools              |
-| Governance        | full `docs/` set present                                            |
-| Independence      | self-contained - no sibling paths, no Forge paths                   |
+| Check             | Requirement                                                                             |
+|-------------------|-----------------------------------------------------------------------------------------|
+| Router            | `SKILL.md` routes, frontmatter complete, under 500 lines                                |
+| Shared procedures | activation, JSON exchange, session review, operation timing, knowledge transfer present |
+| Decision modes    | both autonomy modes plus verbose documented                                             |
+| Update check      | `check-update.py` present with shared verdict semantics                                 |
+| Registration      | indexed in its directory `README.md`, routed ones in the router                         |
+| Evals             | `evals/evals.json` valid, `skill_name` matches                                          |
+| Naming            | two-word kebab-case rule files, `verb-object.py` tools                                  |
+| Governance        | full `docs/` set present                                                                |
+| Independence      | self-contained - no sibling paths, no Forge paths                                       |
 
 ### Spec
 

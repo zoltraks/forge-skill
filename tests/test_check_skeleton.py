@@ -45,6 +45,20 @@ class CheckSkeletonTests(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
             self.assertIn("file=process/skill-housekeeping.md ok", result.stdout)
 
+    def test_knowledge_transfer_skeleton_passes(self) -> None:
+        with tempfile.TemporaryDirectory() as scratch:
+            skill = make_skill(Path(scratch))
+            (skill / "process" / "knowledge-transfer.md").write_text(
+                "# Knowledge Transfer\n\n"
+                "## Purpose\n\nx\n\n## When This Applies\n\nx\n\n"
+                "## Inputs\n\nx\n\n## Source Capture And Trust Boundary\n\nx\n\n"
+                "## Extraction\n\nx\n\n## Verification And Reconciliation\n\nx\n\n"
+                "## Adoption Plan\n\nx\n\n## Approval\n\nx\n\n## Apply\n\nx\n\n"
+                "## Validate\n\nx\n\n## Report\n\nx\n\n## What Does Not Apply\n\nx\n",
+                encoding="utf-8")
+            result = run_check(str(skill))
+            self.assertIn("file=process/knowledge-transfer.md ok", result.stdout)
+
     def test_absent_file_reported(self) -> None:
         with tempfile.TemporaryDirectory() as scratch:
             skill = make_skill(Path(scratch))

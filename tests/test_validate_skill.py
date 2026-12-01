@@ -37,8 +37,8 @@ def make_skill(root: Path, name: str = "sample-skill", **overrides: str) -> Path
     for directory in ("process", "scripts", "docs", "evals"):
         (skill / directory).mkdir()
     for proc in ("skill-activation", "json-exchange", "operation-timing",
-                 "operation-catalog", "session-review", "decision-modes",
-                 "skill-update"):
+                 "operation-catalog", "session-review", "knowledge-transfer",
+                 "decision-modes", "skill-update"):
         content = "# Procedure\n\nautonomous fully autonomous verbose\n"
         (skill / "process" / f"{proc}.md").write_text(content, encoding="utf-8")
     for doc in ("STYLE", "VERSIONING", "MAINTENANCE", "CONTRIBUTING", "SECURITY",
@@ -120,6 +120,14 @@ class ValidateSkillTests(unittest.TestCase):
             result = run_validator(skill)
             self.assertEqual(result.returncode, 1)
             self.assertIn("json-exchange", result.stdout)
+
+    def test_missing_knowledge_transfer_fails(self) -> None:
+        with tempfile.TemporaryDirectory() as scratch:
+            skill = make_skill(Path(scratch))
+            (skill / "process" / "knowledge-transfer.md").unlink()
+            result = run_validator(skill)
+            self.assertEqual(result.returncode, 1)
+            self.assertIn("knowledge-transfer", result.stdout)
 
     def test_missing_governance_doc_fails(self) -> None:
         with tempfile.TemporaryDirectory() as scratch:

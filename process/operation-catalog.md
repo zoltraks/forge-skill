@@ -49,6 +49,7 @@ Answer with the operations table below, reproduced inline and re-aligned to sour
 | enablement         | Enable   | bare-activation standby with version and operations table         |
 | self-update check  | Enable   | upstream check on working modes or explicit request               |
 | operations catalog | Enable   | this table                                                        |
+| knowledge transfer | Maintain | verified external-source knowledge adopted into Forge's rules     |
 | skill maintenance  | Maintain | changes and session reviews of this skill repository              |
 
 ## Response

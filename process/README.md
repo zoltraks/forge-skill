@@ -23,6 +23,7 @@ Load a procedure only when the task reaches it - progressive disclosure stays la
 | `research-gathering.md`   | Phase 1 intake - brief, inventory, plan, extraction             |
 | `research-synthesis.md`   | Phase 1 output - distillation into the rule map                 |
 | `source-conversion.md`    | A source needs binary/markup conversion                         |
+| `knowledge-transfer.md`   | External-source knowledge extraction and adoption into Forge    |
 | `skill-template.md`       | Phase 2-3 - what a generated skill must contain                 |
 | `layout-migration.md`     | Converting an existing skill between layout profiles            |
 | `project-housekeeping.md` | Assess or improve a skill or collection, including lazy loading |

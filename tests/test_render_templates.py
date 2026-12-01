@@ -93,6 +93,7 @@ class RenderTemplatesTests(unittest.TestCase):
             self.assertIn("STAGED", result.stdout)
             self.assertTrue((staging / "SKILL.md").is_file())
             self.assertTrue((staging / "process" / "decision-modes.md").is_file())
+            self.assertTrue((staging / "process" / "knowledge-transfer.md").is_file())
             self.assertFalse(target.exists(), "staging must not write the target")
 
     def test_render_writes_target_with_flag(self) -> None:
@@ -212,6 +213,32 @@ class RenderTemplatesTests(unittest.TestCase):
             for line in validator.stdout.splitlines():
                 self.assertNotIn("unresolved template placeholder", line)
                 self.assertNotIn("frontmatter", line)
+
+    def test_knowledge_transfer_template_propagates(self) -> None:
+        with tempfile.TemporaryDirectory() as scratch:
+            scratch_dir = Path(scratch)
+            context = self.write_context(scratch_dir)
+            target = scratch_dir / "sample-skill"
+            result = run_script(
+                "--context", str(context), "--target", str(target), "--write",
+            )
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            procedure = (target / "process" / "knowledge-transfer.md").read_text(
+                encoding="utf-8")
+            for heading in (
+                "Purpose", "When This Applies", "Inputs",
+                "Source Capture And Trust Boundary", "Extraction",
+                "Verification And Reconciliation", "Adoption Plan", "Approval",
+                "Apply", "Validate", "Report", "What Does Not Apply",
+            ):
+                self.assertIn(f"## {heading}", procedure)
+            router = (target / "SKILL.md").read_text(encoding="utf-8")
+            self.assertIn("process/knowledge-transfer.md", router)
+            catalog = (target / "process" / "operation-catalog.md").read_text(
+                encoding="utf-8")
+            self.assertIn("knowledge transfer", catalog)
+            evals = (target / "evals" / "evals.json").read_text(encoding="utf-8")
+            self.assertIn("process/knowledge-transfer.md", evals)
 
     def test_collection_set_renders(self) -> None:
         with tempfile.TemporaryDirectory() as scratch:
