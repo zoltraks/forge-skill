@@ -126,14 +126,17 @@ Write the response in the language of the request.
   to guess the task.
 - No rule files load beyond the router and this file - progressive disclosure stays
   lazy, the next request selects its own rule set.
-- A diagnostic or verbose flag adds `process/json-exchange.md` to the
-  loaded set and nothing else - no scan of the target runs and no operation-mode
-  files load, and no parameter document emits while no question surface is
-  pending.
-- A timing, context-usage, or informational flag adds `process/operation-timing.md` to
-  the loaded set when the skill ships it, and nothing otherwise - the standby reply emits no timing line.
+- A `json` or diagnostic flag, or an explicit JSON request, adds
+  `process/json-exchange.md` to the loaded set - no scan of the target runs and no
+  operation-mode files load, and no parameter document emits while no question
+  surface is pending. A verbose flag alone never loads it.
+- A timing, verbose, diagnostic, or informational flag adds
+  `process/operation-timing.md` to the loaded set when the skill ships it, and nothing
+  otherwise - the standby reply emits no timing line.
+- A context-usage, verbose, or diagnostic flag adds `process/context-usage.md` to the
+  loaded set when the skill ships it.
 - A target-scoped activation leaves the `operation-selection` surface pending, so a
-  diagnostic or verbose flag emits its parameter document for it.
+  `json` or diagnostic flag emits its parameter document for it.
 - No file is written. A proposed change waits for a request that names the operation
   and confirms it.
 

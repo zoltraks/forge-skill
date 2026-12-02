@@ -4,7 +4,7 @@
 
 > **Scope:** Emit and consume machine-readable parameter documents in place of, or alongside, the question surfaces of the generation and maintenance workflows.
 
-> **Key items:** emission trigger, diagnostic output, emitted document, parameter catalog, returned document, authority
+> **Key items:** emission trigger, JSON mode output, emitted document, parameter catalog, returned document, authority
 
 This file defines how Forge exposes its intake questions as JSON and how it consumes JSON answers.
 
@@ -19,13 +19,17 @@ the document contains only the questions that are actually pending in this sessi
 
 Emit the document where the request directs - inline in the response by default, inside a fenced `json` block.
 
-## Diagnostic Output
+## JSON Mode Output
 
-When the request names a debugging mode, a diagnostic mode, or asks for detailed or verbose information, emit the parameter document for information purposes only.
+When the request names `json` mode - "json", "JSON mode", "work in json mode", or an equivalent - or `diagnostic` mode, also `debugging`, emit the parameter document alongside the question prompts.
+Diagnostic mode is `verbose` plus this document.
 
-The timing, context-usage, and informational modes never trigger this emission - they arm only the closing report in `process/operation-timing.md`.
+JSON and diagnostic modes, and an explicit request for the questions in JSON per When To Emit, are the only triggers of the document.
+The `verbose`, `timing`, `context usage`, and `informational` modes never trigger this emission.
+They arm only their own reporting surfaces and the closing reports in `process/context-usage.md` and `process/operation-timing.md`.
 
-The document covers only surfaces that are actually pending - diagnostics expose the intake state and never create a question.
+The document covers only surfaces that are actually pending.
+It exposes the intake state and never creates a question.
 
 When no surface is pending, nothing emits - no parameter document, no pending-decisions note, and no question prompts.
 
@@ -140,7 +144,7 @@ Answers arriving as prompt selections or natural-language responses are equivale
 
 A returned document that resolves every pending surface is applied without re-asking.
 
-Validation failures - an `answer` letter outside `menu`, a `selection` carrying no entry, a `selection` mixing a no-answer entry (`None` or the cancel entry) with content entries, a `choice` answer that ignores `Cancel` - re-emit the document in diagnostic mode with the failure named, then continue the question flow.
+Validation failures - an `answer` letter outside `menu`, a `selection` carrying no entry, a `selection` mixing a no-answer entry (`None` or the cancel entry) with content entries, a `choice` answer that ignores `Cancel` - re-emit the document with the failure named, then continue the question flow.
 
 ## Autonomous Surfaces
 

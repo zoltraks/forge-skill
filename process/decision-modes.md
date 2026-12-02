@@ -75,6 +75,10 @@ The `verbose` mode adds, for every decision row: the complete options considered
 
 It never adds a question, changes a selected answer, or changes permissions.
 
+It never emits the JSON parameter document, which belongs to `json` and `diagnostic` mode per `process/json-exchange.md`.
+The `diagnostic` mode is `verbose` plus that document.
+The context line and context summary table these modes print follow `process/context-usage.md`.
+
 ## Permission Boundary
 
 No mode grants permission to access the network, install tools, use credentials, overwrite existing data, delete files, publish, or commit.

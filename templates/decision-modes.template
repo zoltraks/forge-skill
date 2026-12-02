@@ -19,9 +19,10 @@ the run.
   `fully autonomous` wording selects the autonomous mode. {{skill-title}} keeps a single
   no-questions tier - `fully autonomous` resolves to the same `autonomous`
   mode, no stronger mode exists.
-- `verbose`, `informational`, `diagnostic`, and `timing` are reporting flags
+- `verbose`, `informational`, `diagnostic`, `json`, and `timing` are reporting flags
   that change what the operation emits, never what it decides or is permitted
-  to do, per `process/json-exchange.md` and `process/operation-timing.md`.
+  to do, per `process/json-exchange.md`, `process/operation-timing.md`, and
+  `process/context-usage.md`.
 
 ## The Matrix
 
@@ -53,10 +54,13 @@ that suppresses reporting or skips a gate it cannot resolve.
 `verbose` modifies reporting only and never widens authorization - it composes
 with the resolved mode, including interactive.
 
-`informational` adds nothing beyond the timing paragraph, and `diagnostic` emits
-the parameter document of `process/json-exchange.md` for information only.
-`timing` and `context usage` add the operations table of `process/operation-timing.md`
-and never load `process/json-exchange.md`.
+`informational` adds nothing beyond the timing paragraph.
+`json` emits the parameter document of `process/json-exchange.md` alongside the
+questions, and `diagnostic` is `verbose` plus that document.
+`timing` and `verbose` add the operations table of
+`process/operation-timing.md` and never load `process/json-exchange.md`.
+`context usage`, `verbose`, and `diagnostic` add the context line and context summary
+table of `process/context-usage.md`.
 
 ## Permission Boundary
 

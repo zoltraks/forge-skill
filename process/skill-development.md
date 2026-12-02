@@ -18,9 +18,11 @@ A bare `work on forge-skill` names no operation and stays the plain standby of `
 
 ## Procedure
 
-1. Run the update check per `process/skill-update.md` - development mode is a named trigger - then use the resulting checkout.
-2. Report readiness - repository state, version, and any uncommitted in-flight work the tree carries.
-3. Proceed with a supplied change or wait for the specification.
+1. Sample the host clock before any other step and keep the start time for the closing timing line.
+2. Run the update check per `process/skill-update.md` - development mode is a named trigger - then use the resulting checkout.
+3. Report readiness - repository state, version, and any uncommitted in-flight work the tree carries.
+   Close the report with the context report of `process/context-usage.md` - the context line and the context summary table - then a separate paragraph `Development startup operation took <m:ss>`, measured from the step 1 sample.
+4. Proceed with a supplied change or wait for the specification.
 
 ## The Specification
 
@@ -37,6 +39,7 @@ improvements the work surfaces are applied to this repository's files through th
 A development request may also name `training` - "work on forge-skill development and training".
 The flag arms training mode for the described work:
 adjustments the operations surface are applied on the fly to this repository's files through the member's own maintenance path, so the skill performs better, quicker, and with less context - the flag alone never routes to the session-history gather.
+On the fly means in place: the adjustment lands in the skill's own instruction documents - entry file, procedure, rule, or script - at the moment the need surfaces, in the same change set as the work, never deferred to a later review.
 
 ## What Does Not Apply
 
@@ -44,4 +47,6 @@ adjustments the operations surface are applied on the fly to this repository's f
 - Session review stays a separate operation - development mode delivers a described change, while "improve forge-skill" gathers lessons.
 - An `improvement` flag on the request arms the working mode above - it never triggers the session-review gather on its own.
 - A `training` flag on the request arms the working mode above - it never triggers the session-review gather on its own.
-- Timing follows `process/operation-timing.md` - the local readiness check is the operation the readiness report's closing line times.
+- Development startup loads `process/context-usage.md` for the context report and `process/operation-timing.md` for the timing line, and never loads `process/json-exchange.md` unless `json` or `diagnostic` mode is named.
+- Timing follows `process/operation-timing.md` - the readiness report times the local development startup, and every later development response samples the clock when it starts and closes with the context report and its own `<description> operation took <m:ss>` paragraph, including a response that ends on a pending question.
+  A development response that never sampled its start reports that the timing was not measured, never an estimate.

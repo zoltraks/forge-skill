@@ -29,13 +29,17 @@ SKELETONS = {
         "What Does Not Apply", "Relation To The Modes",
     ],
     "process/json-exchange.md": [
-        "Purpose", "When To Emit", "Diagnostic Output", "Emitted Document",
+        "Purpose", "When To Emit", "JSON Mode Output", "Emitted Document",
         "Parameter Catalog", "Returned Document", "Autonomous Surfaces",
         "Authority", "What Does Not Apply",
     ],
     "process/operation-timing.md": [
         "Purpose", "Trigger", "Timing", "Report", "Performance Analysis",
         "Progress Heartbeat", "Agent Identity", "Coverage",
+    ],
+    "process/context-usage.md": [
+        "Purpose", "Trigger", "Context Line", "Context Summary Table",
+        "Counters", "Placement", "What Does Not Apply",
     ],
     "process/session-review.md": [
         "Purpose", "Modes", "Gather", "Findings", "Approval", "Apply",

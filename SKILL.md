@@ -10,7 +10,7 @@ compatibility: >-
   Remote sources and upstream checks require network access. Conversion may require a local
   converter.
 metadata:
-  version: "0.6.7"
+  version: "0.6.8"
   author: Filip Golewski
 ---
 
@@ -30,18 +30,19 @@ You keep mechanical work in scripts and judgment in the rule corpus.
 
 ## Task Entry
 
-| Request                        | First step                                                                                                        |
-|--------------------------------|-------------------------------------------------------------------------------------------------------------------|
-| Bare activation                | Follow [activation](process/skill-activation.md) and wait for a task.                                             |
-| List capabilities              | Read the [operations catalog](process/operation-catalog.md).                                                      |
-| Perform a task                 | Choose the operation under [Operations](#operations).                                                             |
-| Develop this skill             | Follow [development](process/skill-development.md) and the [repository instructions](AGENTS.md).                  |
-| Improvement mode               | Apply lessons from the work through this skill's maintenance rules.                                               |
-| Training mode                  | Apply on-the-fly adjustments through this skill's maintenance rules.                                              |
-| Review a session               | Follow [session review](process/session-review.md).                                                               |
-| Timing or context usage        | Follow [timing](process/operation-timing.md) alone - no JSON exchange.                                            |
-| Verbose or diagnostic          | Follow [timing](process/operation-timing.md) and [JSON exchange](process/json-exchange.md) for pending questions. |
-| Working mode or update request | Run the [update check](process/skill-update.md) once per session.                                                 |
+| Request                        | First step                                                                                                                                                                       |
+|--------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Bare activation                | Follow [activation](process/skill-activation.md) and wait for a task.                                                                                                            |
+| List capabilities              | Read the [operations catalog](process/operation-catalog.md).                                                                                                                     |
+| Perform a task                 | Choose the operation under [Operations](#operations).                                                                                                                            |
+| Develop this skill             | Follow [development](process/skill-development.md) and the [repository instructions](AGENTS.md).                                                                                 |
+| Improvement mode               | Apply lessons from the work through this skill's maintenance rules.                                                                                                              |
+| Training mode                  | Apply adjustments in place, in this skill's instruction documents, as the need surfaces - never deferred to a later review.                                                      |
+| Review a session               | Follow [session review](process/session-review.md).                                                                                                                              |
+| Timing or verbose              | Follow [timing](process/operation-timing.md), plus [context usage](process/context-usage.md) for verbose - no JSON exchange.                                                     |
+| Context usage or its summary   | Follow [context usage](process/context-usage.md) - no JSON exchange.                                                                                                             |
+| JSON or diagnostic             | Follow [JSON exchange](process/json-exchange.md) for pending questions, plus [timing](process/operation-timing.md) and [context usage](process/context-usage.md) for diagnostic. |
+| Working mode or update request | Run the [update check](process/skill-update.md) once per session.                                                                                                                |
 
 Resolve the operation and target first.
 Read the selected procedure and its required resources as each phase begins.
@@ -81,10 +82,11 @@ A separately gated action still requires its own approval or is skipped per the 
 | repair, heal, fix, or improve a named external skill               | `process/skill-healing.md`                                                                             |
 | check a skill against the generation contract                      | `scripts/validate-skill.py` with the resolved layout profile                                           |
 | audit or repair a skill's question-surface contract                | `process/project-housekeeping.md` or `process/skill-healing.md` + `references/interaction-contract.md` |
-| ask for parameters "as JSON" or a verbose or diagnostic mode       | `process/json-exchange.md`                                                                             |
+| ask for parameters "as JSON" or name a `json` or diagnostic mode   | `process/json-exchange.md`                                                                             |
 | check upstream for this skill                                      | Follow `process/skill-update.md`.                                                                      |
 | list all operations or show all capabilities                       | `process/operation-catalog.md`                                                                         |
-| name a timing, context-usage, or informational mode                | `process/operation-timing.md`                                                                          |
+| name a timing, verbose, or informational mode                      | `process/operation-timing.md`                                                                          |
+| name a context-usage mode or ask for the context usage summary     | `process/context-usage.md`                                                                             |
 | inspect or re-render generation templates                          | `templates/` + `process/skill-template.md`                                                             |
 | convert a local source file                                        | `process/source-conversion.md` + `scripts/convert-source.py`                                           |
 | change, extend, fix, or review this skill repository               | `process/skill-maintenance.md`                                                                         |

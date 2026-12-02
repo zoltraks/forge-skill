@@ -34,6 +34,7 @@ never logic - the renderer is a substitution engine.
 | `skill-activation.template`   | `process/skill-activation.md`   |
 | `exchange-procedure.template` | `process/json-exchange.md`      |
 | `operation-timing.template`   | `process/operation-timing.md`   |
+| `context-usage.template`      | `process/context-usage.md`      |
 | `operation-catalog.template`  | `process/operation-catalog.md`  |
 | `review-procedure.template`   | `process/session-review.md`     |
 | `knowledge-transfer.template` | `process/knowledge-transfer.md` |

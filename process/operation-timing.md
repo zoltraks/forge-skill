@@ -2,25 +2,27 @@
 
 ## Purpose
 
-> **Scope:** Elapsed-time and context reporting for operations, armed by default on every operation the skill answers.
+> **Scope:** Elapsed-time reporting for operations, armed by default on every operation the skill answers.
 
 > **Key items:** default arming, reporting modes, closing report, breakdown, heartbeat, identity
 
-This file defines how Forge closes an operation with its time and context report.
+This file defines how Forge closes an operation with its time report.
+Context reporting - the context line and the context summary table - lives in `process/context-usage.md` and prints before this report.
 
 ## Trigger
 
 Timing is armed by default on every operation the skill answers - local activation and task execution alike. Naming `no timing`, `without timing`, or an equivalent opt-out disarms it for that request only.
 
-| Mode            | Adds to the closing report                                        |
-|-----------------|-------------------------------------------------------------------|
-| `timing`        | Operations table                                                  |
-| `context usage` | Context line, then the operations table                           |
-| `verbose`       | Operations table, and the parameter document for pending surfaces |
-| `diagnostic`    | Same as `verbose`                                                 |
-| `informational` | Nothing beyond the timing sentence                                |
+| Mode            | Adds to the closing report                                          |
+|-----------------|---------------------------------------------------------------------|
+| `timing`        | Operations table                                                    |
+| `verbose`       | Operations table, full option lists and rationale                   |
+| `diagnostic`    | Same as `verbose`, plus the parameter document for pending surfaces |
+| `informational` | Nothing beyond the timing sentence                                  |
 
-The `timing` mode and `context usage` never load `process/json-exchange.md` - only `verbose`, `diagnostic`, or an explicit JSON request emit the parameter document, which that file owns.
+The `context usage` mode, and the context elements that `verbose`, `diagnostic`, and development mode add, follow `process/context-usage.md`.
+
+The `timing`, `context usage`, and `verbose` modes never load `process/json-exchange.md` - only `json` or `diagnostic` mode or an explicit JSON request emit the parameter document, which that file owns.
 
 A mode named on a request without a task stays armed for the session and closes every later operation. A mode named on a task request applies to that request only.
 Modes are named in the request text, never resolved from environment variables.
@@ -31,21 +33,17 @@ The agent notes the system clock before starting the operation's work.
 
 ## Report
 
-The closing elements print in this order, each a separate block divided by exactly one blank line:
+The timing elements print in this order, after any context elements of `process/context-usage.md`, each a separate block divided by exactly one blank line:
 
-1. Context line - `context usage` only: `Context in use: <n>k tokens`, with the window share when the window size is known.
-2. Breakdown table - operations past three minutes only, per Performance Analysis.
-3. Operations table - `timing`, `context usage`, `verbose`, and `diagnostic` only, one row per operation the session has run:
+1. Breakdown table - operations past three minutes only, per Performance Analysis.
+2. Operations table - `timing`, `verbose`, and `diagnostic` only, one row per operation the session has run - `context usage` alone prints none, per `process/context-usage.md`:
 
-   | Operation | Time     | Context  |
-   |-----------|----------|----------|
-   | `<name>`  | `<m:ss>` | `+<n>k`  |
+   | Operation | Time     |
+   |-----------|----------|
+   | `<name>`  | `<m:ss>` |
 
-   The `Context` column is what the operation consumed, in tokens or as a window share.
-4. Timing sentence - `<description> operation took <m:ss>`, the last sentence of the response, where `<description>` names the operation the last request asked for.
-
-Counters come from the host - a token counter it reports, or one it records in its own session store or logs. An estimate is marked `~`. A counter the environment does not expose is omitted entirely, never reported as `unknown` or another placeholder.
-Context usage never rides along on a response whose request armed no such mode.
+   Context consumed per operation belongs to the context summary table, never to a column here.
+3. Timing sentence - `<description> operation took <m:ss>`, the last sentence of the response, where `<description>` names the operation the last request asked for.
 
 ## Performance Analysis
 

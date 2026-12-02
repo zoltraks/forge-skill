@@ -44,13 +44,14 @@ never commits, stashes, or discards skill changes.
 
 ## Shared Procedures
 
-Twelve procedure filenames are shared across every member's `process/` directory:
+Thirteen procedure filenames are shared across every member's `process/` directory:
 
 | File                            | Role                                                      |
 |---------------------------------|-----------------------------------------------------------|
 | `process/skill-activation.md`   | Bare-activation standby procedure                         |
 | `process/json-exchange.md`      | JSON parameter exchange format                            |
 | `process/operation-timing.md`   | Elapsed-time report, armed by default                     |
+| `process/context-usage.md`      | Context line and context summary table                    |
 | `process/session-review.md`     | Member session review the collection delegates to         |
 | `process/knowledge-transfer.md` | External-source knowledge extraction and adoption         |
 | `process/operation-catalog.md`  | Full operations table for "list all operations" requests  |
@@ -94,6 +95,13 @@ reporting - and the collection forwards that flag unchanged.
   definitional separator, never a clause join.
 - Findings and shipped examples stay anonymized - no real names, paths, or project
   identifiers supplied with a request.
+- Line endings stay as found. An edit keeps the file's existing line-ending sequence,
+  a new file takes the sequence the neighboring files use in the working tree, and no
+  tool converts line endings without an explicit request.
+  Scripts read and write with `newline=""` so the sequence passes through untouched,
+  and a file-writing tool that saves its own sequence is followed by a restore.
+  `git ls-files --eol` verifies tracked files and a byte count verifies untracked ones
+  before checks run - a shell `grep -c` for carriage returns can report false zeros.
 
 ## Member-Owned Variance
 

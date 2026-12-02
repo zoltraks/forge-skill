@@ -51,7 +51,7 @@ Write the response in the language of the request.
 ## What Does Not Apply
 
 - No operation classification, parameter resolution, or scan of the target runs.
-- Nothing loads beyond the router and this file, except `process/skill-update.md` when its trigger applies, `process/operation-timing.md` for `timing`, `context usage`, or `informational`, and `process/json-exchange.md` for `verbose`, `diagnostic`, or an explicit JSON request.
+- Nothing loads beyond the router and this file, except `process/skill-update.md` when its trigger applies, `process/operation-timing.md` for `timing`, `informational`, `verbose`, or `diagnostic`, `process/context-usage.md` for `context usage`, `verbose`, or `diagnostic`, and `process/json-exchange.md` only for `json` or `diagnostic` mode or an explicit JSON request.
   No README, directory index, sibling procedure, or target file loads for activation.
 - No file is written, and no plan or edit resumes on assumption.
 

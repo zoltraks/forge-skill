@@ -23,10 +23,15 @@ reading.
 
 ## Procedure
 
-1. Use the installed checkout.
-2. Report readiness - repository state, version, and any uncommitted in-flight
+1. Sample the host clock before any other step and keep the start time for the
+   closing timing line.
+2. Use the installed checkout.
+3. Report readiness - repository state, version, and any uncommitted in-flight
    work the tree carries.
-3. Wait for the described change.
+   Close the report with the context report of `process/context-usage.md` - the
+   context line and the context summary table - then a separate paragraph
+   `Development startup operation took <m:ss>`, measured from the step 1 sample.
+4. Wait for the described change.
 
 ## The Specification
 
@@ -36,11 +41,23 @@ procedure, a script, a type file, a registration.
 The target is this repository's own files, edited under `docs/MAINTENANCE.md`
 and `docs/STYLE.md` through `process/skill-maintenance.md`.
 
+A `training` flag on the request applies adjustments the work surfaces on the fly.
+On the fly means in place: the adjustment lands in the skill's own instruction
+documents - entry file, procedure, rule, or script - at the moment the need
+surfaces, in the same change set as the work, never deferred to a later review.
+
 ## What Does Not Apply
 
 - The mode never edits on assumption - standby ends at a described change, not
   before.
 - Session review stays a separate operation - development mode delivers a
   described change, while "improve {{skill-name}}" gathers lessons.
-- Timing follows `process/operation-timing.md` - the local readiness check is the
-  operation the readiness report's closing line times.
+- Development startup loads `process/context-usage.md` for the context report and
+  `process/operation-timing.md` for the timing line, and never loads
+  `process/json-exchange.md` unless `json` or `diagnostic` mode is named.
+- Timing follows `process/operation-timing.md` - the readiness report times the
+  local development startup, and every later development response samples the
+  clock when it starts and closes with the context report and its own
+  `<description> operation took <m:ss>` paragraph.
+  A development response that never sampled its start reports that the timing was
+  not measured, never an estimate.

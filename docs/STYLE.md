@@ -38,5 +38,7 @@ These rules apply to every shipped file in this repository, and they are the con
 
 ## File Encoding
 
-- UTF-8 without BOM, LF line endings.
-- Preserve the existing encoding and line-ending style of a file being edited.
+- UTF-8 without BOM, and an edited file keeps its existing encoding.
+- Line endings stay as found. An edit keeps the file's existing line-ending sequence, a new file takes the sequence the neighboring files use in the working tree, and no tool converts line endings without an explicit request.
+  Scripts read and write with `newline=""` so the sequence passes through untouched, and a file-writing tool that saves its own sequence is followed by a restore.
+  `git ls-files --eol` verifies tracked files and a byte count verifies untracked ones before checks run - a shell `grep -c` for carriage returns can report false zeros.

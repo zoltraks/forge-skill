@@ -31,6 +31,7 @@ SHARED_PROCEDURES = [
     "process/skill-activation.md",
     "process/json-exchange.md",
     "process/operation-timing.md",
+    "process/context-usage.md",
     "process/session-review.md",
     "process/knowledge-transfer.md",
     "process/operation-catalog.md",

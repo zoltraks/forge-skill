@@ -1,5 +1,25 @@
 # Changelog
 
+## [0.6.8] - 2026-12-02
+
+### Added
+
+- `process/context-usage.md` - a dedicated shared procedure owning the context line and the `| Operation | Consumed | In use after |` context summary table for `context usage`, `verbose`, `diagnostic`, and every development-mode response, no operations table for `context usage` alone, session logs with per-message token usage counted as exposed counters, a one-off context usage summary that arms no mode, `~` estimates with their basis, omitted unexposed counters, and placement before the timing elements.
+- `templates/context-usage.template` - the same procedure for generated astra-profile skills, registered in the template map and indexes.
+
+### Changed
+
+- Training mode applies adjustments in place - in the skill's own instruction documents, at the moment the need surfaces, in the same change set - in `SKILL.md`, `process/skill-development.md`, and the router and development templates.
+- `docs/STYLE.md`, `templates/skill-style.template`, and `templates/collection-contract.template` - line endings stay as found, scripts pass the sequence through with `newline=""`, a writer that saves its own sequence is followed by a restore, and `git ls-files --eol` or a byte count verifies the result.
+- `process/json-exchange.md` - the `Diagnostic Output` section becomes `JSON Mode Output`: the parameter document emits only in `json` or `diagnostic` mode or on an explicit JSON request, `diagnostic` is `verbose` plus the document, `verbose` alone never emits it, and validation-failure re-emission no longer names diagnostic mode.
+- `process/operation-timing.md` - timing only: the context line and counters move to `process/context-usage.md`, the operations table drops its `Context` column to `| Operation | Time |`, and `verbose` never loads `process/json-exchange.md`.
+- `process/skill-development.md` - development startup samples the clock first, closes its readiness report with the context line of `process/context-usage.md` and `Development startup operation took <m:ss>`, loads context usage and operation timing without JSON exchange, and a development response that never sampled its start reports the timing as not measured.
+- `SKILL.md`, `process/skill-activation.md`, `process/decision-modes.md`, `process/README.md`, `README.md`, and `references/astra-conventions.md` - routing, lazy-load boundaries, and mode tables follow the split: operation timing for `verbose` and `diagnostic`, JSON exchange only for `json`, `diagnostic`, or an explicit JSON request.
+- `scripts/check-skeleton.py` - the `process/json-exchange.md` skeleton expects `JSON Mode Output`, and `process/context-usage.md` joins the shared skeletons, so a member without it reports the file absent.
+- `scripts/validate-skill.py`, `templates/skill-validator.template`, `templates/collection-contract.template`, `process/skill-template.md`, `references/skill-anatomy.md`, and `templates/README.md` - `process/context-usage.md` is a required shared procedure, and the collection contract names thirteen shared filenames.
+- `templates/exchange-procedure.template`, `operation-timing.template`, `skill-activation.template`, `skill-router.template`, `decision-modes.template`, and `skill-development.template` - generated skills carry the same JSON-mode, timing, and context-usage contract.
+- `evals/evals.json` - verbose emits no parameter document, diagnostic and `json` mode emit it, development startup closes with the context line, `timing` with `context usage` prints the summary table beside the operations table, `context usage` alone prints no operations table, and the operations table carries no `Context` column.
+
 ## [0.6.6] - 2026-12-01
 
 ### Added

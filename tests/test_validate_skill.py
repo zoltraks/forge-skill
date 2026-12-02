@@ -36,7 +36,7 @@ def make_skill(root: Path, name: str = "sample-skill", **overrides: str) -> Path
         (skill / filename).write_text(f"# {filename}\n", encoding="utf-8")
     for directory in ("process", "scripts", "docs", "evals"):
         (skill / directory).mkdir()
-    for proc in ("skill-activation", "json-exchange", "operation-timing",
+    for proc in ("skill-activation", "json-exchange", "operation-timing", "context-usage",
                  "operation-catalog", "session-review", "knowledge-transfer",
                  "decision-modes", "skill-update"):
         content = "# Procedure\n\nautonomous fully autonomous verbose\n"

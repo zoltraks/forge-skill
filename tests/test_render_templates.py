@@ -198,7 +198,7 @@ class RenderTemplatesTests(unittest.TestCase):
             task_entry = router.split("## Task Entry", 1)[1].split("\n## ", 1)[0]
             for procedure in (
                 "skill-activation", "operation-catalog", "skill-development",
-                "session-review", "operation-timing", "json-exchange",
+                "session-review", "operation-timing", "json-exchange", "context-usage",
             ):
                 self.assertIn(f"(process/{procedure}.md)", task_entry)
             self.assertIn("required resources as each phase begins", task_entry)

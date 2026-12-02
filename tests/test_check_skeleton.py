@@ -59,6 +59,24 @@ class CheckSkeletonTests(unittest.TestCase):
             result = run_check(str(skill))
             self.assertIn("file=process/knowledge-transfer.md ok", result.stdout)
 
+    def test_context_usage_skeleton_passes(self) -> None:
+        with tempfile.TemporaryDirectory() as scratch:
+            skill = make_skill(Path(scratch))
+            (skill / "process" / "context-usage.md").write_text(
+                "# Context Usage\n\n"
+                "## Purpose\n\nx\n\n## Trigger\n\nx\n\n## Context Line\n\nx\n\n"
+                "## Context Summary Table\n\nx\n\n## Counters\n\nx\n\n"
+                "## Placement\n\nx\n\n## What Does Not Apply\n\nx\n",
+                encoding="utf-8")
+            result = run_check(str(skill))
+            self.assertIn("file=process/context-usage.md ok", result.stdout)
+
+    def test_absent_context_usage_reported(self) -> None:
+        with tempfile.TemporaryDirectory() as scratch:
+            skill = make_skill(Path(scratch))
+            result = run_check(str(skill))
+            self.assertIn("file=process/context-usage.md absent", result.stdout)
+
     def test_absent_file_reported(self) -> None:
         with tempfile.TemporaryDirectory() as scratch:
             skill = make_skill(Path(scratch))

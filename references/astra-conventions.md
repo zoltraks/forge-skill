@@ -22,9 +22,13 @@ A compatible member carries:
 - `AGENTS.md` - the maintenance entry point: governing documents, boundaries, local workspace, validation, improvement.
 - `process/skill-activation.md` - bare-activation standby: Purpose, When This Applies, Procedure, Enablement Response, What Does Not Apply, Relation To The Modes.
   Standby never scans the target to infer a task.
-- `process/json-exchange.md` - parameter documents: emission triggers, context fields `target`, `task`, `date`, `time`, fixed key order (`id`, `question`, `answer`, `description`, optional `when`, `type`, `menu`, `open`, `default`), `choice` / `selection` / `text` types, `Cancel` always last and never default, both return forms accepted (answer-filled document and `response` wrapper), presentation-only authority.
+- `process/json-exchange.md` - parameter documents: emission triggers (`json` or `diagnostic` mode or an explicit JSON request, never `verbose` alone), context fields `target`, `task`, `date`, `time`, fixed key order (`id`, `question`, `answer`, `description`, optional `when`, `type`, `menu`, `open`, `default`), `choice` / `selection` / `text` types, `Cancel` always last and never default, both return forms accepted (answer-filled document and `response` wrapper), presentation-only authority.
 - `process/operation-timing.md` - elapsed-time report armed by default on every operation with a `no timing` per-request opt-out: the response closes with `<description> operation took <m:ss>` and a bare activation times its local readiness check.
   Operations past three minutes add a stage breakdown table, backgrounded commands get a ~60-second output heartbeat, and verbose reports carry an agent/model identity block resolved through the marker ladder.
+  The operations table carries `Operation` and `Time` columns only.
+- `process/context-usage.md` - the context report, printed before the timing elements: Purpose, Trigger, Context Line, Context Summary Table, Counters, Placement, What Does Not Apply.
+  The `context usage`, `verbose`, and `diagnostic` modes print the `Context in use: <n>k tokens` line and the `| Operation | Consumed | In use after |` summary table, development mode prints both on every response, and development startup closes its readiness report with them and the timing sentence.
+  Estimates are marked `~` with their basis, and an unexposed counter is omitted.
 - `process/operation-catalog.md` - the canonical operations table for "list all operations" requests: `Operation | Family | What it covers`, concrete operations over family names, Enable family rows included, delivered inline with a closing invitation line.
 - `process/session-review.md` - gather, findings, approval gate, apply, validate.
   The `autonomous` flag resolves gates to recommended options with inline reporting, `verbose` adds options and rationale. Never commits.

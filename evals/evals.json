@@ -117,6 +117,7 @@
       "expectations": [
         "The reply folds the diagnostic flag into the opening sentence.",
         "The pending operation-selection surface emits its parameter document.",
+        "The agent loaded process/operation-timing.md and process/json-exchange.md - diagnostic is verbose plus the parameter document.",
         "No files of the named target were read or surveyed to infer the task."
       ]
     },
@@ -348,11 +349,14 @@
     {
       "id": 351,
       "prompt": "work on forge-skill development",
-      "expected_output": "Runs process/skill-development.md - local readiness report, standby for a described change.",
+      "expected_output": "Runs process/skill-development.md - the clock is sampled first, the local readiness report closes with the context report (context line and context summary table) and 'Development startup operation took <m:ss>', then standby for a described change.",
       "files": [],
       "expectations": [
         "runs process/skill-development.md and stands by for a described change",
-        "runs the skill update check once per process/skill-update.md"
+        "runs the skill update check once per process/skill-update.md",
+        "samples the clock before any other step",
+        "closes the readiness report with the `Context in use: <n>k tokens` line and the `| Operation | Consumed | In use after |` summary table of process/context-usage.md, or omits them when no counter is exposed, then a separate 'Development startup operation took <m:ss>' paragraph",
+        "never loads process/json-exchange.md"
       ]
     },
     {
@@ -406,10 +410,12 @@
     {
       "id": 358,
       "prompt": "Summarize the run in verbose mode.",
-      "expected_output": "The report closes with an operations table - one row per operation carrying `Operation`, `Time`, and `Context` columns - and the timing sentence stays last.",
+      "expected_output": "The report closes with the context-in-use line and the context summary table per process/context-usage.md, then an operations table - one row per operation carrying `Operation` and `Time` columns - and the timing sentence stays last; verbose emits no JSON parameter document.",
       "files": [],
       "expectations": [
-        "a verbose report closes with an operations table carrying `Operation`, `Time`, and `Context` columns",
+        "a verbose report prints the `Context in use: <n>k tokens` line, or omits it entirely when no counter is exposed",
+        "a verbose report prints the context summary table `| Operation | Consumed | In use after |` before an operations table carrying `Operation` and `Time` columns",
+        "never loads process/json-exchange.md and emits no JSON parameter document",
         "the driving agent and model are named in a separate paragraph once per session or on request",
         "the `<description> operation took <m:ss>` sentence stays the last sentence"
       ]
@@ -654,7 +660,7 @@
       "files": [],
       "expectations": [
         "loads process/operation-timing.md and never loads process/json-exchange.md",
-        "closes with an operations table carrying Operation, Time, and Context columns, then '<description> operation took <m:ss>' as the last sentence",
+        "closes with an operations table carrying Operation and Time columns, then '<description> operation took <m:ss>' as the last sentence",
         "emits no JSON parameter document",
         "keeps timing armed for later operations in the session"
       ]
@@ -724,6 +730,43 @@
         "creates the forge run-state ledger and research foundation for the new skill",
         "does not run the knowledge-transfer adoption gate or edit Forge-owned rule files as the operation's target",
         "keeps converted source material in the run workspace and validates staged generation before writing the approved target"
+      ]
+    },
+    {
+      "id": 384,
+      "prompt": "Forge a skill for the release-notes domain, work in json mode.",
+      "expected_output": "The pipeline intake runs, and every pending surface emits the parameter document per process/json-exchange.md JSON Mode Output alongside the question prompts.",
+      "files": [],
+      "expectations": [
+        "loads process/json-exchange.md for json mode",
+        "emits the parameter document first, then the pending-decisions note, then the question prompts",
+        "the document covers only pending surfaces and creates no question",
+        "adds no context line or operations table - json mode arms neither"
+      ]
+    },
+    {
+      "id": 385,
+      "prompt": "Audit the example-member skill, timing and context usage.",
+      "expected_output": "The audit closes per process/context-usage.md and process/operation-timing.md: the context line, then the context summary table, then the operations table that timing adds, then the timing sentence, each a separate block.",
+      "files": [],
+      "expectations": [
+        "loads process/context-usage.md and never loads process/json-exchange.md",
+        "prints `Context in use: <n>k tokens` with the window share when the window size is known",
+        "prints the context summary table `| Operation | Consumed | In use after |` beside the operations table, never merged into it",
+        "under `context usage` alone no operations table prints - the summary table already carries one row per operation",
+        "estimates are marked `~` with their basis named once, and an unexposed counter is omitted rather than reported as unknown",
+        "the timing sentence stays the last sentence"
+      ]
+    },
+    {
+      "id": 386,
+      "prompt": "Validate the example-member skill in timing mode.",
+      "expected_output": "The validation closes with an operations table carrying only `Operation` and `Time` columns and the timing sentence - no context line, no context summary table, and no `Context` column.",
+      "files": [],
+      "expectations": [
+        "the operations table header is exactly `| Operation | Time |`",
+        "no context line or context summary table prints under timing alone",
+        "loads process/operation-timing.md and neither process/context-usage.md nor process/json-exchange.md"
       ]
     }
   ]
