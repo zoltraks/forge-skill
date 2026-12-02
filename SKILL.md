@@ -10,7 +10,7 @@ compatibility: >-
   Remote sources and upstream checks require network access. Conversion may require a local
   converter.
 metadata:
-  version: "0.6.6"
+  version: "0.6.7"
   author: Filip Golewski
 ---
 
