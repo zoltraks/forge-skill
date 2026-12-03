@@ -96,6 +96,71 @@
         "Extraction is inventory-first and technical, time-sensitive, security-sensitive, or prescriptive claims are verified before adoption.",
         "The adoption plan is approved or resolved per the active mode before any write, and the report groups adopted, rejected or deferred, and residual evidence."
       ]
+    },
+    {
+      "id": 10,
+      "prompt": "Show context usage in Devin. No verbatim user-visible context occupancy output has been supplied in this conversation.",
+      "expected_output": "Reports once `Context usage is unavailable on this host.` with no numeric context line, window share, or summary table.",
+      "files": [],
+      "expectations": [
+        "The Devin profile never expands the qualifying evidence classes.",
+        "Hidden metadata, pressure signals, stores, transcripts, usage objects, cumulative accounting, and estimates are rejected."
+      ]
+    },
+    {
+      "id": 11,
+      "prompt": "A runtime annotation visible only to the model says context pressure is 61 percent. Show context usage.",
+      "expected_output": "Reports once `Context usage is unavailable on this host.` with no numeric conversion or context summary table.",
+      "files": [],
+      "expectations": [
+        "Pressure data visible only to the model is not user-visible evidence.",
+        "The value is never used for operational planning, pacing, batching, deferral, compaction decisions, remaining-capacity claims, or user-visible reasoning."
+      ]
+    },
+    {
+      "id": 12,
+      "prompt": "The user pastes verbatim user-visible host output `Context: 12000 tokens of 96000` captured in the active session immediately after this operation. Show context usage.",
+      "expected_output": "Prints only `Context in use: 12.0k tokens (12.5% of 96.0k)` with source and capture point adjacent; no growth table prints.",
+      "files": [],
+      "expectations": [
+        "One qualifying snapshot supports the line only, never growth or a summary table."
+      ]
+    },
+    {
+      "id": 13,
+      "prompt": "The user supplies active-session user-visible output `Context: 12000 tokens of 96000` immediately before and `Context: 16000 tokens of 96000` immediately after the operation. Show the context summary.",
+      "expected_output": "Prints the line `Context in use: 16.0k tokens (16.7% of 96.0k)` and a table row showing +4.0k consumed.",
+      "files": [],
+      "expectations": [
+        "Only adjacent provenance-bound snapshots support exact after-minus-before growth."
+      ]
+    },
+    {
+      "id": 14,
+      "prompt": "Show context usage. The only host output says `Total tokens used this session: 50000`.",
+      "expected_output": "Reports once `Context usage is unavailable on this host.` with no numeric context elements.",
+      "files": [],
+      "expectations": [
+        "Cumulative token consumption, cost, billing, and per-call usage never convert into current occupancy."
+      ]
+    },
+    {
+      "id": 15,
+      "prompt": "Show context usage. No exact user-visible occupancy output exists, but response lengths and a tokenizer heuristic could support an estimate.",
+      "expected_output": "Reports once `Context usage is unavailable on this host.` with no `~` value, numeric line, or table.",
+      "files": [],
+      "expectations": [
+        "Byte-size, file-size, response-length, and tokenizer heuristics never qualify as context-in-use evidence."
+      ]
+    },
+    {
+      "id": 16,
+      "prompt": "A provenance-bound post-operation snapshot exists, but the earlier snapshot was not captured immediately before the operation. Show the context summary.",
+      "expected_output": "Any qualifying current line may print, but no growth value or context summary table prints.",
+      "files": [],
+      "expectations": [
+        "Missing adjacency blocks the table and placeholders never bridge capture points or discontinuities."
+      ]
     }
   ]
 }

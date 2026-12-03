@@ -119,22 +119,23 @@ update the routing skill with this new source, proposal only
 
 Every operation runs in interactive mode by default: recommendations are shown and material checkpoints ask through the host's question mechanism.
 
-| Mode                  | Request words                                                           | Effect                                                                                                                                 |
-|-----------------------|-------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------|
-| Interactive (default) | -                                                                       | Recommendations shown, material decisions ask                                                                                          |
-| Autonomous            | `autonomous`, `automatic`, `unattended`, `non-interactive`, `automated` | Evidenced recommendations apply without asking, gated actions still surface                                                            |
-| Fully autonomous      | `fully autonomous`, `no questions`, `without asking`                    | No question surfaces, blocked steps skip, and the result reports partial                                                               |
-| Verbose               | `verbose`                                                               | Options, evidence, trade-offs, and rejected alternatives added to decision reports, context report, operations table, no JSON document |
-| Diagnostic            | `diagnostic`, `debugging`                                               | Same as verbose, plus the JSON parameter document on pending surfaces                                                                  |
-| JSON                  | `json`, `JSON mode`                                                     | JSON parameter document on pending surfaces, alongside the questions                                                                   |
-| Timing                | `timing`                                                                | The operations table, never the JSON parameter document                                                                                |
-| Context usage         | `context usage`                                                         | Context-in-use line plus the context summary table, no operations table, never the JSON parameter document                             |
-| Informational         | `informational`                                                         | The elapsed-time report alone                                                                                                          |
-| Timing opt-out        | `no timing`                                                             | Disarms the timing report for that request                                                                                             |
+| Mode                  | Request words                                        | Effect                                                                                                                                                               |
+|-----------------------|------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Interactive (default) | -                                                    | Recommendations shown, material decisions ask                                                                                                                        |
+| Non-interactive       | `non-interactive`                                    | Pending decisions appear in prose or JSON and await explicit replies without host prompts                                                                            |
+| Autonomous            | `autonomous`, `automatic`, `unattended`, `automated` | Evidenced recommendations apply without asking, gated actions still surface                                                                                          |
+| Fully autonomous      | `fully autonomous`, `no questions`, `without asking` | No question surfaces, blocked steps skip, and the result reports partial                                                                                             |
+| Verbose               | `verbose`                                            | Options, evidence, trade-offs, and rejected alternatives added to decision reports, evidence-gated evidence-gated context report, operations table, no JSON document |
+| Diagnostic            | `diagnostic`, `debugging`                            | Same as verbose, plus the JSON parameter document on pending surfaces                                                                                                |
+| JSON                  | `json`, `JSON mode`                                  | Formats pending decisions while preserving the selected interaction mode                                                                                             |
+| Timing                | `timing`                                             | The operations table, never the JSON parameter document                                                                                                              |
+| Context usage         | `context usage`                                      | Evidence-gated context-in-use line plus the context summary table when qualifying evidence exists, no operations table, never the JSON parameter document            |
+| Informational         | `informational`                                      | The elapsed-time report alone                                                                                                                                        |
+| Timing opt-out        | `no timing`                                          | Disarms the timing report for that request                                                                                                                           |
 
 Timing is armed by default on every operation, and a `verbose`, `diagnostic`, or `timing` request closes with an operations table.
-The `context usage`, `verbose`, and `diagnostic` modes print the context-in-use line and the context summary table, per `process/context-usage.md`.
-Development mode prints both on every response, `context usage` alone prints no operations table, and asking for the context usage summary prints the table once.
+The `context usage`, `verbose`, and `diagnostic` modes evaluate the context evidence and print any qualifying context-in-use line and context summary table, per `process/context-usage.md`.
+Development mode prints any qualifying elements on every response, `context usage` alone prints no operations table, and asking for the context usage summary evaluates once and prints a table only when adjacent qualifying snapshots exist.
 
 No interaction mode grants permission for network access, installation, overwrite, deletion, commit, or publication - each gated action still needs its own approval or is skipped per the mode rules.
 

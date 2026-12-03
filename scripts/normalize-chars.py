@@ -20,7 +20,7 @@ comments are normalized like the rest of the prose.
 Run this file in place from the skill repository -
 `python <skill-root>/scripts/normalize-chars.py` - and run it on the
 document file. Copy it under a `.tmp.` name into the working
-repository's `temp/` directory (or the repository root when no `temp/`
+repository's the designated workspace directory (or the repository root when no the designated workspace
 exists) only when the skill root cannot be invoked, and remove the copy
 afterward.
 

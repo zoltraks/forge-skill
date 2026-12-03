@@ -14,6 +14,9 @@ The tools are self-contained single files, standard library only.
 | Tool                  | Class        | What it does                                                                                                             |
 |-----------------------|--------------|--------------------------------------------------------------------------------------------------------------------------|
 | `check-update.py`     | read-only*   | Explicit upstream check, `STATUS` + key=value                                                                            |
+| `check-all.py`        | read-only    | Runs the local validation suite with compact PASS/FAIL output                                                            |
+| `check-all.json`      | read-only    | Validation-suite step, timeout, and orchestration configuration                                                          |
+| `tooling.json`        | read-only    | Member-specific validator and scan policy                                                                                |
 | `validate-skill.py`   | read-only    | Validates Forge or a generated tree per `--profile`, never runs targets                                                  |
 | `render-templates.py` | staged-write | Renders templates to staging, writes target on `--write`                                                                 |
 | `convert-source.py`   | converter    | Converts a local source via an approved MarkItDown                                                                       |
@@ -24,13 +27,13 @@ The tools are self-contained single files, standard library only.
 | `check-contents.py`   | read-only*   | Verifies numeric `## Contents` line anchors, notes name-only maps, `--fix` re-anchors eligible tables                    |
 | `check-references.py` | read-only    | Verifies relative file references in rule documents resolve                                                              |
 | `check-skeleton.py`   | read-only    | Verifies shared process files carry their required sections                                                              |
-| `sync-shared.py`      | read-only*   | Reports drift of a named shared file across member checkouts, `--sync` writes the canonical copy                         |
+| `sync-shared.py`      | read-only*   | Reports drift of one or more named shared files across member checkouts, `--sync` writes canonical copies                |
 
 The `check-update.py` footnote: it runs `git fetch`, which writes remote-tracking refs under `.git` but never touches the working tree.
 
 The `check-contents.py` footnote: `--fix` rewrites Line cells in place - opt-in only, and `format-table.py` restores column alignment afterwards.
 
-The `sync-shared.py` footnote: without `--canonical` the tool elects the copy differing from fewest others, breaking ties alphabetically - the election is printed on the `canonical=` line.
+The `sync-shared.py` footnote: multiple relpaths run as one batch, and without `--canonical` the tool elects the copy differing from fewest others, breaking ties alphabetically - the election is printed on the `canonical=` line.
 
 A table that declares no line column is a name-only map - it reports one NOTE and skips both verification and `--fix`, per the name-only-map convention.
 

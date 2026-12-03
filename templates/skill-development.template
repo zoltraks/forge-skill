@@ -28,7 +28,7 @@ reading.
 2. Use the installed checkout.
 3. Report readiness - repository state, version, and any uncommitted in-flight
    work the tree carries.
-   Close the report with the context report of `process/context-usage.md` - the
+   Close the report with the evidence-gated context report of `process/context-usage.md` - the
    context line and the context summary table - then a separate paragraph
    `Development startup operation took <m:ss>`, measured from the step 1 sample.
 4. Wait for the described change.
@@ -57,7 +57,7 @@ surfaces, in the same change set as the work, never deferred to a later review.
   `process/json-exchange.md` unless `json` or `diagnostic` mode is named.
 - Timing follows `process/operation-timing.md` - the readiness report times the
   local development startup, and every later development response samples the
-  clock when it starts and closes with the context report and its own
+  clock when it starts and closes with the evidence-gated context report and its own
   `<description> operation took <m:ss>` paragraph.
   A development response that never sampled its start reports that the timing was
   not measured, never an estimate.

@@ -25,6 +25,11 @@ Read the sections the task needs - grep the `## ` heading for `Fill Rules` or `R
 | `process/json-exchange.md`      | yes          | `exchange-procedure`         |
 | `process/operation-timing.md`   | yes          | `operation-timing`           |
 | `process/context-usage.md`      | yes          | `context-usage`              |
+| `process/agent-common.md`       | yes          | `agent-common`               |
+| `process/agent-portable.md`     | yes          | `agent-portable`             |
+| `process/agent-codex.md`        | yes          | `agent-codex`                |
+| `process/agent-claude.md`       | yes          | `agent-claude`               |
+| `process/agent-devin.md`        | yes          | `agent-devin`                |
 | `process/operation-catalog.md`  | yes          | `operation-catalog`          |
 | `process/session-review.md`     | yes          | `review-procedure`           |
 | `process/knowledge-transfer.md` | yes          | `knowledge-transfer`         |

@@ -91,7 +91,7 @@ Structure the target's own contract mandates is not a finding - recorded varianc
 Produce the dry-run report: every finding, its class and confidence, the pattern that resolves it, the gate tier it requires, and the estimated byte and token delta per surface.
 
 Present the plan per the interaction mode.
-The plan closes by asking the apply scope through the host's question mechanism - which findings or targets to apply - never by naming the options in reply prose alone.
+The plan closes with the apply-scope decision per `process/decision-modes.md`. Present the findings or targets the user can approve and wait for any required reply.
 A bare "audit" or "check" phrasing ends here - no mutation is proposed or applied without the plan's approval.
 
 ### 5. Apply

@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "timeout_seconds": 600,
+  "output_lines": 5,
+  "orchestration": {
+    "args": [],
+    "timeout_seconds": 900
+  },
+  "steps": [
+    {
+      "label": "format tables",
+      "command": ["{python}", "{scripts}/format-table.py", "{root}", "--check"],
+      "requires": ["{scripts}/format-table.py"]
+    },
+    {
+      "label": "validate skill",
+      "command": ["{python}", "{scripts}/validate-skill.py", "{root}"],
+      "requires": ["{scripts}/validate-skill.py"]
+    },
+    {
+      "label": "check references",
+      "command": ["{python}", "{scripts}/check-references.py", "{root}"],
+      "requires": ["{scripts}/check-references.py"]
+    },
+    {
+      "label": "check contents",
+      "command": ["{python}", "{scripts}/check-contents.py", "{root}"],
+      "requires": ["{scripts}/check-contents.py"]
+    },
+    {
+      "label": "render templates self-test",
+      "command": ["{python}", "{scripts}/render-templates.py", "--self-test"],
+      "requires": ["{scripts}/render-templates.py"]
+    },
+    {
+      "label": "unit tests",
+      "command": ["{python}", "-m", "unittest", "discover", "-s", "tests"],
+      "requires": ["{root}/tests"]
+    },
+    {
+      "label": "check-update help",
+      "command": ["{python}", "{scripts}/check-update.py", "--help"],
+      "requires": ["{scripts}/check-update.py"]
+    },
+    {
+      "label": "git whitespace",
+      "command": ["git", "diff", "--check"]
+    }
+  ]
+}

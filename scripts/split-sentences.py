@@ -39,7 +39,7 @@ them.
 Run this file in place from the skill repository -
 `python <skill-root>/scripts/split-sentences.py` - and run it on the
 document file. Copy it under a `.tmp.` name into the working
-repository's `temp/` directory (or the repository root when no `temp/`
+repository's the designated workspace directory (or the repository root when no the designated workspace
 exists) only when the skill root cannot be invoked, and remove the copy
 afterward.
 
@@ -72,8 +72,11 @@ QUOTE = re.compile(r"^(\s*)((?:>\s*)+)(.*)$")
 HEADING = re.compile(r"^\s*#")
 CODE_SPAN = re.compile(r"`+[^`]*`+")
 BOUNDARY = re.compile(r"[.!?][\"')\]]*\s+(?=[A-Z\"'(\[*`0-9])")
+# The lookbehind requires the abbreviation to start a token - a word that
+# merely ends with those letters, such as `deployed.` or `capital.`, is
+# not an abbreviation and must not suppress a real sentence boundary.
 ABBR = re.compile(
-    r"(e\.g|i\.e|etc|vs|cf|approx|No|Nos|Fig|fig|Dr|Mr|Mrs|St"
+    r"(?<![A-Za-z])(e\.g|i\.e|etc|vs|cf|approx|No|Nos|Fig|fig|Dr|Mr|Mrs|St"
     r"|vol|pp|sec|al|ed)\.\s*$"
 )
 TERMINAL = re.compile(r"[.!?:][\"')\]]*$")

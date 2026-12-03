@@ -25,7 +25,7 @@ Continue with the installed package when the check cannot run.
 
 1. Treat the loaded `SKILL.md` as the enabled state, re-reading it only when it may have changed.
 2. Print the enablement response.
-3. Ask pending questions through the host's question tool, never as prose, and wait.
+3. Present pending questions per `process/decision-modes.md` and wait for any required reply.
 
 ## Enablement Response
 

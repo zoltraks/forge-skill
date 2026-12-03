@@ -49,7 +49,7 @@ Resolve these inputs before extraction:
 | Write scope | The approved files or owning surfaces when already constrained. Otherwise the adoption plan proposes exact files before any edit.                                                                            |
 
 Ask a question only when a missing answer changes the source, target slice, permission boundary, or write scope.
-Deliver that question through the host's question mechanism per `process/decision-modes.md`.
+Present that question per `process/decision-modes.md`.
 
 ## Source Capture And Trust Boundary
 
@@ -175,6 +175,7 @@ No fit is a valid completion: make no filler edit, and report the inventory exte
 
 Present the adoption plan before editing.
 In interactive mode ask the gate through the host's question mechanism per `process/decision-modes.md`, with `Apply` recommended, `Adjust`, and `Cancel` as the options.
+In non-interactive mode, present the same gate in prose or JSON and wait for an explicit reply.
 
 The `Adjust` option accepts a correction to the plan and re-presents the revised plan.
 The `Cancel` option stops the operation with no write.

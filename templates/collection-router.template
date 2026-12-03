@@ -79,9 +79,11 @@ the same change set.
   session-review procedure in roster order, and index lessons pass an approval gate
   before touching root files.
 - "improve <member>" skips the index and runs that member's own procedure directly.
-- `autonomous`, `fully autonomous`, and `verbose` flags on the request apply to the
+- `non-interactive`, `autonomous`, `fully autonomous`, and `verbose` flags on the request apply to the
   root gates and are passed down to every delegated member review - they grant no
   member extra permissions.
+
+Timing is armed by default on every operation - close the response with a separate paragraph carrying `<description> operation took <m:ss>`. Naming `no timing` or an equivalent opt-out disarms it for that request only.
 
 ## Enablement Response
 

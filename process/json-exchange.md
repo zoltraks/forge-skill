@@ -2,7 +2,7 @@
 
 ## Purpose
 
-> **Scope:** Emit and consume machine-readable parameter documents in place of, or alongside, the question surfaces of the generation and maintenance workflows.
+> **Scope:** Format pending generation and maintenance decisions and their answers as machine-readable parameter documents.
 
 > **Key items:** emission trigger, JSON mode output, emitted document, parameter catalog, returned document, authority
 
@@ -12,7 +12,7 @@ Read the sections the task needs - grep the `## ` heading for `When To Emit` or 
 
 ## When To Emit
 
-When the request asks for the questions, settings, or parameters "in JSON", "as JSON", or another machine-readable format, emit a parameter document instead of the question prompts.
+When the request asks for the questions, settings, or parameters "in JSON", "as JSON", or another machine-readable format, emit a parameter document and keep the selected interaction mode.
 
 Detection and default resolution still run first:
 the document contains only the questions that are actually pending in this session.
@@ -33,10 +33,13 @@ It exposes the intake state and never creates a question.
 
 When no surface is pending, nothing emits - no parameter document, no pending-decisions note, and no question prompts.
 
-The emission order is fixed: the JSON document first, then a text description of the pending decisions, then the question prompts.
+Emit the JSON document first, then a text description of the pending decisions, then any prompts required by the interaction mode.
 
-The question prompts still run - every pending surface is presented through the host's own question mechanism, or appended to the reply with its recommendation per `process/decision-modes.md` where prose delivery applies.
-The emitted document does not replace the question flow.
+In interactive mode, ask pending questions through the host's question mechanism when available and ask directly otherwise.
+
+In non-interactive mode, present the pending decisions and choices in the document and await an explicit reply without opening a host prompt.
+
+Reissue a pending question when the user asks to see it again, using the current mode per `process/decision-modes.md`.
 
 ## Emitted Document
 
@@ -66,7 +69,7 @@ Each parameter object keeps a fixed key order: `id`, `question`, `answer`, `desc
 - `menu` - required for `choice` and `selection` types and omitted for `text`, letter-keyed (`A`, `B`, `C`, ...), and the recommended option label carries "(recommended)".
   A menu lists at most three candidate options plus a trailing `Cancel - abort the operation` entry, and `Cancel` is never the `default`.
 - `open` - whether the answer is open to free text beyond the listed options.
-- `default` - the option letter or suggested text applied when the answer stays empty - for `selection`, the array of letters that are pre-checked.
+- `default` - the recommendation. A routine question may apply it when the answer stays empty, and a `selection` uses an array of pre-checked option letters.
 
 The same menu rules apply to the emitted document and to interactive questions asked without JSON:
 
@@ -74,7 +77,7 @@ The same menu rules apply to the emitted document and to interactive questions a
   A cancel-class answer means no answer - the operation pauses for the next user prompt, and a later `repeat` re-asks the last question and continues.
 - Five or more candidates page the question - a non-final page ends with a `Next` continuation entry, the final page carries the cancel entry, and a page asks only after `Next` was selected.
   The emitted document still carries the full menu - paging is a prompt-side mechanism only.
-- A `Proceed` entry may replace the cancel entry where skipping is meaningful - it accepts every recommendation and answers the current and all remaining questions at once.
+- A `Proceed` entry may replace the cancel entry where skipping is meaningful. It accepts routine recommendations and leaves required approvals pending.
 
 ```json
 {
@@ -133,9 +136,11 @@ The second form carries a `response` key - either an array of entry objects or a
 Each array entry requires only `id` and `answer` - an option letter for `choice`, an array of letters for `selection`, or free text for `text`.
 other keys may be echoed or omitted.
 
-An empty or missing `answer` - including an `id` absent from the condensed object - applies the parameter's `default`.
+An empty or missing `answer` - including an `id` absent from the condensed object - applies the routine parameter's `default`.
 Entries or keys with an unknown `id` are ignored, as is an answer for a parameter whose `when` is unsatisfied.
-Answering "use defaults" applies every `default` value.
+Answering "use defaults" applies routine defaults only.
+
+In interactive and non-interactive mode, a required approval needs an explicit choice for that gate. An empty answer, an omitted answer, a default, or `Proceed` leaves it pending.
 
 A returned document is accepted whenever it appears - on any question surface, on its own or embedded inside a natural-language reply.
 Natural language surrounding the document is treated as supplementary context, not as part of the answers.
@@ -148,7 +153,7 @@ Validation failures - an `answer` letter outside `menu`, a `selection` carrying 
 
 ## Autonomous Surfaces
 
-A procedure that defines an autonomous mode - the session review's flag in `process/session-review.md`, and every operation gate under the interaction modes of `process/decision-modes.md` - resolves each of its pending surfaces to the recommended option without waiting.
+A governing autonomous procedure can resolve the surfaces it owns to their recommended options without waiting, subject to `process/decision-modes.md` and the procedure's permission boundary.
 
 The document emits with the resolved value in `answer` instead of the empty string, and the resolution is reported in the reply like an answered question.
 

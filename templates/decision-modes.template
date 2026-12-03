@@ -15,7 +15,8 @@ the run.
 ## Mode Selection
 
 - No mode wording selects `interactive` - the default.
-- `autonomous`, `automatic`, `unattended`, `non-interactive`, `automated`, or
+- Explicit `non-interactive` selects reply-based intake without host prompts.
+- `autonomous`, `automatic`, `unattended`, `automated`, or
   `fully autonomous` wording selects the autonomous mode. {{skill-title}} keeps a single
   no-questions tier - `fully autonomous` resolves to the same `autonomous`
   mode, no stronger mode exists.
@@ -26,11 +27,20 @@ the run.
 
 ## The Matrix
 
-| Mode                  | Resolution                                            | Reporting                                                      |
-|-----------------------|-------------------------------------------------------|----------------------------------------------------------------|
-| `interactive`         | Present the options and ask at each decision point    | The offered options with the recommendation marked             |
-| `autonomous`          | Resolve each decision point to the recommended option | Each resolution reported inline, never commits                 |
-| `verbose`             | As the resolved mode requires                         | Every offered option plus the rationale for the recommendation |
+| Mode              | Resolution                                            | Reporting                                                      |
+|-------------------|-------------------------------------------------------|----------------------------------------------------------------|
+| `interactive`     | Present the options and ask at each decision point    | The offered options with the recommendation marked             |
+| `non-interactive` | Present pending decisions and wait for a reply        | Choices and recommendation in prose or JSON                    |
+| `autonomous`      | Resolve each decision point to the recommended option | Each resolution reported inline, never commits                 |
+| `verbose`         | As the resolved mode requires                         | Every offered option plus the rationale for the recommendation |
+
+In interactive mode, ask pending questions through the host's question mechanism when available, including questions shown in JSON or verbose output.
+
+Ask directly when the host cannot deliver a prompt.
+
+In non-interactive mode, present each pending decision, choices, and recommendation in prose or JSON, keep the host prompt closed, and wait for an explicit reply.
+
+Reissue a pending question when the user asks to see it again, including on `repeat`, using the current mode.
 
 ## Resolution Precedence
 
@@ -59,10 +69,12 @@ with the resolved mode, including interactive.
 questions, and `diagnostic` is `verbose` plus that document.
 `timing` and `verbose` add the operations table of
 `process/operation-timing.md` and never load `process/json-exchange.md`.
-`context usage`, `verbose`, and `diagnostic` add the context line and context summary
-table of `process/context-usage.md`.
+`context usage`, `verbose`, and `diagnostic` arm evidence-gated evaluation for the context line and
+context summary table of `process/context-usage.md`. Numeric output is never guaranteed.
 
 ## Permission Boundary
 
 No mode grants permission to commit, delete, overwrite, or publish - those stay
 separately gated in every mode.
+
+In interactive and non-interactive mode, required approvals need an explicit answer. A blank or omitted reply, a default, and `Proceed` leave those approvals pending.

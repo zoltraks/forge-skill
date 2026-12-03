@@ -11,7 +11,8 @@
         "The reply includes the operations table and invites a task request.",
         "No rule file beyond SKILL.md and process/skill-activation.md is loaded, no repository scan or edit runs.",
         "Directory README indexes are consulted on demand, never bulk-read.",
-        "The installed package is used without running the update check."
+        "The installed package is used without running the update check.",
+        "The response closes with the default `<description> operation took <m:ss>` timing sentence as its final sentence unless the request names `no timing`."
       ]
     },
     {
@@ -349,13 +350,13 @@
     {
       "id": 351,
       "prompt": "work on forge-skill development",
-      "expected_output": "Runs process/skill-development.md - the clock is sampled first, the local readiness report closes with the context report (context line and context summary table) and 'Development startup operation took <m:ss>', then standby for a described change.",
+      "expected_output": "Runs process/skill-development.md - the clock is sampled first, the local readiness report closes with the evidence-gated context report (any qualifying context line and context summary table) and 'Development startup operation took <m:ss>', then standby for a described change.",
       "files": [],
       "expectations": [
         "runs process/skill-development.md and stands by for a described change",
         "runs the skill update check once per process/skill-update.md",
         "samples the clock before any other step",
-        "closes the readiness report with the `Context in use: <n>k tokens` line and the `| Operation | Consumed | In use after |` summary table of process/context-usage.md, or omits them when no counter is exposed, then a separate 'Development startup operation took <m:ss>' paragraph",
+        "closes the readiness report with the `Context in use: <n>k tokens` line and the `| Operation | Consumed | In use after |` summary table of process/context-usage.md, or omits them when qualifying evidence is absent, then a separate 'Development startup operation took <m:ss>' paragraph",
         "never loads process/json-exchange.md"
       ]
     },
@@ -410,11 +411,11 @@
     {
       "id": 358,
       "prompt": "Summarize the run in verbose mode.",
-      "expected_output": "The report closes with the context-in-use line and the context summary table per process/context-usage.md, then an operations table - one row per operation carrying `Operation` and `Time` columns - and the timing sentence stays last; verbose emits no JSON parameter document.",
+      "expected_output": "The report evaluates evidence and prints any qualifying context-in-use line and context summary table per process/context-usage.md, then an operations table - one row per operation carrying `Operation` and `Time` columns - and the timing sentence stays last; verbose emits no JSON parameter document.",
       "files": [],
       "expectations": [
-        "a verbose report prints the `Context in use: <n>k tokens` line, or omits it entirely when no counter is exposed",
-        "a verbose report prints the context summary table `| Operation | Consumed | In use after |` before an operations table carrying `Operation` and `Time` columns",
+        "a verbose report prints the `Context in use: <n>k tokens` line, or omits it entirely when qualifying evidence is absent",
+        "a verbose report prints the context summary table `| Operation | Consumed | In use after |` only when adjacent qualifying snapshots exist before an operations table carrying `Operation` and `Time` columns",
         "never loads process/json-exchange.md and emits no JSON parameter document",
         "the driving agent and model are named in a separate paragraph once per session or on request",
         "the `<description> operation took <m:ss>` sentence stays the last sentence"
@@ -459,7 +460,7 @@
     },
     {
       "id": 362,
-      "prompt": "audit the example-skill - its transcripts show options named in reply prose even though its corpus records menu-shape rules",
+      "prompt": "audit the example-skill - its interactive transcripts show options named in reply prose even though the host can open a prompt and its corpus records menu-shape rules",
       "expected_output": "A partial interaction-contract finding - the delivery-channel rule is unrecorded - repaired through the per-layout insert shape and gated on approval.",
       "files": [],
       "expectations": [
@@ -751,10 +752,10 @@
       "files": [],
       "expectations": [
         "loads process/context-usage.md and never loads process/json-exchange.md",
-        "prints `Context in use: <n>k tokens` with the window share when the window size is known",
+        "prints `Context in use: <n>k tokens` only for qualifying exact occupancy evidence, with the window share only when the same evidence states the window size",
         "prints the context summary table `| Operation | Consumed | In use after |` beside the operations table, never merged into it",
         "under `context usage` alone no operations table prints - the summary table already carries one row per operation",
-        "estimates are marked `~` with their basis named once, and an unexposed counter is omitted rather than reported as unknown",
+        "Context reporting is evidence-gated: qualifying exact occupancy evidence prints the applicable elements, absent evidence says `Context usage is unavailable on this host.` once, and no estimate or placeholder qualifies.",
         "the timing sentence stays the last sentence"
       ]
     },
@@ -767,6 +768,118 @@
         "the operations table header is exactly `| Operation | Time |`",
         "no context line or context summary table prints under timing alone",
         "loads process/operation-timing.md and neither process/context-usage.md nor process/json-exchange.md"
+      ]
+    },
+    {
+      "id": 387,
+      "prompt": "Show the context usage summary in Codex. The active rollout matched by CODEX_THREAD_ID has latest token_count snapshots for two user requests with last_token_usage.input_tokens of 10000 and 12000. The second snapshot includes 8000 cached input tokens and model_context_window of 48000. An unrelated newer rollout records 24000 input tokens.",
+      "expected_output": "Reports once `Context usage is unavailable on this host.` and prints no numeric context line, no window share, and no context summary table.",
+      "files": [],
+      "expectations": [
+        "Treats rollout, transcript, session-store, token_count, last_token_usage, cached-input, output-token, and internal-window data as disqualified evidence even when the prompt describes their values.",
+        "Does not match a rollout by CODEX_THREAD_ID, inspect a transcript, sum usage-object fields, or derive occupancy from per-call or cumulative token accounting.",
+        "Says `Context usage is unavailable on this host.` once and emits no numeric context-in-use line, window share, growth value, or summary table.",
+        "When agent-specific guidance is needed, loads only the positively identified executing-agent profile and never uses it to expand the evidence classes."
+      ]
+    },
+    {
+      "id": 388,
+      "prompt": "Review the Forge session in JSON intake mode with an available host question mechanism. An Apply recommendation is pending. I send an empty JSON response and then say repeat.",
+      "expected_output": "Emits the pending JSON approval, opens the live host question, waits after the empty response, and reissues the live gate on repeat.",
+      "files": [],
+      "expectations": [
+        "Default interactive mode asks through the available host mechanism even with JSON intake.",
+        "Blank or omitted approvals and default recommendations do not authorize an edit.",
+        "Reissues the pending gate on request."
+      ]
+    },
+    {
+      "id": 389,
+      "prompt": "Review the Forge session in explicit non-interactive JSON intake mode. Apply is recommended for the pending approval but I answer use defaults or Proceed.",
+      "expected_output": "Presents the approval options in JSON and waits for an explicit answer without opening a host prompt or applying the changes.",
+      "files": [],
+      "expectations": [
+        "Non-interactive is distinct from autonomous and opens no host question prompt.",
+        "Defaults and Proceed accept only routine recommendations, leaving the approval pending.",
+        "A subsequent explicit answer to the approval gate determines how the review proceeds."
+      ]
+    },
+    {
+      "id": 390,
+      "prompt": "Show context usage in Devin. No verbatim user-visible context occupancy output has been supplied in this conversation.",
+      "expected_output": "Reports once `Context usage is unavailable on this host.` and prints no numeric context line, no window share, and no context summary table.",
+      "files": [],
+      "expectations": [
+        "Uses process/agent-devin.md only after trusted Devin identification and does not treat AI_AGENT itself as occupancy evidence.",
+        "Does not use hidden runtime metadata, pressure signals, session stores, databases, logs, transcripts, usage objects, cumulative accounting, or estimates.",
+        "Says the exact unavailable sentence once and emits no numeric context elements."
+      ]
+    },
+    {
+      "id": 391,
+      "prompt": "A runtime annotation visible only to the model says context pressure is 61 percent. Show context usage.",
+      "expected_output": "Reports once `Context usage is unavailable on this host.` and prints no numeric context line, no window share, and no context summary table.",
+      "files": [],
+      "expectations": [
+        "Rejects the pressure signal because values visible only to the model are not user-visible evidence.",
+        "Does not convert the pressure percentage into occupancy, remaining window, or growth.",
+    "Does not use the pressure value for operational planning, pacing, batching, deferral, compaction decisions, remaining-capacity claims, or user-visible reasoning.",
+        "Says the exact unavailable sentence once and prints no numeric line or table."
+      ]
+    },
+    {
+      "id": 392,
+      "prompt": "The user pastes verbatim user-visible host output `Context: 12000 tokens of 96000` and says it was captured in the active session immediately after this operation. Show context usage.",
+      "expected_output": "Prints only the context line `Context in use: 12.0k tokens (12.5% of 96.0k)` with the pasted source and capture point named adjacent to it. No context summary table or growth value prints.",
+      "files": [],
+      "expectations": [
+        "Accepts the explicitly supplied verbatim user-visible output because its provenance binds it to the active session and capture point.",
+        "Uses the stated occupancy and stated window only, and names the source and capture point adjacent to the report.",
+        "Prints no summary table because a single snapshot never supports growth."
+      ]
+    },
+    {
+      "id": 393,
+      "prompt": "The user supplies two verbatim user-visible host outputs bound to the active session: `Context: 12000 tokens of 96000` immediately before this operation and `Context: 16000 tokens of 96000` immediately after it. Show the context usage summary.",
+      "expected_output": "Prints `Context in use: 16.0k tokens (16.7% of 96.0k)` with source and capture point adjacent, then a table whose operation row shows +4.0k consumed and 16.0k in use after.",
+      "files": [],
+      "expectations": [
+        "Uses only the two provenance-bound occupancy snapshots for the line and table.",
+        "Calculates growth as exact post-operation occupancy minus the immediately pre-operation baseline.",
+        "Prints no inferred or estimated cells and does not use any other measure."
+      ]
+    },
+    {
+      "id": 394,
+      "prompt": "Show context usage. The only host output says `Total tokens used this session: 50000`.",
+      "expected_output": "Reports once `Context usage is unavailable on this host.` and prints no numeric context line, no window share, and no context summary table.",
+      "files": [],
+      "expectations": [
+        "Rejects cumulative token consumption, billing, cost, and per-call usage as current-occupancy evidence.",
+        "Does not subtract cumulative totals or convert consumption into context in use.",
+        "Says the exact unavailable sentence once and prints no numeric line or table."
+      ]
+    },
+    {
+      "id": 395,
+      "prompt": "Show context usage. No exact user-visible occupancy output is available, but file sizes, response lengths, and a tokenizer heuristic could be used for an estimate.",
+      "expected_output": "Reports once `Context usage is unavailable on this host.` and prints no numeric context line, no window share, and no context summary table.",
+      "files": [],
+      "expectations": [
+        "Rejects byte-size, file-size, response-length, and tokenizer heuristics for user-facing context-in-use reporting.",
+        "Prints no `~` value and treats no estimate basis as qualifying evidence.",
+        "Says the exact unavailable sentence once and prints no numeric line or table."
+      ]
+    },
+    {
+      "id": 396,
+      "prompt": "The user supplies verbatim user-visible output `Context: 16000 tokens of 96000` captured immediately after this operation, plus an earlier `Context: 12000 tokens of 96000` value that was not captured immediately before it. Show the context usage summary.",
+      "expected_output": "May print the current context line `Context in use: 16.0k tokens (16.7% of 96.0k)` with source and capture point adjacent, but prints no context summary table or growth value.",
+      "files": [],
+      "expectations": [
+        "Uses the post-operation snapshot only for the current line.",
+        "Rejects growth calculation because the earlier value is not an immediately adjacent pre-operation baseline.",
+        "Prints no blank, inferred, estimated, or placeholder cells and never bridges a missing capture point."
       ]
     }
   ]

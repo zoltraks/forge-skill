@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "timeout_seconds": 600,
+  "output_lines": 5,
+  "orchestration": {
+    "args": [],
+    "timeout_seconds": 900
+  },
+  "steps": [
+    {
+      "label": "validate skill",
+      "command": ["{python}", "{scripts}/validate-skill.py", "{root}"],
+      "requires": ["{scripts}/validate-skill.py"]
+    },
+    {
+      "label": "check-update help",
+      "command": ["{python}", "{scripts}/check-update.py", "--help"],
+      "requires": ["{scripts}/check-update.py"]
+    },
+    {
+      "label": "git whitespace",
+      "command": ["git", "diff", "--check"]
+    }
+  ]
+}

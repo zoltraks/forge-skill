@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run the standard non-mutating document checks in one command.
+"""Run Panther's standard non-mutating document checks in one command.
 
 Executes the mechanical battery from process/document-checklist.md against a
 single file and prints a consolidated verdict line per tool, so one invocation
@@ -10,7 +10,12 @@ replaces a run of each checker separately:
     format-table.py --check       gates
     align-comments.py --check     gates
     reflow-prose.py --wrap/--unwrap --check   advisory unless --layout picks a side
-    split-sentences.py --check    runs only with --split
+    split-sentences.py --check    runs only with --split, in the mode the
+                                  document's panther.json declares through
+                                  `sentence_layout` - `paragraphs`/`separated`
+                                  selects --paragraphs, `flow`/`flowing`/`packed`
+                                  selects --flow, anything else keeps the
+                                  sentence-per-line default
     lint-polish.py                runs only with --polish
     lint-english.py               runs only with --english
     check-consistency.py          runs only with --consistency
@@ -20,11 +25,15 @@ replaces a run of each checker separately:
     check-titles.py      runs only with --title-agreement
 
 Sibling tools are located next to this script, else under ``--skill-root <dir>``
-or ``SKILL_ROOT`` - running from the skill tree needs no flag at all.
+or ``PANTHER_SKILL_ROOT`` - running from the skill tree needs no flag at all.
 A missing sibling reports SKIP and never gates.
 
 Usage:
-    python check-document.py <file.md> [--width N] [--payload-markdown]
+    python check-document.py <file.md|dir> [--width N] [--payload-markdown]
+
+Passing a directory sweeps every ``*.md`` under it recursively - ``.git`` and
+workspace trees are skipped - running the same battery per file and closing
+with an aggregate verdict. Per-file arguments apply to every file.
         [--layout wrap|unwrap] [--split] [--polish] [--english]
         [--consistency] [--type <slug-or-path>]
         [--language <code-or-path>] [--baseline <file>] [--normalize-chars]
@@ -36,6 +45,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import os
 import subprocess
 import sys
@@ -75,6 +85,28 @@ def rule_path(relative: str, skill_root: Path | None) -> Path | None:
         if probe.is_file():
             return probe
     return None
+
+
+def panther_config(target: Path, skill_root: Path | None) -> dict:
+    """Load the document's panther.json through validate-document's loader,
+    keeping the key format single-sourced."""
+    script = resolve("validate-document.py", skill_root)
+    if script is None:
+        return {}
+    spec = importlib.util.spec_from_file_location("vd", script)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    config, _ = module.load_config(str(target))
+    return config if isinstance(config, dict) else {}
+
+
+SENTENCE_LAYOUT_MODES = {
+    "paragraphs": "--paragraphs",
+    "separated": "--paragraphs",
+    "flow": "--flow",
+    "flowing": "--flow",
+    "packed": "--flow",
+}
 
 
 def run(script: Path, args: list[str], cwd: Path) -> tuple[int, str]:
@@ -159,20 +191,41 @@ def main(argv: list[str]) -> int:
     parser.add_argument("--skill-root", type=Path, default=None)
     args = parser.parse_args(argv)
 
-    if not args.file.is_file():
-        print(f"ERROR document not found: {args.file}")
-        return 1
-
     skill_root = args.skill_root or (
-        Path(os.environ["SKILL_ROOT"]) if os.environ.get("SKILL_ROOT")
+        Path(os.environ["PANTHER_SKILL_ROOT"]) if os.environ.get("PANTHER_SKILL_ROOT")
         else None
     )
-    cwd = args.file.resolve().parent
+    if args.file.is_dir():
+        targets = sorted(
+            p for p in args.file.rglob("*.md")
+            if ".git" not in p.parts and "work" not in p.parts
+            and not p.name.startswith("."))
+    elif args.file.is_file():
+        targets = [args.file]
+    else:
+        print(f"ERROR document not found: {args.file}")
+        return 1
+    if not targets:
+        print(f"ERROR no .md documents under: {args.file}")
+        return 1
+    grand = 0
+    for target in targets:
+        grand += check_one(target, args, skill_root)
+    if len(targets) > 1:
+        print(f"check-document: {len(targets)} file(s) - "
+              f"{'PASS' if not grand else 'FAIL'} "
+              f"({grand} gated finding(s))")
+    return 1 if grand else 0
+
+
+def check_one(target: Path, args, skill_root) -> int:
+    """Run the standard battery on one document; return its gated count."""
+    cwd = target.resolve().parent
     payload = ["--payload-markdown"] if args.payload_markdown else []
     width = ["--width", str(args.width)] if args.width else []
-    doc = str(args.file.resolve())
+    doc = str(target.resolve())
     failures = 0
-    print(f"check-document: {args.file}")
+    print(f"check-document: {target}")
 
     script = resolve("detect-encoding.py", skill_root)
     if script is None:
@@ -219,8 +272,15 @@ def main(argv: list[str]) -> int:
         if script is None:
             print("SKIP split-sentences - tool not found")
         else:
-            code, output = run(script, [doc, "--check", *payload], cwd)
-            failures += report("split-sentences --check", code, output, gated=True)
+            layout = panther_config(target, skill_root).get("sentence_layout")
+            mode = SENTENCE_LAYOUT_MODES.get(str(layout))
+            split_args = [doc, "--check", *payload]
+            if mode:
+                split_args.append(mode)
+            code, output = run(script, split_args, cwd)
+            label = "split-sentences --check" if not mode \
+                else f"split-sentences {mode} --check"
+            failures += report(label, code, output, gated=True)
 
     if args.polish:
         script = resolve("lint-polish.py", skill_root)
@@ -299,7 +359,9 @@ def main(argv: list[str]) -> int:
 
     print(f"check-document: {'PASS' if not failures else 'FAIL'} "
           f"({failures} gated check(s) reporting)")
-    return 1 if failures else 0
+    if failures:
+        print("note: fix-document.py repairs the mechanical finding classes")
+    return failures
 
 
 if __name__ == "__main__":

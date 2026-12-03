@@ -16,9 +16,12 @@ member copy - the only writes this tool performs, and only on that explicit
 flag. A missing canonical copy is a hard error, never auto-created.
 
 Usage:
-  python3 scripts/sync-shared.py <collection-root> <relpath>
+  python3 scripts/sync-shared.py <collection-root> <relpath> [<relpath> ...]
   python3 scripts/sync-shared.py <collection-root> <relpath> --canonical <member>
   python3 scripts/sync-shared.py <collection-root> <relpath> --canonical <member> --sync
+
+Multiple relpaths run as one batch with the same canonical-selection and sync
+options, so a shared file set can be inspected or synchronized in one call.
 
 Exit statuses: 0 = inspected or synced (findings may exist),
 1 = nothing inspectable or sync refused, 2 = usage error.
@@ -120,7 +123,7 @@ def inspect(root: Path, relpath: str, canonical_name: str | None,
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("root", help="collection root containing skills/<member>/")
-    parser.add_argument("relpath", help="shared file path relative to each member")
+    parser.add_argument("relpath", nargs="+", help="shared file path relative to each member")
     parser.add_argument("--canonical", metavar="MEMBER",
                         help="member whose copy is the reference")
     parser.add_argument("--sync", action="store_true",
@@ -130,10 +133,15 @@ def main() -> int:
     if not root.is_dir():
         print(f"collection={args.root} state=invalid - not a directory")
         return 1
-    if Path(args.relpath).is_absolute() or ".." in Path(args.relpath).parts:
-        print("state=invalid - relpath must stay inside each member")
-        return 2
-    return inspect(root, args.relpath, args.canonical, args.sync)
+    for relpath in args.relpath:
+        if Path(relpath).is_absolute() or ".." in Path(relpath).parts:
+            print("state=invalid - relpath must stay inside each member")
+            return 2
+    status = 0
+    for relpath in args.relpath:
+        if inspect(root, relpath, args.canonical, args.sync) != 0:
+            status = 1
+    return status
 
 
 if __name__ == "__main__":

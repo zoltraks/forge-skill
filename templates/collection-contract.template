@@ -51,7 +51,7 @@ Thirteen procedure filenames are shared across every member's `process/` directo
 | `process/skill-activation.md`   | Bare-activation standby procedure                         |
 | `process/json-exchange.md`      | JSON parameter exchange format                            |
 | `process/operation-timing.md`   | Elapsed-time report, armed by default                     |
-| `process/context-usage.md`      | Context line and context summary table                    |
+| `process/context-usage.md`      | Context line and evidence-gated context summary table     |
 | `process/session-review.md`     | Member session review the collection delegates to         |
 | `process/knowledge-transfer.md` | External-source knowledge extraction and adoption         |
 | `process/operation-catalog.md`  | Full operations table for "list all operations" requests  |
@@ -64,17 +64,21 @@ Thirteen procedure filenames are shared across every member's `process/` directo
 
 A member may carry additional procedures beside them - the shared filenames exist so the collection and cross-member maintenance can locate the common surface by name.
 
+Executing-agent profiles are conditional support files, not additional shared procedure filenames. They live flat in `process/` as `agent-common.md`, `agent-portable.md`, and verified specific `agent-<name>.md` files. `agent-common.md` selects at most one profile, `agent-portable.md` is the fallback, and specific profiles carry only verified non-portable mechanics.
+
+Context reporting is evidence-gated rather than guaranteed by a mode. Only authoritative user-visible current-context occupancy output for the active session, or verbatim host output explicitly supplied in the active conversation with provenance binding it to the active session and capture point, qualifies. Transcripts, rollouts, session stores, databases, logs, API responses, usage objects, hidden or internal annotations, pressure signals, compaction or continuation metadata, cumulative or per-call token accounting, billing or cost figures, and token estimates never qualify. Internal or hidden values are never used for operational control, user-visible reasoning, planning, pacing, batching, deferral, compaction decisions, or claims about remaining capacity; uncertainty never narrows an approved task. The summary table requires provenance-bound snapshots immediately before and after every reported operation, beginning with a pre-operation baseline, and never crosses compaction, clear, rewind, resume, a session boundary, or a missing capture point. Absent exact occupancy evidence, numeric elements are omitted and the response says once `Context usage is unavailable on this host.` Profiles never expand these evidence classes.
+
 ## Review Modes
 
-Every member's session review accepts the same two flags:
+Every member's session review accepts the shared decision modes and reporting flag.
 
-- `autonomous` - also `automatic`, `unattended`, or `non-interactive` - resolves every
+- `non-interactive` presents each pending decision in prose or JSON and awaits an explicit reply without a host prompt.
+- `autonomous` - also `automatic` or `unattended` - resolves every
   review gate to the recommended option and reports each resolution inline. It never
   commits.
 - `verbose` - reports the full option list and the rationale at every surface.
 
-The collection's own session review passes both flags down to every delegated member
-review.
+The collection's own session review passes the selected decision mode and reporting flag down to every delegated member review.
 
 Members generated through Forge additionally document `fully autonomous` in
 `process/decision-modes.md` - zero question surfaces with safe skipping and partial

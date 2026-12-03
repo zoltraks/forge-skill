@@ -41,7 +41,7 @@ Keep each rule in its owning document and link to it instead of duplicating it.
 - Never commit automatically - propose a commit message matching the repository convention (`git log -10 --format=%s`): a one-line subject with no type prefixes, no trailing period on a single-line subject, no AI attribution or trailers, and no trailing newline - a blank line belongs only between a subject and a real body paragraph.
   The one exception is a commit completing a user-approved upstream merge, which may be made - pushing always runs on a separate request.
 - A bare `work on forge-skill` request that names no operation is standby - read this file, `SKILL.md`, and `process/skill-activation.md`, confirm readiness, and wait for the named operation rather than resuming plans or editing on assumption.
-- Pending questions and option surfaces are asked through the host's question mechanism, never appended to a reply in prose.
+- Deliver pending decisions per `process/decision-modes.md`. Interactive intake uses the host question mechanism when available, and user-selected non-interactive intake presents the decision and waits for a reply without opening a host prompt.
 
 ## Local Workspace
 

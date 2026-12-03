@@ -53,6 +53,7 @@ Shipped files never reference `work/` content.
 - "improve {{collection-name}}" or "improve the collection" runs
   `process/session-review.md` - gather, partition by owner, delegate member lessons,
   gate index lessons, apply, validate, report.
+- Interactive review uses the host question mechanism when available. Explicit `non-interactive` review presents pending decisions in prose or JSON and awaits a reply without opening a host prompt.
 - A member lesson is applied only through that member's own session-review procedure,
   running against the member's repository checkout.
 - An index lesson changes only root files, within the registration and version rules

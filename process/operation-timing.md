@@ -7,7 +7,7 @@
 > **Key items:** default arming, reporting modes, closing report, breakdown, heartbeat, identity
 
 This file defines how Forge closes an operation with its time report.
-Context reporting - the context line and the context summary table - lives in `process/context-usage.md` and prints before this report.
+Evidence-gated context reporting lives in `process/context-usage.md`; qualifying elements print before this report.
 
 ## Trigger
 
@@ -20,7 +20,7 @@ Timing is armed by default on every operation the skill answers - local activati
 | `diagnostic`    | Same as `verbose`, plus the parameter document for pending surfaces |
 | `informational` | Nothing beyond the timing sentence                                  |
 
-The `context usage` mode, and the context elements that `verbose`, `diagnostic`, and development mode add, follow `process/context-usage.md`.
+The `context usage` mode, and the evidence-gated context evaluation that `verbose`, `diagnostic`, and development mode arm, follow `process/context-usage.md`.
 
 The `timing`, `context usage`, and `verbose` modes never load `process/json-exchange.md` - only `json` or `diagnostic` mode or an explicit JSON request emit the parameter document, which that file owns.
 
@@ -28,6 +28,9 @@ A mode named on a request without a task stays armed for the session and closes 
 Modes are named in the request text, never resolved from environment variables.
 
 ## Timing
+
+The default timing sentence is mandatory even when no reporting mode is named. The `timing`, `verbose`, and `diagnostic` modes add report elements; they do not arm the sentence itself.
+Before closing, verify that the timing sentence is the final sentence after every table and code block. When no start clock was captured, close with `<description> operation timing was not measured` as the final sentence instead of inventing or reconstructing elapsed time.
 
 The agent notes the system clock before starting the operation's work.
 
@@ -64,7 +67,7 @@ A poll that finds no new output still earns a brief "still in <stage>" line.
 ## Agent Identity
 
 The driving agent and model are named once per session - on the first report carrying an operations table - and again whenever a request asks for them, as a separate paragraph.
-Detection follows a ladder: an explicit value in the request, the tool's own namespace variables, known environment markers (`AI_AGENT` carrying `devin` proves Devin, `CLAUDECODE` and `CLAUDE_CODE_*` prove Claude Code, `CODEX_*` proves Codex, `CURSOR_TRACE_ID` proves Cursor, `ANTIGRAVITY_*` proves AntiGravity, `GEMINI_CLI` proves Gemini, `QWEN_CODE` proves Qwen, a `windsurf` `ACP_BACKEND` proves a Windsurf-family host), configured settings keys, then agent self-declaration. An unresolved value reports `unset`.
+Use an explicit identification by the user or trusted runtime metadata for the executing agent and model. Report `unset` where the identity is unresolved.
 
 ## Coverage
 

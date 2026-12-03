@@ -10,7 +10,7 @@ compatibility: >-
   Remote sources and upstream checks require network access. Conversion may require a local
   converter.
 metadata:
-  version: "0.6.8"
+  version: "0.6.9"
   author: Filip Golewski
 ---
 
@@ -51,13 +51,15 @@ Use the target repository's instructions for its artifacts.
 
 Run a procedure's documented commands and check the results.
 Read script source when reviewing, modifying, or diagnosing the script.
-Use the host's question mechanism when available and ask directly if the host has none.
+Deliver pending questions in the selected interaction mode.
 
 ## Interaction Modes
 
-Interaction flags and gate resolution follow [decision modes](process/decision-modes.md).
+Interaction flags and gate resolution follow [decision modes](process/decision-modes.md), with interactive intake by default and an explicit `non-interactive` mode for reply-based decisions.
 No interaction mode grants permission for network access, installation, overwrite, deletion, commit, or publication.
 A separately gated action still requires its own approval or is skipped per the mode rules.
+
+Timing is armed by default on every operation - close the response with a separate paragraph carrying `<description> operation took <m:ss>`. Naming `no timing` or an equivalent opt-out disarms it for that request only.
 
 ## Operations
 

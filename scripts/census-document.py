@@ -6,7 +6,7 @@ Census only - the agent maps counts to findings, see process/document-audit.md.
 Run this file in place from the skill repository -
 `python <skill-root>/scripts/census-document.py` - and run it on the
 target file. Copy it under a `.tmp.` name into the working repository's
-`temp/` directory (or the repository root when no `temp/` exists) only
+the designated workspace directory (or the repository root when no the designated workspace exists) only
 when the skill root cannot be invoked, and remove the copy afterward.
 
 Usage: python census-document.py <file> [--width N] [--payload-markdown]

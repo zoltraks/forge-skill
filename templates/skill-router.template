@@ -39,7 +39,8 @@ Use the target repository's instructions for its artifacts.
 
 Run a procedure's documented commands and check the results.
 Read script source when reviewing, modifying, or diagnosing the script.
-Use the host's question mechanism when available and ask directly if the host has none.
+Timing is armed by default on every operation - close the response with a separate paragraph carrying `<description> operation took <m:ss>`. Naming `no timing` or an equivalent opt-out disarms it for that request only.
+Deliver pending questions in the selected interaction mode per `process/decision-modes.md`.
 
 ## Interaction Modes
 
@@ -47,7 +48,8 @@ Every operation accepts orthogonal interaction flags named in the request. The
 authoritative matrix is `process/decision-modes.md`.
 
 - **Interactive** (default) - recommendations are shown and material checkpoints ask.
-- **Autonomous** - `autonomous`, `automatic`, `unattended`, or `non-interactive` -
+- **Non-interactive** - `non-interactive` presents each pending decision in prose or JSON and waits for an explicit reply without a host prompt.
+- **Autonomous** - `autonomous`, `automatic`, or `unattended` -
   evidenced recommendations apply without asking, essential inputs and gated
   actions still surface.
 - **Fully autonomous** - `fully autonomous`, `no questions`, or `without asking` -

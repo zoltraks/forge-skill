@@ -2,15 +2,12 @@
 
 ## Purpose
 
-> **Scope:** The context-usage report of {{skill-name}} operations - the context line and
-> the context summary table - printed beside the operation timing report.
+> **Scope:** The evidence-gated context-usage report of {{skill-name}} operations - the context line and the context summary table - printed beside the operation timing report when qualifying evidence exists.
 
-> **Key items:** trigger, context line, context summary table, counters, placement.
+> **Key items:** trigger, qualifying evidence, context line, context summary table, counters, placement.
 
-This file owns how {{skill-title}} reports the context an operation consumed and the context
-now in use.
-Elapsed time, the operations table, the breakdown table, and the timing sentence stay in
-`process/operation-timing.md`.
+This file owns how {{skill-title}} reports exact current context occupancy and evidence-backed operation growth.
+Elapsed time, the operations table, the breakdown table, and the timing sentence stay in `process/operation-timing.md`.
 It never loads `process/json-exchange.md`.
 
 ## Trigger
@@ -24,63 +21,83 @@ It never loads `process/json-exchange.md`.
 | `timing`, `informational` | no           | no                    |
 | no mode named (default)   | no           | no                    |
 
-A mode named on a request without a task stays armed for the session and closes every later
-operation. A mode named on a task request applies to that request only.
-Development mode per `process/skill-development.md` arms the context line and the context summary
-table for every response it produces, from the readiness report on.
-The `context usage` mode alone prints no operations table, because the summary table already
-carries one row per operation. Naming `timing` as well adds the operations table beside it.
-A request asking for the context usage summary alone - "show context usage", "context
-summary" - prints the summary table once without arming a mode.
+A mode named on a request without a task stays armed for the session and closes every later operation. A mode named on a task request applies to that request only.
+A `yes` in the table arms evidence evaluation and any qualifying report elements. It never promises numeric output.
+Development mode per `process/skill-development.md` arms evidence-gated context reporting for every response it produces, from the readiness report on.
+The `context usage` mode alone prints no operations table. Naming `timing` as well adds the operations table beside any qualifying context elements.
+A request asking for the context usage summary alone - "show context usage", "context summary" - evaluates the evidence once without arming a mode.
 
 Context usage never rides along on a response whose request armed no such mode.
 
+## Qualifying Evidence
+
+Only two evidence classes qualify for user-facing context-in-use reporting:
+
+1. Authoritative user-visible current-context occupancy output for the active session.
+2. Verbatim host output explicitly supplied in the active conversation with enough provenance to bind it to the active session and its capture point.
+
+Values visible only to the model are not user-visible.
+Provenance for supplied output names the user-visible host surface or command, the verbatim value, the active-session binding, and the capture point, such as immediately before or immediately after a named operation.
+When any part of that provenance is missing or uncertain, the output does not qualify.
+
+Raw transcripts, rollouts, session stores, databases, logs, API responses, usage objects, hidden or internal runtime annotations, pressure signals, compaction notices, continuation metadata, cumulative usage, billing, cost, or token-consumption figures, per-call API usage, and token estimates never qualify.
+Byte-size, file-size, response-length, and tokenizer heuristics may inform offline capacity planning only. They never produce a `Context in use` value or a growth cell.
+Internal or hidden values are never used for operational control, user-visible reasoning, planning, pacing, batching, deferral, compaction decisions, or claims about remaining capacity.
+The host owns context management and compaction; uncertainty never justifies narrowing an approved task, and only explicit user-visible host state or instruction changes scope.
+
+When no qualifying evidence states exact current occupancy, omit every numeric context element and say once `Context usage is unavailable on this host.`
+
 ## Context Line
 
-`Context in use: <n>k tokens`, followed by the window share - `(<p>% of <w>k)` - when the
-window size is known.
+The context line prints only when qualifying evidence states the exact current occupancy in tokens for the active session:
+
+`Context in use: <n>k tokens`, followed by the window share - `(<p>% of <w>k)` - when the same evidence states the window size at the same capture point.
+
+The evidence source and capture point print adjacent to the line.
+Never interpolate, derive, infer, estimate, or convert another measure into occupancy or window size. The only calculation is exact presentation arithmetic on the stated occupancy and stated window size.
 
 ## Context Summary Table
 
-One row per operation the session has run, in run order, and a closing total row:
+The summary table prints only for a continuous sequence of operations in which every row has qualifying snapshots immediately before and immediately after the operation.
+The first row needs a pre-operation baseline. Both snapshots in every pair carry enough provenance to bind them to the active session and capture points.
+A single snapshot supports the context line only, never the summary table or a growth value.
+If any row in the intended sequence lacks either adjacent capture, omit the table. No blank, inferred, estimated, or placeholder cells ever print.
+
+Never calculate across compaction, clear, rewind, resume, a session boundary, or a missing capture point. Treat compaction as discontinuity. A post-discontinuity snapshot can start a later baseline only for an operation wholly after that discontinuity.
+
+One row per operation in the proven continuous sequence, in run order, and a closing total row:
 
 ```
 | Operation | Consumed | In use after |
 |-----------|---------:|-------------:|
 ```
 
-- `Consumed` - the context the operation added, as `+<n>k` tokens or a window share.
-- `In use after` - the context in use when the operation closed.
+- `Consumed` - the exact after-minus-before difference of the paired occupancy snapshots, as `+<n>k` or `-<n>k` tokens.
+- `In use after` - the exact occupancy stated by the post-operation snapshot.
 
-The table is the context counterpart of the operations table in
-`process/operation-timing.md` and prints beside it, never merged into it.
+The table is the context counterpart of the operations table in `process/operation-timing.md` and prints beside it, never merged into it.
 
 ## Counters
 
-Counters come from the host - a token counter it reports, or one it records in its own session
-store or logs, which counts as exposed even without a dedicated command.
-A session log that records per-message token usage is such a counter.
-An estimate is marked `~`, and the estimate basis - for example read file sizes and response
-lengths - is named once below the table.
-A counter the environment does not expose and no basis can estimate is omitted entirely, never
-reported as `unknown` or another placeholder.
-When every counter is omitted, the context elements do not print, and the response says once
-that context usage is unavailable on this host.
+A counter means user-visible occupancy output that already satisfies the evidence classes above. Internal accounting does not become evidence because a host records it.
+Never discover, read, mine, or interpret session stores, transcripts, rollouts, databases, logs, API responses, usage objects, hidden annotations, pressure signals, compaction metadata, continuation metadata, cumulative usage, billing, cost, per-call usage, or token accounting as context evidence.
+
+For executing-agent-specific recognition of user-visible output, follow `process/agent-common.md` and read only the selected profile. Profiles never expand the qualifying evidence classes, and uncertainty resolves as unavailable.
+
+When exact qualifying snapshot values have already been established, a helper calculator may format the line and table arithmetic. Passing values to a helper does not make them qualify, and provenance remains the agent's contractual duty.
 
 ## Placement
 
-The context elements print before the timing elements of `process/operation-timing.md`, each a
-separate block divided by exactly one blank line:
+The context elements that qualify print before the timing elements of `process/operation-timing.md`, each a separate block divided by exactly one blank line:
 
 1. Context line.
 2. Context summary table.
 
-The timing elements - breakdown table, operations table, and the timing sentence - follow, and
-the timing sentence stays the last sentence of the response.
+When no context line qualifies, the sentence `Context usage is unavailable on this host.` is the only context element and prints once in the same position.
+The timing elements - breakdown table, operations table, and the timing sentence - follow, and the timing sentence stays the last sentence of the response.
 
 ## What Does Not Apply
 
-- No parameter document - context usage never loads `process/json-exchange.md`, and a JSON
-  document emits only in `json` or `diagnostic` mode or on an explicit JSON request.
-- No timing - elapsed time, the operations table, and the heartbeat belong to
-  `process/operation-timing.md`.
+- No parameter document - context usage never loads `process/json-exchange.md`, and a JSON document emits only in `json` or `diagnostic` mode or on an explicit JSON request.
+- No timing - elapsed time, the operations table, and the heartbeat belong to `process/operation-timing.md`.
+- No offline capacity planning - byte-size, file-size, response-length, and tokenizer heuristics may serve separate offline analysis, never this report.

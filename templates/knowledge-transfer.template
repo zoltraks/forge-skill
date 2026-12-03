@@ -138,6 +138,7 @@ No fit is a valid completion: make no filler edit, and report the inventory exte
 
 Present the adoption plan before editing.
 In interactive mode ask the gate through the host's question mechanism per `process/decision-modes.md`, with `Apply` recommended, `Adjust`, and `Cancel` as the options.
+In non-interactive mode, present the same gate in prose or JSON and wait for an explicit reply.
 
 The `Adjust` option accepts a correction to the plan and re-presents the revised plan.
 The `Cancel` option stops the operation with no write.

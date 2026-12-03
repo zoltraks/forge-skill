@@ -54,7 +54,7 @@ The member contract on top of the universal set:
 | `process/skill-activation.md`   | Bare-activation standby contract                               |
 | `process/json-exchange.md`      | Parameter exchange contract                                    |
 | `process/operation-timing.md`   | Elapsed-time report contract                                   |
-| `process/context-usage.md`      | Context line and context summary table contract                |
+| `process/context-usage.md`      | Evidence-gated context line and context summary table contract |
 | `process/operation-catalog.md`  | Operations surface contract - the canonical operations table   |
 | `process/session-review.md`     | Improvement-routine contract                                   |
 | `process/knowledge-transfer.md` | External-source knowledge extraction and adoption              |

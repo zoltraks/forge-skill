@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "check_references": {
+    "excluded_dirs": ["docs", "references", "templates"],
+    "excluded_paths": ["CHANGELOG.md"]
+  }
+}

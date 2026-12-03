@@ -19,6 +19,7 @@ import json
 import re
 import sys
 from pathlib import Path
+from typing import Optional
 
 ALLOWED_FIELDS = {"name", "description", "license", "compatibility", "metadata", "allowed-tools"}
 REFERENCE_PATTERN = re.compile(
@@ -36,8 +37,65 @@ SHARED_PROCEDURES = [
     "process/knowledge-transfer.md",
     "process/operation-catalog.md",
     "process/decision-modes.md",
+    "process/parallel-execution.md",
+    "process/skill-housekeeping.md",
+    "process/self-healing.md",
+    "process/skill-development.md",
     "process/skill-update.md",
 ]
+
+
+CONTEXT_REQUIRED_MARKERS = (
+    "only two evidence classes qualify for user-facing context-in-use reporting",
+    "authoritative user-visible current-context occupancy output for the active session",
+    "verbatim host output explicitly supplied in the active conversation",
+    "values visible only to the model are not user-visible",
+    "never used for operational control",
+    "immediately before and immediately after the operation",
+    "treat compaction as discontinuity",
+    "context usage is unavailable on this host",
+)
+
+AGENT_EVIDENCE_MARKERS = {
+    "process/agent-common.md": (
+        "profiles never expand the qualifying evidence classes",
+        "uncertainty resolves as unavailable",
+        "never used for operational control",
+    ),
+    "process/agent-devin.md": (
+        "context usage is unavailable on devin unless the active request explicitly supplies qualifying verbatim user-visible output",
+        "never use values visible only to the model",
+    ),
+    "process/agent-codex.md": (
+        "only explicitly supplied verbatim user-visible codex output values qualify",
+        "never discover, select, read, or mine rollout files",
+        "never use token_count",
+        "last_token_usage",
+    ),
+    "process/agent-claude.md": (
+        "only explicitly supplied verbatim user-visible claude code output values qualify",
+        "never discover, read, or mine .claude/projects transcripts",
+        "never sum or convert usage object fields",
+    ),
+    "process/agent-portable.md": (
+        "use only the two qualifying evidence classes",
+        "no estimate basis qualifies",
+    ),
+}
+
+OBSOLETE_CONTEXT_AUTHORIZATIONS = (
+    "A measured or explicitly marked estimate counts as usable",
+    "counts as exposed even without a dedicated command",
+    "A session log that records per-message token usage is such a counter",
+    "An estimate is marked",
+    "sound estimate basis",
+)
+
+POSITIVE_INTERNAL_EVIDENCE_PATTERNS = (
+    re.compile(r"(?:^|(?<=[.!?]\s))(?:use|read|mine|discover|parse|match)\s+[^.]{0,180}\b(?:rollout|token_count|last_token_usage|usage object|internal metadata|session log|session store|transcript)\b", re.IGNORECASE),
+    re.compile(r"(?:^|(?<=[.!?]\s))the context snapshot\s+sums\b", re.IGNORECASE),
+)
+
 
 REQUIRED_FILES = [
     "SKILL.md",
@@ -45,6 +103,8 @@ REQUIRED_FILES = [
     "README.md",
     "LICENSE",
     "scripts/check-update.py",
+    "scripts/check-all.py",
+    "scripts/check-all.json",
     "evals/evals.json",
 ]
 
@@ -67,6 +127,18 @@ ASTRA_MARKERS = [
     "process/skill-activation.md",
 ]
 
+BOUNDARY_REFERENCES = (
+    (re.compile(r"(?<![a-z0-9])work[/\\]"), "work/ path"),
+    (re.compile(r"(?<![a-z0-9])lookup[/\\]"), "lookup/ path"),
+    (re.compile(r"`(?:[^`\s]*[/\\])?(?:work|lookup)(?:[/\\][^`\s]*)?`", re.I), "backticked work/lookup"),
+    (re.compile(r"(?<![a-z0-9])[a-zA-Z](?::|%3a)[\\/]", re.I), "Windows absolute path"),
+    (re.compile(r"(?<![a-z0-9:])(?:/home|/Users|/root)/"), "POSIX absolute path"),
+    (re.compile(r"(?<![a-z0-9])~/"), "home-relative path"),
+)
+WORKSPACE_REFERENCES = (
+    (re.compile(r"(?<![a-z0-9])[a-z0-9]+-skill(?![a-z0-9.])", re.I), "sibling skill repository"),
+)
+
 # Conventional names exempt from the two-word advisory.
 NAMING_EXEMPTIONS = {
     "SKILL.md", "AGENTS.md", "README.md", "CHANGELOG.md", "LICENSE",
@@ -88,7 +160,7 @@ def parse_frontmatter(text: str, issues: list[str]) -> tuple[dict[str, str], str
     raw = match.group(1).splitlines()
     fields: dict[str, str] = {}
     nested: dict[str, str] = {}
-    current_map: str | None = None
+    current_map: Optional[str] = None
     index = 0
     while index < len(raw):
         line = raw[index]
@@ -132,7 +204,7 @@ def parse_frontmatter(text: str, issues: list[str]) -> tuple[dict[str, str], str
 
 
 def validate_frontmatter(root: Path, fields: dict[str, str], issues: list[str],
-                         profile: str) -> None:
+                         profile: str = "astra") -> None:
     missing = {"name", "description"} - fields.keys()
     for key in sorted(missing):
         issue(f"frontmatter is missing required field: {key}", issues)
@@ -168,8 +240,14 @@ def validate_frontmatter(root: Path, fields: dict[str, str], issues: list[str],
     if compatibility and len(compatibility) > 500:
         issue(f"compatibility is {len(compatibility)} characters, maximum is 500", issues)
 
-    if profile == "astra" and "metadata.version" not in fields:
+    version = fields.get("metadata.version", "")
+    if profile == "astra" and not version:
         issue("frontmatter metadata carries no version", issues)
+    elif version:
+        if not re.fullmatch(r"\d+\.\d+\.\d+", version):
+            issue("metadata.version must use three-part <major>.<minor>.<patch> format", issues)
+        elif any(int(part) > 9 for part in version.split(".")[1:]):
+            issue("metadata.version minor and patch components roll over at 9", issues)
 
 
 def referenced_paths(body: str) -> set[str]:
@@ -203,6 +281,53 @@ def validate_structure(root: Path, issues: list[str], profile: str) -> None:
         for term in ("autonomous", "fully autonomous", "verbose"):
             if term not in content:
                 issue(f"decision-modes.md does not document '{term}'", issues)
+
+
+def normalized_prose(text: str) -> str:
+    return re.sub(r"\s+", " ", text).strip().lower().replace("`", "")
+
+
+def negative_reference(normalized: str, start: int) -> bool:
+    prefix = normalized[max(0, start - 90):start]
+    boundary = max(prefix.rfind("."), prefix.rfind("!"), prefix.rfind("?"))
+    sentence_prefix = prefix[boundary + 1:]
+    return bool(re.search(r"\b(?:never|do not|does not|prohibit|prohibited|reject|rejected)\b", sentence_prefix))
+
+
+def validate_context_evidence(root: Path, issues: list[str], profile: str) -> None:
+    if profile != "astra":
+        return
+    context_path = root / "process" / "context-usage.md"
+    texts: dict[str, str] = {}
+    if context_path.is_file():
+        texts["process/context-usage.md"] = context_path.read_text(encoding="utf-8")
+        normalized = normalized_prose(texts["process/context-usage.md"])
+        for marker in CONTEXT_REQUIRED_MARKERS:
+            if marker not in normalized:
+                issue(f"context-usage.md missing evidence-contract marker: {marker}", issues)
+    for relative, markers in AGENT_EVIDENCE_MARKERS.items():
+        path = root / relative
+        if not path.is_file():
+            issue(f"agent evidence profile missing: {relative}", issues)
+            continue
+        text = path.read_text(encoding="utf-8")
+        texts[relative] = text
+        normalized = normalized_prose(text)
+        for marker in markers:
+            if marker not in normalized:
+                issue(f"{relative} missing evidence prohibition: {marker}", issues)
+
+    for relative, text in texts.items():
+        normalized = normalized_prose(text)
+        for phrase in OBSOLETE_CONTEXT_AUTHORIZATIONS:
+            needle = phrase.lower()
+            start = normalized.find(needle)
+            if start >= 0 and not negative_reference(normalized, start):
+                issue(f"{relative} authorizes obsolete context evidence: {phrase}", issues)
+        for pattern in POSITIVE_INTERNAL_EVIDENCE_PATTERNS:
+            match = pattern.search(normalized)
+            if match and not negative_reference(normalized, match.start()):
+                issue(f"{relative} instructs use of internal context evidence: {match.group(0)[:90]}", issues)
 
 
 def validate_body(root: Path, body: str, issues: list[str]) -> None:
@@ -377,14 +502,69 @@ def validate_json_files(root: Path, issues: list[str]) -> None:
             issue(f"invalid JSON at {relative}: {error}", issues)
 
 
+def load_validator_config(root: Path, config_arg: Optional[str], issues: list[str]) -> dict:
+    path = Path(config_arg).resolve() if config_arg else root / "scripts" / "tooling.json"
+    if not path.is_file():
+        return {}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as error:
+        issue(f"scripts/tooling.json is not valid JSON: {error}", issues)
+        return {}
+    if not isinstance(data, dict):
+        issue("scripts/tooling.json root must be an object", issues)
+        return {}
+    config = data.get("validate_skill", data)
+    return config if isinstance(config, dict) else {}
+
+
+def without_urls(text: str) -> str:
+    text = re.sub(r"\[[^\]]*\]\(https?://[^)]+\)", "", text)
+    text = re.sub(r"<https?://[^>]+>", "", text)
+    return re.sub(r"https?://\S+", "", text)
+
+
+def validate_boundaries(root: Path, fields: dict[str, str], issues: list[str],
+                        authoring: bool) -> None:
+    skipped = {"work", ".git", "node_modules", "__pycache__"}
+    own_name = (fields.get("name") or "").lower()
+    patterns = BOUNDARY_REFERENCES + (WORKSPACE_REFERENCES if authoring else ())
+    for path in sorted(root.rglob("*")):
+        if not path.is_file() or any(part in skipped for part in path.parts):
+            continue
+        if path.resolve() == Path(__file__).resolve():
+            continue
+        try:
+            text = path.read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            continue
+        cleaned = without_urls(text)
+        for pattern, label in patterns:
+            for match in pattern.finditer(cleaned):
+                token = match.group(0).lower()
+                if own_name and token == own_name:
+                    continue
+                if token.endswith("-skill") and not (root.parent / match.group(0)).is_dir():
+                    continue
+                issues.append(
+                    f"{path.relative_to(root).as_posix()} contains prohibited reference {label!r}"
+                )
+                break
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("skill_dir", help="skill directory to validate")
+    parser.add_argument("skill_dir", nargs="?", default=None,
+                        help="skill directory to validate (default: the parent of scripts/)")
     parser.add_argument("--profile", choices=["astra", "spec"], default="astra",
                         help="layout profile to enforce (default: astra)")
+    parser.add_argument("--authoring", action="store_true",
+                        help="also enforce configured authoring-workspace boundary checks")
+    parser.add_argument("--config", default=None,
+                        help="validator policy JSON (default: scripts/tooling.json in the target)")
     args = parser.parse_args()
 
-    root = Path(args.skill_dir).resolve()
+    root = Path(args.skill_dir).resolve() if args.skill_dir else Path(__file__).resolve().parent.parent
     skill_file = root / "SKILL.md"
     issues: list[str] = []
     if not root.is_dir():
@@ -394,12 +574,24 @@ def main() -> int:
     else:
         text = skill_file.read_text(encoding="utf-8")
         fields, body = parse_frontmatter(text, issues)
+        config = load_validator_config(root, args.config, issues)
+        extra_required = config.get("extra_required_files", [])
+        if isinstance(extra_required, list):
+            for relative in extra_required:
+                if isinstance(relative, str) and not (root / relative).is_file():
+                    issue(f"required file missing: {relative}", issues)
+        configured_dirs = config.get("known_dirs", [])
+        if isinstance(configured_dirs, list):
+            KNOWN_DIRS.update(item for item in configured_dirs if isinstance(item, str))
         validate_frontmatter(root, fields, issues, args.profile)
         validate_body(root, body, issues)
         validate_structure(root, issues, args.profile)
+        validate_context_evidence(root, issues, args.profile)
         validate_naming(root, issues, args.profile)
         validate_evals(root, fields, issues, args.profile)
         validate_json_files(root, issues)
+        if config.get("boundary_checks") or args.authoring:
+            validate_boundaries(root, fields, issues, args.authoring)
 
     # Printed last so a truncated tail of the output still shows it.
     mismatch = None

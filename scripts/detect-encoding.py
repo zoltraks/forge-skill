@@ -4,8 +4,7 @@
 Run this file in place from the skill repository -
 `python <skill-root>/scripts/detect-encoding.py` - and run it on the
 target file before editing. Copy it under a `.tmp.` name into the
-working repository's `temp/` directory (or the repository root when no
-`temp/` exists) only when the skill root cannot be invoked, and remove
+working repository's designated workspace directory (or the repository root when none exists) only when the skill root cannot be invoked, and remove
 the copy afterward.
 
 Usage: python detect-encoding.py <file>

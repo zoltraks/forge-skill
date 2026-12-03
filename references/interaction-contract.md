@@ -14,17 +14,17 @@ Read the sections the task needs - grep the `## ` heading for `Detection` or `Re
 
 ## The Contract
 
-Interactive intake is the default - a request may name a quieter mode, but absent such a name the agent asks.
+Interactive intake is the default. Explicit non-interactive intake presents the decision and awaits a reply without opening a host prompt.
 
-Every material confirmation or selection emits as an option question, never as a prose-only proceed request and never as a silent apply.
+Every pending material confirmation or selection carries explicit options. A required approval stays pending until the user expressly answers it or an eligible autonomous procedure resolves it.
 
 **Delivery channel**
 
-A question is delivered through the host's own question mechanism (a dedicated ask or question tool) whenever the host provides one.
+A question in interactive mode is delivered through the host's own question mechanism whenever available, including questions also shown in JSON or verbose output.
 
-A reply that ends by waiting on a choice carries a pending surface, and naming options in reply prose is not asking them.
+Ask directly when the host cannot deliver an interactive prompt.
 
-A question appends to the tail of the reply in prose where the host offers no question mechanism, and may append under the skill's verbose or expanded-reporting mode where the added explanation belongs with the question.
+In non-interactive mode, present each pending decision and its choices in prose or JSON and wait for an explicit reply.
 
 Every appended question names its recommendation.
 A question appended under the verbose mode also states what the question decides and the consequences each answer carries.
@@ -33,7 +33,7 @@ A question appended under the verbose mode also states what the question decides
 
 - One question carries at most four selectable entries.
 - The last entry is usually a cancel-class option - `Cancel`, `Pause`, `Skip`, `None`, `Break`, `Stop` - which means no answer was given and the operation pauses for the next user prompt.
-- A `Proceed` entry may replace the cancel entry where skipping is meaningful - it accepts every recommendation and answers this and all remaining questions at once.
+- A `Proceed` entry may replace the cancel entry where skipping is meaningful. It accepts routine recommendations and leaves required approvals pending, as do blank or omitted answers and defaults.
 - Questions are single-answer or multi-answer - the surface states which it is.
 
 **Paging**
@@ -57,7 +57,7 @@ A cancel-class selection ends the questionnaire immediately.
 
 **Resume**
 
-A canceled questionnaire repeats on a `repeat` call - the agent re-emits the last question and continues the questionnaire and the task it was working on.
+On `repeat`, reissue the pending gate or the last canceled question in the current mode.
 
 **JSON parity**
 
@@ -71,8 +71,7 @@ Classify the target's corpus for question-surface coverage.
 - **Partial** - questions are asked but one or more rules are unrecorded - the gap names each missing rule, never the whole contract.
 - **Absent** - no question-surface instruction exists anywhere in the corpus.
 
-Observed transcripts outweigh recorded text:
-a session trace showing options named in reply prose classifies the delivery rule as unrecorded, whatever the corpus claims.
+Observed transcripts outweigh recorded text. Classify an interactive run that omits an available host prompt as a delivery gap, including when its options appeared in JSON or prose.
 
 A skill that never asks questions - a purely mechanical generator, a validator wrapper - has no surface to cover and reports `FALSE_POSITIVE`.
 

@@ -15,9 +15,10 @@ Read the sections the task needs - grep the `## ` heading for `Modes` or `Proced
 
 ## Modes
 
-The review accepts the shared review flags named in the request - "improve forge-skill from this session, autonomously".
+The review uses interactive intake by default and accepts the shared decision modes and reporting flag.
 
-- **Autonomous** - `autonomous`, `automatic`, `unattended`, or `non-interactive`.
+- **Non-interactive** - `non-interactive`. Present each pending review gate in prose or JSON and wait for an explicit reply without opening a host prompt.
+- **Autonomous** - `autonomous`, `automatic`, or `unattended`.
   Every gate in this procedure resolves to its recommended option without waiting, and the completion report carries a `Decisions:` list naming each resolved surface and the option taken.
 - **Verbose** - `verbose`. Every surface additionally reports the full option list and the rationale for the recommended choice, whether the surface was asked or auto-resolved.
 
@@ -26,7 +27,7 @@ Autonomous plus verbose resolves every gate and reports all options.
 
 Autonomous mode resolves only this procedure's own gates: it never commits, and a session that yields no findings still reports and stops rather than inventing changes.
 
-The wider interaction modes of `process/decision-modes.md` apply to operation-mode work, this procedure keeps the shared two-flag review contract the collection expects.
+The review uses `process/decision-modes.md` for question delivery.
 
 ## Procedure
 
@@ -53,7 +54,7 @@ findings describe the lesson with skill-owned examples, never with names or path
 
 Report the findings and the proposed changes per rule file.
 
-Ask for approval before editing.
+Obtain approval before editing. In interactive mode, ask through the host question mechanism when available and ask directly otherwise. In non-interactive mode, present the gate and wait for the user to reply.
 Under JSON exchange the gate emits as the `session-review-approval` `choice` parameter per `process/json-exchange.md`.
 
 The gate offers `Apply` (recommended), `Adjust`, and `Cancel`.

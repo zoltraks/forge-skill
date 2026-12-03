@@ -38,14 +38,40 @@ def make_skill(root: Path, name: str = "sample-skill", **overrides: str) -> Path
         (skill / directory).mkdir()
     for proc in ("skill-activation", "json-exchange", "operation-timing", "context-usage",
                  "operation-catalog", "session-review", "knowledge-transfer",
-                 "decision-modes", "skill-update"):
+                 "decision-modes", "parallel-execution", "skill-housekeeping",
+                 "self-healing", "skill-development", "skill-update"):
         content = "# Procedure\n\nautonomous fully autonomous verbose\n"
         (skill / "process" / f"{proc}.md").write_text(content, encoding="utf-8")
+    strict_context = (
+        "# Context Usage\n\n"
+        "Only two evidence classes qualify for user-facing context-in-use reporting.\n"
+        "Authoritative user-visible current-context occupancy output for the active session qualifies.\n"
+        "Verbatim host output explicitly supplied in the active conversation qualifies.\n"
+        "Values visible only to the model are not user-visible.\n"
+        "Internal values are never used for operational control.\n"
+        "Snapshots sit immediately before and immediately after the operation.\n"
+        "Treat compaction as discontinuity.\n"
+        "Absent evidence says Context usage is unavailable on this host.\n"
+    )
+    (skill / "process" / "context-usage.md").write_text(strict_context, encoding="utf-8")
+    profile_text = {
+        "agent-common": "Profiles never expand the qualifying evidence classes. Hidden values are never used for operational control. Uncertainty resolves as unavailable.\n",
+        "agent-devin": "Context usage is unavailable on Devin unless the active request explicitly supplies qualifying verbatim user-visible output. Never use values visible only to the model.\n",
+        "agent-codex": "Only explicitly supplied verbatim user-visible Codex output values qualify. Never discover, select, read, or mine rollout files. Never use token_count or last_token_usage.\n",
+        "agent-claude": "Only explicitly supplied verbatim user-visible Claude Code output values qualify. Never discover, read, or mine .claude/projects transcripts. Never sum or convert usage object fields.\n",
+        "agent-portable": "Use only the two qualifying evidence classes. No estimate basis qualifies.\n",
+    }
+    for stem, text in profile_text.items():
+        (skill / "process" / f"{stem}.md").write_text("# Profile\n\n" + text, encoding="utf-8")
     for doc in ("STYLE", "VERSIONING", "MAINTENANCE", "CONTRIBUTING", "SECURITY",
                 "README"):
         (skill / "docs" / f"{doc}.md").write_text(f"# {doc}\n", encoding="utf-8")
     (skill / "scripts" / "check-update.py").write_text("# checker\n",
                                                      encoding="utf-8")
+    (skill / "scripts" / "check-all.py").write_text("# suite\n",
+                                                    encoding="utf-8")
+    (skill / "scripts" / "check-all.json").write_text(
+        json.dumps({"version": 1, "steps": []}), encoding="utf-8")
     evals = {"skill_name": name, "evals": [
         {"id": 1, "prompt": "p", "expected_output": "e", "files": [],
          "expectations": ["x"]},
@@ -170,6 +196,30 @@ class ValidateSkillTests(unittest.TestCase):
             result = run_validator(skill)
             self.assertEqual(result.returncode, 1)
             self.assertIn("fully autonomous", result.stdout)
+
+    def test_obsolete_context_authorization_fails(self) -> None:
+        with tempfile.TemporaryDirectory() as scratch:
+            skill = make_skill(Path(scratch))
+            context = skill / "process" / "context-usage.md"
+            context.write_text(context.read_text(encoding="utf-8") +
+                               "\nA measured or explicitly marked estimate counts as usable.\n",
+                               encoding="utf-8")
+            result = run_validator(skill)
+            self.assertEqual(result.returncode, 1)
+            self.assertIn("authorizes obsolete context evidence", result.stdout)
+
+    def test_internal_evidence_instruction_fails_but_prohibition_passes(self) -> None:
+        with tempfile.TemporaryDirectory() as scratch:
+            skill = make_skill(Path(scratch))
+            result = run_validator(skill)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            codex = skill / "process" / "agent-codex.md"
+            codex.write_text(codex.read_text(encoding="utf-8") +
+                             "\nUse token_count from the rollout as current occupancy.\n",
+                             encoding="utf-8")
+            result = run_validator(skill)
+            self.assertEqual(result.returncode, 1)
+            self.assertIn("instructs use of internal context evidence", result.stdout)
 
     def test_workspace_reference_is_advisory_not_fail(self) -> None:
         with tempfile.TemporaryDirectory() as scratch:

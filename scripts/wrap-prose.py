@@ -13,8 +13,8 @@ code, indented code blocks, frontmatter, and embedded payload documents.
 
 Run this file in place from the skill repository -
 `python <skill-root>/scripts/wrap-prose.py` - and run it on the document
-file. Copy it under a `.tmp.` name into the working repository's `temp/`
-directory (or the repository root when no `temp/` exists) only when the
+file. Copy it under a `.tmp.` name into the working repository's the designated workspace
+directory (or the repository root when no the designated workspace exists) only when the
 skill root cannot be invoked, and remove the copy afterward.
 
 Usage: python wrap-prose.py <file.md> [--width N] [--payload-markdown]

@@ -9,7 +9,7 @@
 This file is the authoritative definition of the interaction modes named in `SKILL.md`.
 Every operation-mode procedure resolves its question surfaces through this matrix.
 
-The session review keeps the shared two-flag review contract of `process/session-review.md`, the `autonomous` and `verbose` semantics there and here are the same.
+The session review uses this delivery contract and its own gate resolution in `process/session-review.md`.
 
 Read the sections the task needs - grep the `## ` heading for `The Matrix` or `Worked Examples`.
 
@@ -18,6 +18,8 @@ Read the sections the task needs - grep the `## ` heading for `The Matrix` or `W
 Classify the operation first, then select the interaction mode once at intake and carry it through the run, including resume.
 
 - An explicit "fully autonomous", "no questions", or "without asking" wins over a bare "autonomous".
+- An explicit `non-interactive` request selects reply-based intake without host prompts.
+- With no interaction mode named, use interactive mode.
 - The `verbose` mode modifies reporting, never authorization.
 - Explicit user instructions and governing project rules outrank detected defaults.
 - A bare activation with no task stays informational standby in every mode - no decision surfaces exist to resolve.
@@ -27,21 +29,24 @@ Classify the operation first, then select the interaction mode once at intake an
 | Interaction mode      | Routine decisions and phase checkpoints                                     | Essential missing inputs                                           | Separately gated actions                                                  |
 |-----------------------|-----------------------------------------------------------------------------|--------------------------------------------------------------------|---------------------------------------------------------------------------|
 | Interactive (default) | Show recommendations and ask at material checkpoints.                       | Ask before dependent work.                                         | Seek the required permission.                                             |
+| Non-interactive       | Present each pending decision in prose or JSON and await a reply.           | Present the missing input and await a reply.                       | Present the approval and await an explicit reply.                         |
 | Autonomous            | Choose each evidenced recommendation without asking, explain inline.        | Ask only if there is no safe, usable default.                      | Seek the required permission.                                             |
 | Fully autonomous      | Choose each evidenced recommendation without any questions, explain inline. | Skip the blocked step and dependents, continue and report partial. | Skip the unauthorized action and dependents, continue and report partial. |
 
 A material checkpoint is a point where the run changes what it produces - the gathering plan, the architecture design, the generation write - not every routine sub-step.
 
-An interactive question is delivered through the host's own question mechanism - a dedicated ask or question tool - whenever the host provides one.
-A reply that ends by waiting on a choice carries a pending surface, and naming options in prose is not asking them.
-A question appends to the tail of the reply in prose where the host offers no question mechanism, and may append under `verbose` where the explanation the mode adds belongs with the question.
-Every appended question names its recommendation.
-A question appended under `verbose` also states what the question decides and the consequences each answer carries.
+Deliver each interactive question through the host's own question mechanism when available, including questions also shown in JSON or verbose output.
+
+Ask directly in the reply when the host cannot deliver a prompt, with the options and recommendation.
+
+In non-interactive mode, present each pending decision, choices, and recommendation in prose or JSON, keep the host prompt closed, and await an explicit reply.
+
+Under `verbose`, also state what the question decides and the consequences of each answer.
 
 An interactive question lists at most four entries and ends with a cancel-class entry - `Cancel`, `Pause`, `Skip`, `None`, `Break`, or `Stop` - which means no answer and pauses the operation for the next user prompt.
 Five or more candidates page the question: non-final pages end with `Next`, the final page carries the cancel entry, and a page asks only after `Next` was selected.
-A `Proceed` entry may replace the cancel entry, accepting every recommendation and answering the current and remaining questions at once.
-A canceled questionnaire resumes on `repeat` - the last question is re-asked and the task continues.
+A `Proceed` entry may replace the cancel entry where skipping is meaningful, and accepts routine recommendations only.
+A `repeat` request reissues the pending gate in the current mode, or reissues the last question after cancellation.
 A `selection` answer mixing a no-answer entry with content entries warns and re-asks.
 
 ## Resolution Precedence
@@ -77,12 +82,14 @@ It never adds a question, changes a selected answer, or changes permissions.
 
 It never emits the JSON parameter document, which belongs to `json` and `diagnostic` mode per `process/json-exchange.md`.
 The `diagnostic` mode is `verbose` plus that document.
-The context line and context summary table these modes print follow `process/context-usage.md`.
+These modes evaluate context evidence per `process/context-usage.md`; any context line and context summary table prints only when that evidence contract is satisfied.
 
 ## Permission Boundary
 
 No mode grants permission to access the network, install tools, use credentials, overwrite existing data, delete files, publish, or commit.
 Even on a no-question run, a separately gated action requires its own approval or is skipped.
+
+In interactive or non-interactive mode, required approvals stay pending until the user expressly selects or states a decision. A blank or omitted answer, a default, or `Proceed` leaves the approval pending.
 
 A requested upstream check runs when network access is already authorized. When it is not, fully autonomous mode records a `network-check-skipped` decision instead of fetching or asking, then uses the loaded router.
 

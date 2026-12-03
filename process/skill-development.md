@@ -21,7 +21,7 @@ A bare `work on forge-skill` names no operation and stays the plain standby of `
 1. Sample the host clock before any other step and keep the start time for the closing timing line.
 2. Run the update check per `process/skill-update.md` - development mode is a named trigger - then use the resulting checkout.
 3. Report readiness - repository state, version, and any uncommitted in-flight work the tree carries.
-   Close the report with the context report of `process/context-usage.md` - the context line and the context summary table - then a separate paragraph `Development startup operation took <m:ss>`, measured from the step 1 sample.
+   Close the report with the evidence-gated context report of `process/context-usage.md` - any qualifying context line and context summary table - then a separate paragraph `Development startup operation took <m:ss>`, measured from the step 1 sample.
 4. Proceed with a supplied change or wait for the specification.
 
 ## The Specification
@@ -48,5 +48,5 @@ On the fly means in place: the adjustment lands in the skill's own instruction d
 - An `improvement` flag on the request arms the working mode above - it never triggers the session-review gather on its own.
 - A `training` flag on the request arms the working mode above - it never triggers the session-review gather on its own.
 - Development startup loads `process/context-usage.md` for the context report and `process/operation-timing.md` for the timing line, and never loads `process/json-exchange.md` unless `json` or `diagnostic` mode is named.
-- Timing follows `process/operation-timing.md` - the readiness report times the local development startup, and every later development response samples the clock when it starts and closes with the context report and its own `<description> operation took <m:ss>` paragraph, including a response that ends on a pending question.
+- Timing follows `process/operation-timing.md` - the readiness report times the local development startup, and every later development response samples the clock when it starts and closes with the evidence-gated context report and its own `<description> operation took <m:ss>` paragraph, including a response that ends on a pending question.
   A development response that never sampled its start reports that the timing was not measured, never an estimate.

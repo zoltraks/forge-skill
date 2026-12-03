@@ -15,8 +15,7 @@ blank line - intended for deliberate examples of misalignment.
 Run this file in place from the skill repository -
 `python <skill-root>/scripts/align-comments.py` - and run it on the
 document file, verify the block. Copy it under a `.tmp.` name into the
-working repository's `temp/` directory (or the repository root when no
-`temp/` exists) only when the skill root cannot be invoked, and remove
+working repository's designated workspace directory (or the repository root when none exists) only when the skill root cannot be invoked, and remove
 the copy afterward.
 
 Usage: python align-comments.py <document.md> [--check] [--compact] [--payload-markdown]

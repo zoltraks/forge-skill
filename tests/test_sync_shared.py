@@ -99,6 +99,20 @@ class SyncSharedTests(unittest.TestCase):
             after = run_sync(str(root), SHARED)
             self.assertIn("drift=0", after.stdout)
 
+    def test_batch_paths_report_each_file(self) -> None:
+        with tempfile.TemporaryDirectory() as scratch:
+            root = make_collection(scratch)
+            member = make_member(root, "member-a")
+            other = member / "process" / "shared.md"
+            other.parent.mkdir(parents=True, exist_ok=True)
+            other.write_text("shared markdown\n", encoding="utf-8")
+            make_member(root, "member-b")
+            result = run_sync(str(root), SHARED, "process/shared.md")
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertEqual(result.stdout.count("canonical=member-a"), 2)
+            self.assertIn("file=scripts/tool.py", result.stdout)
+            self.assertIn("file=process/shared.md", result.stdout)
+
     def test_relpath_escape_refused(self) -> None:
         with tempfile.TemporaryDirectory() as scratch:
             root = make_collection(scratch)

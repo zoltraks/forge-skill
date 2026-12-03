@@ -2,8 +2,7 @@
 
 ## Purpose
 
-> **Scope:** Emit and consume machine-readable parameter documents in place of, or
-> alongside, the question surfaces of the document and maintenance workflows.
+> **Scope:** Format pending document and maintenance decisions and their answers as machine-readable parameter documents.
 
 > **Key items:** emission trigger, JSON mode output, emitted document, parameter
 > catalog, returned document, authority
@@ -13,9 +12,7 @@ consumes JSON answers.
 
 ## When To Emit
 
-When the request asks for the questions, settings, or parameters "in JSON", "as
-JSON", or another machine-readable format, emit a parameter document instead of
-the question prompts.
+When the request asks for the questions, settings, or parameters "in JSON", "as JSON", or another machine-readable format, emit a parameter document and keep the selected interaction mode.
 
 Detection and default resolution still run first: the document contains only the
 questions that are actually pending in this session.
@@ -43,11 +40,13 @@ It exposes the intake state and never creates a question.
 When no surface is pending, nothing emits - no parameter document, no
 pending-decisions note, and no question prompts.
 
-The emission order is fixed: the JSON document first, then a text description of
-the pending decisions, then the question prompts.
+Emit the JSON document first, then a text description of the pending decisions, then any prompts required by the interaction mode.
 
-The question prompts still run. The emitted document does not replace the
-question flow.
+In interactive mode, ask pending questions through the host's question mechanism when available, and ask directly otherwise.
+
+In non-interactive mode, present pending decisions and choices in the document and await an explicit reply without opening a host prompt.
+
+Reissue the pending decision when the user asks to see it again, using the current mode.
 
 ## Emitted Document
 
@@ -82,8 +81,7 @@ key is always the last key of the object.
   menu lists at most three candidates plus a trailing
   `Cancel - abort the operation` entry, and `Cancel` is never the `default`.
 - `open` - whether the answer is open to free text beyond the listed options.
-- `default` - the option letter or suggested text applied when the answer stays
-  empty - for `selection`, the array of letters that are pre-checked.
+- `default` - the recommendation. A routine question may apply it when the answer stays empty, and a `selection` uses an array of pre-checked option letters.
 
 ```json
 {
@@ -132,10 +130,13 @@ condensed object keyed by parameter `id`. Each array entry requires only `id` an
 `answer` - an option letter for `choice`, an array of letters for `selection`, or
 free text for `text`; other keys may be echoed or omitted.
 
-An empty or missing `answer` - including an `id` absent from the condensed
-object - applies the parameter's `default`. Entries or keys with an unknown `id`
-are ignored, as is an answer for a parameter whose `when` is unsatisfied.
-Answering "use defaults" applies every `default` value.
+An empty or missing `answer` applies a routine parameter's `default` value, including when its `id` is absent from the condensed object.
+
+Ignore unknown IDs and answers to parameters whose `when` is unsatisfied.
+
+Answering "use defaults" or selecting `Proceed` applies routine recommendations only.
+
+In interactive and non-interactive mode, a required approval needs an explicit answer. A blank or omitted answer, a default, or `Proceed` leaves it pending.
 
 A returned document is accepted whenever it appears - on any question surface, on
 its own or embedded inside a natural-language reply. Natural language surrounding
@@ -161,15 +162,12 @@ resolved default.
 
 ## Authority
 
-The emitted document is the single intake surface for its run: parameters shown
-in JSON are not asked again in prose, and parameters not yet pending do not
-appear.
+The emitted document formats pending questions under `process/decision-modes.md` and grants no authorization.
 
 The answering side's document overrides defaults, and the type rule files
 override both when they conflict.
 
-Skipping the document and answering in prose is always valid - the exchange is a
-format, not a gate.
+The user may answer in prose or with an explicit JSON value for the pending parameter.
 
 ## What Does Not Apply
 

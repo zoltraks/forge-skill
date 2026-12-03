@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.6.9] - 2026-12-02
+
+### Changed
+
+- Shared context reporting is evidence-gated and admits only authoritative user-visible occupancy output or explicitly supplied verbatim user-visible host output bound to the active session and capture point. Forge and generated Astra skills prohibit transcripts, rollouts, logs, internal usage metadata, cumulative accounting, and estimates as context evidence.
+- Regression cases cover unavailable defaults, hidden pressure rejection, explicit single and adjacent snapshots, cumulative and estimate rejection, and missing adjacency.
+- Interactive intake asks through the host even when JSON is also emitted. Explicit non-interactive intake waits for a reply without opening a host prompt, and both modes require an explicit answer at approval gates.
+- Generated members and collections carry the updated interaction and session-review rules.
+- Shared maintenance tooling is consolidated around the byte-vendored check-all engine, machine-readable update check, structural validator, reference checker, contents checker, and Markdown editorial battery. Member-specific scan policy now lives in versioned JSON configuration.
+- `templates/skill-check-all.template` and `templates/skill-check-all-config.template` join the generation map, and the updater and validator templates match their consolidated shipped scripts.
+
 ## [0.6.8] - 2026-12-02
 
 ### Added

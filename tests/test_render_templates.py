@@ -202,6 +202,20 @@ class RenderTemplatesTests(unittest.TestCase):
             ):
                 self.assertIn(f"(process/{procedure}.md)", task_entry)
             self.assertIn("required resources as each phase begins", task_entry)
+            self.assertNotIn("references/hosts/", task_entry)
+            counters = (target / "process/context-usage.md").read_text(encoding="utf-8")
+            timing = (target / "process/operation-timing.md").read_text(encoding="utf-8")
+            profiles = target / "process"
+            self.assertIn("process/agent-common.md", counters)
+            for shared_procedure in (counters, timing):
+                self.assertNotIn("CODEX_THREAD_ID", shared_procedure)
+                self.assertNotIn("CLAUDE_CODE_", shared_procedure)
+            indexes = (profiles / "agent-common.md").read_text(encoding="utf-8")
+            self.assertIn("unknown, ambiguous, contradictory, unsupported", indexes)
+            codex = (profiles / "agent-codex.md").read_text(encoding="utf-8")
+            claude = (profiles / "agent-claude.md").read_text(encoding="utf-8")
+            self.assertIn("Never use `CODEX_THREAD_ID` to locate evidence", codex)
+            self.assertIn("Never discover, read, or mine `.claude/projects` transcripts", claude)
             validator = subprocess.run(
                 [sys.executable, str(REPO_ROOT / "scripts" / "validate-skill.py"),
                  str(target)],
@@ -253,6 +267,16 @@ class RenderTemplatesTests(unittest.TestCase):
             self.assertTrue((target / "SKILL.md").is_file())
             self.assertTrue((target / "process" / "member-contract.md").is_file())
             self.assertTrue((target / ".gitmodules").is_file())
+            for relative_path in (
+                "process/context-usage.md", "process/operation-timing.md",
+                "process/json-exchange.md", "process/agent-common.md",
+                "process/agent-codex.md", "process/agent-claude.md",
+                "process/agent-portable.md", "process/agent-devin.md",
+            ):
+                self.assertTrue((target / relative_path).is_file(), relative_path)
+            counters = (target / "process/context-usage.md").read_text(encoding="utf-8")
+            self.assertIn("process/agent-common.md", counters)
+            self.assertNotIn("CODEX_THREAD_ID", counters)
 
 
 if __name__ == "__main__":

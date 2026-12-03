@@ -14,10 +14,27 @@ Box-drawing characters (U+2500-U+257F) are exempt.
 document may carry them as its established convention, while new content
 defaults to untagged fences for plain text.
 
+Two block-shape classes are warnings as well: a block that opens like a
+mid-sentence continuation - a lowercase or `(` start after a block lacking
+sentence-final punctuation, which is how blank-line-split wrapped sentences
+surface - and a sentence opening with a code span or emphasis marker, which
+the English baseline asks to lead with a word instead.
+
+Two canonical shapes are tolerated inside those classes: a heading directly
+under the H1 title reads as a subtitle and is not an empty heading, and a
+paragraph opening with a `**Label** - ` lead uses an established
+label-aside form rather than a bare emphasis start.
+
+An optional `panther.json` in the document's directory or an ancestor
+parametrizes the run: `width` supplies a line limit, `findings` lists
+issue substrings suppressed from the report, and `lazy_continuation`
+declares the flush-left list dialect, switching the findings for missing
+blank lines around lists and tables off.
+
 Run this file in place from the skill repository -
 `python <skill-root>/scripts/validate-document.py` - and run it on the
 document file. Copy it under a `.tmp.` name into the working
-repository's `temp/` directory (or the repository root when no `temp/`
+repository's the designated workspace directory (or the repository root when no the designated workspace
 exists) only when the skill root cannot be invoked, and remove the copy
 afterward.
 
@@ -27,7 +44,8 @@ Usage: python validate-document.py <file.md> [--width N] [--payload-markdown]
   --payload-markdown   apply a curated subset of checks inside ```markdown
                        fenced blocks (embedded payload documents): trailing
                        whitespace, consecutive blank lines, lone list
-                       markers, and heading checks
+                       markers, blockquote row and separator checks, and
+                       heading checks
 """
 
 import argparse
@@ -40,10 +58,63 @@ FENCE = re.compile(r"^\s*(`{3,}|~{3,})\s*(\w*)")
 HEADING = re.compile(r"^(#{1,6})\s")
 BULLET = re.compile(r"^\s*[-*+] ")
 ORDERED = re.compile(r"^\s*\d+\. ")
+BQ_LINK_ROW = re.compile(r"^>\s*(?:!?\[[^\]]*\]\([^)]*\)\s*)+$")
+BQ_FIELD_ROW = re.compile(r"^>\s*\*\*[^*\n]+:\*\*|^>\s*\*\*[^*\n]+\*\*:")
+BQ_SEPARATOR = re.compile(r"^\s*>\s*$")
+BQ_QUOTE_LINE = re.compile(r"^\s*>")
+QFENCE = re.compile(r"^\s*>\s*(`{3,}|~{3,})")
 LONE_ITEM = re.compile(r"^\s*[-*+][ \t]*$")
 LONE_ORDERED = re.compile(r"^\d+[.)][ \t]*$")
 TYPO_QUOTES = "“”‘’‚„«»"
-INLINE_CODE = re.compile(r"`[^`]*`")
+LABEL_LINE = re.compile(r"^\*\*[^*\n]+\*\*:?\s*$")
+LABEL_LEAD = re.compile(r"^\*\*[^*\n]+\*\*\s+-\s")
+DEFINITION_LINE = re.compile(r"^\*\*[^*\n]+\*\*:")
+HRULE = re.compile(r"^\s*([-*_]\s*){3,}$")
+
+
+def code_spans(line):
+    spans = []
+    i = 0
+    while i < len(line):
+        if line[i] != "`":
+            i += 1
+            continue
+        j = i
+        while j < len(line) and line[j] == "`":
+            j += 1
+        run = j - i
+        k, close = j, -1
+        while k < len(line):
+            m = line.find("`", k)
+            if m == -1:
+                break
+            n = m
+            while n < len(line) and line[n] == "`":
+                n += 1
+            if n - m == run:
+                close, k = m, n
+                break
+            k = n
+        if close == -1:
+            i = j
+        else:
+            spans.append((i, k))
+            i = k
+    return spans
+
+
+def code_span_pipe(line):
+    return next(
+        (line[s:e] for s, e in code_spans(line) if "|" in line[s:e]), None)
+
+
+def strip_code(line):
+    out, pos = [], 0
+    for s, e in code_spans(line):
+        out.append(line[pos:s])
+        pos = e
+    out.append(line[pos:])
+    return "".join(out)
 
 
 def sep_like(cells):
@@ -81,10 +152,10 @@ def check_tables(lines, issues):
         if fence:
             marker = len(fence.group(1))
             if fences:
-                if marker >= fences[-1][0]:
+                if marker >= fences[-1][0] and fence.group(1)[0] == fences[-1][2]:
                     fences.pop()
             else:
-                fences.append((marker, fence.group(2)))
+                fences.append((marker, fence.group(2), fence.group(1)[0]))
             i += 1
             continue
         if fences or not lines[i].startswith("|"):
@@ -103,8 +174,7 @@ def check_tables(lines, issues):
                 issues.append(
                     f"line {start + offset + 1}: row starts with a double pipe"
                 )
-            piped = next(
-                (s for s in INLINE_CODE.findall(line) if "|" in s), None)
+            piped = code_span_pipe(line)
             if piped is not None:
                 issues.append(
                     f"line {start + offset + 1}: literal pipe inside "
@@ -178,15 +248,18 @@ def check_tables(lines, issues):
 
 
 def load_config(path):
-    """Find document-format.json in the document's directory or an ancestor.
+    """Find panther.json in the document's directory or an ancestor.
 
     Returns (config dict, config path or None). Keys are single English
-    words; the format is draft: ``width`` overrides a missing --width and
-    ``findings`` lists issue substrings suppressed from the FAIL report.
+    words; the format is draft: ``width`` overrides a missing --width,
+    ``findings`` lists issue substrings suppressed from the FAIL report,
+    and ``lazy_continuation`` declares the flush-left dialect in which a
+    column-0 line may continue a list item - the findings for missing
+    blank lines around lists and tables switch off.
     """
     directory = Path(path).resolve().parent
     for candidate in (directory, *directory.parents):
-        cfg = candidate / "document-format.json"
+        cfg = candidate / "panther.json"
         if cfg.is_file():
             try:
                 data = json.loads(cfg.read_text(encoding="utf-8"))
@@ -202,6 +275,7 @@ def main(path, width, payload_markdown):
         width = config["width"]
     suppress = config.get("findings")
     suppress = suppress if isinstance(suppress, list) else []
+    lazy = bool(config.get("lazy_continuation"))
     raw = open(path, "rb").read()
     try:
         text = raw.decode("utf-8")
@@ -213,8 +287,6 @@ def main(path, width, payload_markdown):
     lines = text.replace("\r\n", "\n").split("\n")
     issues = []
     warnings = []
-    import os
-    base_dir = os.path.dirname(os.path.abspath(path))
     foreign_letters = {}
 
     h1 = 0
@@ -224,14 +296,17 @@ def main(path, width, payload_markdown):
     in_indented = False
     last_open_heading = -1
     last_open_level = 0
+    prev_open_level = 0
     prev = ""
+    prev_text = ""
+    qfence = None
     for i, line in enumerate(lines):
         n = i + 1
         fence = FENCE.match(line)
         if fence:
             marker = len(fence.group(1))
             if fences:
-                if marker >= fences[-1][0]:
+                if marker >= fences[-1][0] and fence.group(1)[0] == fences[-1][2]:
                     if i > fence_first + 1 and lines[i - 1].strip() == "":
                         issues.append(f"line {n}: blank line at end of code block")
                     if i + 1 < len(lines) and lines[i + 1].strip() != "":
@@ -246,7 +321,7 @@ def main(path, width, payload_markdown):
                         "plain-text blocks default to untagged fences in new content"
                     )
                 fence_first = i
-                fences.append((marker, fence.group(2)))
+                fences.append((marker, fence.group(2), fence.group(1)[0]))
             prev = line
             continue
 
@@ -282,11 +357,16 @@ def main(path, width, payload_markdown):
         heading = HEADING.match(line)
         if heading:
             level = len(heading.group(1))
-            if last_open_heading >= 0 and level <= last_open_level and all(
-                    lines[j].strip() == ""
-                    for j in range(last_open_heading + 1, i)):
+            if (
+                    last_open_heading >= 0
+                    and level <= last_open_level
+                    and prev_open_level != 1
+                    and all(
+                        lines[j].strip() == ""
+                        for j in range(last_open_heading + 1, i))):
                 warnings.append(
                     f"line {last_open_heading + 1}: empty heading")
+            prev_open_level = last_open_level
             last_open_heading = i
             last_open_level = level
             if not payload:
@@ -299,37 +379,15 @@ def main(path, width, payload_markdown):
                     issues.append(f"line {n}: heading ends with punctuation")
 
         if not payload and not indented_code:
-            prose = INLINE_CODE.sub("", line)
+            prose = strip_code(line)
             if any(q in prose for q in TYPO_QUOTES):
                 issues.append(f"line {n}: typographic quote or apostrophe")
 
             if re.search(r"(?<!\w);|;(?!\w)", prose) and not line.startswith("|"):
                 issues.append(f"line {n}: semicolon in prose")
 
-            if re.match(r"^[-*+]?\s*`[^`]+`\s+\w", line):
-                bullet_opener = bool(re.match(r"^[-*+]\s", line))
-                prev_indent = len(prev) - len(prev.lstrip())
-                cur_indent = len(line) - len(line.lstrip())
-                continuation = (
-                    prev.strip() != ""
-                    and not HEADING.match(prev)
-                    and not prev.lstrip().startswith(("|", ">", "```"))
-                    and cur_indent >= prev_indent
-                )
-                if bullet_opener or not continuation:
-                    issues.append(
-                        f"line {n}: sentence opens with a code span - lead with a word")
-
-            if re.search(r"\*\* \S[^*]*\S \*\*", prose):
+            if re.search(r"(?<![\w*])\*\* \S[^*]*\S \*\*(?!\w)", line):
                 issues.append(f"line {n}: spaced bold markers render literally")
-
-            for m in re.finditer(r"\]\(([^)\s#]+)", prose):
-                target = m.group(1).split("?")[0]
-                if target and not target.startswith(
-                        ("http", "mailto", "javascript:", "<")):
-                    cand = os.path.normpath(os.path.join(base_dir, target))
-                    if not os.path.exists(cand):
-                        issues.append(f"line {n}: dead link target '{target}'")
 
             if not line.lstrip().startswith("|") \
                     and line.rstrip().endswith("|"):
@@ -337,7 +395,7 @@ def main(path, width, payload_markdown):
                     f"line {n}: stranded table fragment - "
                     "line ends with a bare pipe")
 
-            if re.search(r"[\U0001F300-\U0001FAFF☀-➿⬀-⯿]", line):
+            if re.search(r"[\U0001F300-\U0001FAFF☀-➿⬀-⯿]", prose):
                 issues.append(f"line {n}: emoji or pictograph")
 
             prev_heading = HEADING.match(prev)
@@ -385,6 +443,7 @@ def main(path, width, payload_markdown):
             and prev.strip() != ""
             and not prev_structural
             and not prev_continuation
+            and not lazy
         ):
             issues.append(f"line {n}: no blank line before list or table")
         if (
@@ -393,14 +452,80 @@ def main(path, width, payload_markdown):
             and not payload
             and not continuation
             and line.strip() != ""
+            and not lazy
         ):
             issues.append(f"line {n}: no blank line after list or table")
 
+        qf = QFENCE.match(line)
+        if qfence is None:
+            if qf:
+                qfence = (len(qf.group(1)), qf.group(1)[0])
+        elif qf and len(qf.group(1)) >= qfence[0] \
+                and qf.group(1)[0] == qfence[1]:
+            qfence = None
+
+        if qfence is None:
+            if (BQ_SEPARATOR.match(line)
+                    and i > 0 and BQ_QUOTE_LINE.match(lines[i - 1])
+                    and i + 1 < len(lines)
+                    and BQ_QUOTE_LINE.match(lines[i + 1])):
+                issues.append(
+                    f"line {n}: blockquote separator row joins quote "
+                    "paragraphs - split into separate blockquote blocks")
+
+            if (BQ_LINK_ROW.match(line)
+                    and prev.startswith(">")
+                    and prev.lstrip("> ").strip() != ""):
+                issues.append(
+                    f"line {n}: blockquote link row merges into the previous "
+                    "paragraph - split into a separate blockquote block")
+
+            if (BQ_FIELD_ROW.match(line)
+                    and prev.startswith(">")
+                    and prev.lstrip("> ").strip() != ""):
+                issues.append(
+                    f"line {n}: blockquote field row merges into the previous "
+                    "paragraph - split into a separate blockquote block")
+
+        if (
+            not payload
+            and line.strip() != ""
+            and prev.strip() == ""
+            and prev_text.strip() != ""
+        ):
+            opener = line.lstrip()
+            probe = opener.lstrip("`*_ ")
+            if not prev_text.rstrip().endswith((".", "!", "?", ":")):
+                if opener.startswith("(") or probe[:1].islower():
+                    warnings.append(
+                        f"line {n}: block opens like a mid-sentence "
+                        "continuation - a blank line may split a wrapped "
+                        "sentence")
+            if (
+                not HRULE.match(opener)
+                and not LABEL_LINE.match(opener)
+                and not LABEL_LEAD.match(opener)
+                and not DEFINITION_LINE.match(opener)
+                and (
+                    opener.startswith("`")
+                    or opener[:2] in ("**", "__")
+                    or opener[:1] in ("*", "_")
+                )
+            ):
+                warnings.append(
+                    f"line {n}: sentence opens with a code span or "
+                    "emphasis marker - lead with a word")
+
+        if line.strip() and not heading and not line.startswith("|"):
+            prev_text = line
         prev = line
 
-    if last_open_heading >= 0 and all(
-            line.strip() == ""
-            for line in lines[last_open_heading + 1:]):
+    if (
+            last_open_heading >= 0
+            and prev_open_level != 1
+            and all(
+                line.strip() == ""
+                for line in lines[last_open_heading + 1:])):
         warnings.append(f"line {last_open_heading + 1}: empty heading")
 
     if foreign_letters:
@@ -446,6 +571,11 @@ def main(path, width, payload_markdown):
         for message in issues:
             print(f"FAIL {path}:{message}")
         print(f"{len(issues)} issue(s) found")
+        mechanical = ("semicolon in prose", "spaced bold markers", "literal pipe inside code span",
+                      "no blank line")
+        if any(k in m for m in issues for k in mechanical):
+            print(f"note: {path} - fix-document.py repairs the mechanical "
+                  "finding classes")
         return 1
     print(f"PASS {path}")
     return 0

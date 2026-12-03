@@ -42,7 +42,7 @@ under this file, and a request to improve the skill from the current session fol
 `process/session-review.md`.
 
 A mode flag named in the request - `autonomous`, `automatic`, `unattended`,
-`non-interactive`, `fully autonomous`, or `verbose` - travels with the direction and
+`fully autonomous`, `non-interactive` for reply-based decisions, or `verbose` - travels with the direction and
 modifies that routine's gates per the Modes section of the target procedure file.
 
 ## Governing Set

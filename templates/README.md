@@ -23,37 +23,44 @@ never logic - the renderer is a substitution engine.
 
 ## Single Set - Template To Output Map
 
-| Template                      | Output path                     |
-|-------------------------------|---------------------------------|
-| `skill-router.template`       | `SKILL.md`                      |
-| `skill-agents.template`       | `AGENTS.md`                     |
-| `skill-readme.template`       | `README.md`                     |
-| `skill-changelog.template`    | `CHANGELOG.md`                  |
-| `skill-license.template`      | `LICENSE`                       |
-| `skill-gitignore.template`    | `.gitignore`                    |
-| `skill-activation.template`   | `process/skill-activation.md`   |
-| `exchange-procedure.template` | `process/json-exchange.md`      |
-| `operation-timing.template`   | `process/operation-timing.md`   |
-| `context-usage.template`      | `process/context-usage.md`      |
-| `operation-catalog.template`  | `process/operation-catalog.md`  |
-| `review-procedure.template`   | `process/session-review.md`     |
-| `knowledge-transfer.template` | `process/knowledge-transfer.md` |
-| `decision-modes.template`     | `process/decision-modes.md`     |
-| `skill-maintainer.template`   | `process/skill-maintenance.md`  |
-| `skill-docs-index.template`   | `docs/README.md`                |
-| `skill-contributing.template` | `docs/CONTRIBUTING.md`          |
-| `skill-style.template`        | `docs/STYLE.md`                 |
-| `skill-maintenance.template`  | `docs/MAINTENANCE.md`           |
-| `skill-versioning.template`   | `docs/VERSIONING.md`            |
-| `parallel-execution.template` | `process/parallel-execution.md` |
-| `skill-housekeeping.template` | `process/skill-housekeeping.md` |
-| `self-healing.template`       | `process/self-healing.md`       |
-| `skill-development.template`  | `process/skill-development.md`  |
-| `skill-update.template`       | `process/skill-update.md`       |
-| `skill-security.template`     | `docs/SECURITY.md`              |
-| `skill-evaluation.template`   | `evals/evals.json`              |
-| `skill-updater.template`      | `scripts/check-update.py`       |
-| `skill-validator.template`    | `scripts/validate-skill.py`     |
+| Template                          | Output path                     |
+|-----------------------------------|---------------------------------|
+| `skill-router.template`           | `SKILL.md`                      |
+| `skill-agents.template`           | `AGENTS.md`                     |
+| `skill-readme.template`           | `README.md`                     |
+| `skill-changelog.template`        | `CHANGELOG.md`                  |
+| `skill-license.template`          | `LICENSE`                       |
+| `skill-gitignore.template`        | `.gitignore`                    |
+| `skill-activation.template`       | `process/skill-activation.md`   |
+| `exchange-procedure.template`     | `process/json-exchange.md`      |
+| `operation-timing.template`       | `process/operation-timing.md`   |
+| `context-usage.template`          | `process/context-usage.md`      |
+| `agent-common.template`           | `process/agent-common.md`       |
+| `agent-portable.template`         | `process/agent-portable.md`     |
+| `agent-codex.template`            | `process/agent-codex.md`        |
+| `agent-claude.template`           | `process/agent-claude.md`       |
+| `agent-devin.template`            | `process/agent-devin.md`        |
+| `operation-catalog.template`      | `process/operation-catalog.md`  |
+| `review-procedure.template`       | `process/session-review.md`     |
+| `knowledge-transfer.template`     | `process/knowledge-transfer.md` |
+| `decision-modes.template`         | `process/decision-modes.md`     |
+| `skill-maintainer.template`       | `process/skill-maintenance.md`  |
+| `skill-docs-index.template`       | `docs/README.md`                |
+| `skill-contributing.template`     | `docs/CONTRIBUTING.md`          |
+| `skill-style.template`            | `docs/STYLE.md`                 |
+| `skill-maintenance.template`      | `docs/MAINTENANCE.md`           |
+| `skill-versioning.template`       | `docs/VERSIONING.md`            |
+| `parallel-execution.template`     | `process/parallel-execution.md` |
+| `skill-housekeeping.template`     | `process/skill-housekeeping.md` |
+| `self-healing.template`           | `process/self-healing.md`       |
+| `skill-development.template`      | `process/skill-development.md`  |
+| `skill-update.template`           | `process/skill-update.md`       |
+| `skill-security.template`         | `docs/SECURITY.md`              |
+| `skill-evaluation.template`       | `evals/evals.json`              |
+| `skill-updater.template`          | `scripts/check-update.py`       |
+| `skill-validator.template`        | `scripts/validate-skill.py`     |
+| `skill-check-all.template`        | `scripts/check-all.py`          |
+| `skill-check-all-config.template` | `scripts/check-all.json`        |
 
 The agent-written files beside them - `process/README.md`, `scripts/README.md`,
 domain `process/` and `references/` files - come from the rule map, not templates.
@@ -111,50 +118,50 @@ and the map entries keep both templates under the renderer self-test.
 | `collection-synchronization.template` | `process/synchronization.md` |
 | `collection-gitmodules.template`      | `.gitmodules`                |
 
-Each collection member additionally renders the full `single` set into its own `skills/<name>/`
-directory - into the member's own repository checkout under the `submodule` membership model,
-or straight into the collection staging tree under the `tracked` model.
+The collection root also renders the timing, context, JSON exchange, and agent-profile files from the single set for its development readiness report.
+
+Each collection member renders the full `single` set into its own `skills/<name>/` directory, either in the member repository checkout under the `submodule` model or in the collection staging tree under the `tracked` model.
 The `collection-gitmodules` output is emitted only for `submodule` collections - a `tracked` run
 drops the staged `.gitmodules` and records the decision.
 
 ## Placeholder Vocabulary
 
-| Placeholder              | Source                                                        |
-|--------------------------|---------------------------------------------------------------|
-| `skill-name`             | Validated slug matching the target directory                  |
-| `skill-title`            | Title Case display name                                       |
-| `skill-purpose`          | One-line purpose sentence                                     |
-| `skill-description`      | Frontmatter description                                       |
-| `skill-version`          | Initial version - `0.1.0`                                     |
-| `skill-author`           | Target's author convention, never guessed                     |
-| `year`                   | License year                                                  |
-| `trigger-keywords`       | Grouped trigger phrase list                                   |
-| `operations-table`       | Operations table body rows (see table contract below)         |
-| `operation-catalog-table` | Complete `Operation | Family | What it covers` catalog table |
-| `resource-rows`          | Resource Map rows for the skill's domain directories          |
-| `parameter-rows`         | Extra parameter-catalog rows                                  |
-| `collection-name`        | Collection slug                                               |
-| `collection-title`       | Collection display name                                       |
-| `collection-description` | Collection frontmatter description                            |
-| `collection-purpose`     | Collection purpose line                                       |
-| `member-table`           | Collection member roster rows                                 |
-| `gitmodules-entries`     | `.gitmodules` section blocks - `submodule` membership only    |
-| `membership-prose`       | Router paragraph describing the collection's membership model |
-| `membership-hint`        | Router enablement hint shown for an absent member             |
-| `membership-rule`        | AGENTS membership bullet under Adding a Skill                 |
-| `membership-install`     | README Installation section body                              |
-| `membership-tree`        | README directory-tree comment for `skills/`                   |
-| `membership-contract`    | member-contract opening block describing the model            |
-| `membership-update`      | member-contract tracked-member upstream resolution            |
-| `membership-sync`        | synchronization scope note per membership model               |
-| `workflow-steps`         | Spec router's ordered procedure list                          |
-| `resource-listings`      | Spec router's on-demand resource bullets                      |
-| `plugin-name`            | Claude Code plugin slug                                       |
-| `plugin-version`         | Plugin version string                                         |
-| `plugin-description`     | Plugin manifest description                                   |
-| `plugin-author`          | Plugin author name                                            |
-| `marketplace-name`       | Claude Code marketplace slug                                  |
-| `plugin-source-path`     | Plugin path relative to the marketplace root                  |
+| Placeholder               | Source                                                                 |
+|---------------------------|------------------------------------------------------------------------|
+| `skill-name`              | Validated slug matching the target directory                           |
+| `skill-title`             | Title Case display name                                                |
+| `skill-purpose`           | One-line purpose sentence                                              |
+| `skill-description`       | Frontmatter description                                                |
+| `skill-version`           | Initial version - `0.1.0`                                              |
+| `skill-author`            | Target's author convention, never guessed                              |
+| `year`                    | License year                                                           |
+| `trigger-keywords`        | Grouped trigger phrase list                                            |
+| `operations-table`        | Operations table body rows (see table contract below)                  |
+| `operation-catalog-table` | Complete `Operation &#124; Family &#124; What it covers` catalog table |
+| `resource-rows`           | Resource Map rows for the skill's domain directories                   |
+| `parameter-rows`          | Extra parameter-catalog rows                                           |
+| `collection-name`         | Collection slug                                                        |
+| `collection-title`        | Collection display name                                                |
+| `collection-description`  | Collection frontmatter description                                     |
+| `collection-purpose`      | Collection purpose line                                                |
+| `member-table`            | Collection member roster rows                                          |
+| `gitmodules-entries`      | `.gitmodules` section blocks - `submodule` membership only             |
+| `membership-prose`        | Router paragraph describing the collection's membership model          |
+| `membership-hint`         | Router enablement hint shown for an absent member                      |
+| `membership-rule`         | AGENTS membership bullet under Adding a Skill                          |
+| `membership-install`      | README Installation section body                                       |
+| `membership-tree`         | README directory-tree comment for `skills/`                            |
+| `membership-contract`     | member-contract opening block describing the model                     |
+| `membership-update`       | member-contract tracked-member upstream resolution                     |
+| `membership-sync`         | synchronization scope note per membership model                        |
+| `workflow-steps`          | Spec router's ordered procedure list                                   |
+| `resource-listings`       | Spec router's on-demand resource bullets                               |
+| `plugin-name`             | Claude Code plugin slug                                                |
+| `plugin-version`          | Plugin version string                                                  |
+| `plugin-description`      | Plugin manifest description                                            |
+| `plugin-author`           | Plugin author name                                                     |
+| `marketplace-name`        | Claude Code marketplace slug                                           |
+| `plugin-source-path`      | Plugin path relative to the marketplace root                           |
 
 ## Table Placeholder Contract
 

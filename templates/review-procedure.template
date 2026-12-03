@@ -19,7 +19,8 @@ Follow it when the request asks to improve this skill from this session - "impro
 The review accepts the shared review flags named in the request - "improve
 {{skill-name}} from this session, autonomously".
 
-- **Autonomous** - `autonomous`, `automatic`, `unattended`, or `non-interactive`. Every
+- **Non-interactive** - `non-interactive`. Present pending gates and choices in prose or JSON and await explicit replies without opening host prompts.
+- **Autonomous** - `autonomous`, `automatic`, or `unattended`. Every
   gate in this procedure resolves to its recommended option without waiting, and the
   completion report carries a `Decisions:` list naming each resolved surface and the
   option taken.
@@ -60,7 +61,7 @@ skill-owned examples, never with names or paths the session supplied.
 
 Report the findings and the proposed changes per rule file.
 
-Ask for approval before editing. Under JSON exchange the gate emits as the
+Obtain approval before editing. Interactive mode is the default, using the host's question mechanism when available and a direct question otherwise. In non-interactive mode, present the gate and wait for the user to reply. Under JSON exchange the gate emits as the
 `session-review-approval` `choice` parameter per `process/json-exchange.md`.
 
 The gate offers `Apply` (recommended), `Adjust`, and `Cancel`.

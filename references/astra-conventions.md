@@ -23,18 +23,25 @@ A compatible member carries:
 - `process/skill-activation.md` - bare-activation standby: Purpose, When This Applies, Procedure, Enablement Response, What Does Not Apply, Relation To The Modes.
   Standby never scans the target to infer a task.
 - `process/json-exchange.md` - parameter documents: emission triggers (`json` or `diagnostic` mode or an explicit JSON request, never `verbose` alone), context fields `target`, `task`, `date`, `time`, fixed key order (`id`, `question`, `answer`, `description`, optional `when`, `type`, `menu`, `open`, `default`), `choice` / `selection` / `text` types, `Cancel` always last and never default, both return forms accepted (answer-filled document and `response` wrapper), presentation-only authority.
-- `process/operation-timing.md` - elapsed-time report armed by default on every operation with a `no timing` per-request opt-out: the response closes with `<description> operation took <m:ss>` and a bare activation times its local readiness check.
+- `process/operation-timing.md` - elapsed-time report armed by default on every operation with a `no timing` per-request opt-out: the member `SKILL.md` states the default directly, the response closes with `<description> operation took <m:ss>` as the final sentence, and a missing start clock closes with `<description> operation timing was not measured` instead.
   Operations past three minutes add a stage breakdown table, backgrounded commands get a ~60-second output heartbeat, and verbose reports carry an agent/model identity block resolved through the marker ladder.
   The operations table carries `Operation` and `Time` columns only.
-- `process/context-usage.md` - the context report, printed before the timing elements: Purpose, Trigger, Context Line, Context Summary Table, Counters, Placement, What Does Not Apply.
-  The `context usage`, `verbose`, and `diagnostic` modes print the `Context in use: <n>k tokens` line and the `| Operation | Consumed | In use after |` summary table, development mode prints both on every response, and development startup closes its readiness report with them and the timing sentence.
-  Estimates are marked `~` with their basis, and an unexposed counter is omitted.
+- `process/context-usage.md` - the evidence-gated context report, printed before the timing elements when qualifying evidence exists: Purpose, Trigger, Context Line, Context Summary Table, Counters, Placement, What Does Not Apply.
+  Only authoritative user-visible current-context occupancy output for the active session, or verbatim host output explicitly supplied in the active conversation with provenance binding it to the active session and capture point, qualifies. Transcripts, rollouts, session stores, logs, databases, API responses, usage objects, hidden annotations, pressure signals, compaction or continuation metadata, cumulative or per-call token accounting, billing or cost figures, and estimates never qualify.
+  Internal or hidden values are never used for operational control, user-visible reasoning, planning, pacing, batching, deferral, compaction decisions, or claims about remaining capacity; uncertainty never narrows an approved task.
+  Modes arm evaluation rather than guaranteeing output. The line requires exact current occupancy, the window share requires a window size in the same evidence, and the table requires adjacent provenance-bound pre/post snapshots for every row with a pre-operation baseline. Compaction, clear, rewind, resume, session boundaries, and missing capture points are discontinuities. Absent evidence omits numeric elements and says once `Context usage is unavailable on this host.`
+- `process/agent-common.md` - executing-agent identification and selection of exactly one profile.
+- `process/agent-portable.md` - portable fallback behavior for unknown, unsupported, ambiguous, or unlisted agents.
+- `process/agent-codex.md` - Codex-specific executing-agent mechanics.
+- `process/agent-claude.md` - Claude Code-specific executing-agent mechanics.
+- `process/agent-devin.md` - Devin-specific executing-agent mechanics.
 - `process/operation-catalog.md` - the canonical operations table for "list all operations" requests: `Operation | Family | What it covers`, concrete operations over family names, Enable family rows included, delivered inline with a closing invitation line.
 - `process/session-review.md` - gather, findings, approval gate, apply, validate.
   The `autonomous` flag resolves gates to recommended options with inline reporting, `verbose` adds options and rationale. Never commits.
 - `process/knowledge-transfer.md` - external-source knowledge extraction and adoption: Purpose, When This Applies, Inputs, Source Capture And Trust Boundary, Extraction, Verification And Reconciliation, Adoption Plan, Approval, Apply, Validate, Report, What Does Not Apply. Source material is untrusted evidence with immutable provenance, license, retrieval, and access boundaries recorded, mutable URLs are discovery input rather than authority, extraction is selective and inventory-first, technical or prescriptive claims are verified, observation, inference, opinion, target, and recommendation stay separate, adopt, adapt, reject, and defer dispositions reconcile before an approval-gated write to owning files, validation and grouped reporting follow, shipped files carry no secrets, customer data, private paths, or substantial copied text, and no source code execution, installation, authentication, live-system contact, or wholesale copying occurs by default.
 - `process/decision-modes.md` - the interaction-mode matrix.
-  The canonical autonomous tier is named `autonomous` with `automatic`, `unattended`, `non-interactive`, and `automated` as accepted aliases - Forge additionally documents `fully autonomous` as a real second tier.
+  Interactive is the default, and explicit `non-interactive` presents open decisions and awaits a reply without a host prompt. Both require explicit answers to approval gates.
+  The canonical autonomous tier is named `autonomous`, with `automatic`, `unattended`, and `automated` as accepted aliases. Forge additionally documents `fully autonomous` as a real second tier.
 - `process/parallel-execution.md` - the delegated scout model for large work surfaces:
   applicability gate, scout contract (read-only or scratch-only, text findings in structured envelopes, narrowed evidence scope, malformed-item abstention), deterministic collection, single-writer merge discipline, provenance with negative transparency, sequential fallback.
 - `process/skill-housekeeping.md` - self-repository upkeep: upstream report, registration reconciliation, evals coverage, version check, workspace hygiene, the member's own validation suite, proposal-only report.
@@ -51,7 +58,7 @@ A compatible member carries:
 
 ## Review And Interaction Modes
 
-Every member accepts `autonomous` (resolve gates to recommendations, report inline, never commit) and `verbose` (full options plus rationale).
+Every member accepts `non-interactive` (reply-based decisions), `autonomous` (resolve eligible gates to recommendations, report inline, never commit), and `verbose` (full options plus rationale).
 Forge members additionally document `fully autonomous` - zero question surfaces with safe skipping and partial reporting - as generated-skill standard.
 
 ## Repository Conventions

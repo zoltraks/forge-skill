@@ -36,7 +36,7 @@ When the target is ambiguous, ask which mode applies - under JSON exchange the q
 
 A maintenance request that names a direction routes directly - a skill change continues under this file, and a request to improve the skill from the current session follows `process/session-review.md`.
 
-A mode flag named in the request - `autonomous`, `automatic`, `unattended`, `non-interactive`, `fully autonomous`, or `verbose` - travels with the direction and modifies that routine's gates per the Modes section of the target procedure file.
+Carry the selected interaction mode and reporting flags into the target procedure. Interactive mode is the default, and explicit `non-interactive` uses reply-based decisions per `process/decision-modes.md`.
 
 ## Governing Set
 

@@ -16,7 +16,12 @@ Load a procedure only when the task reaches it - progressive disclosure stays la
 | `skill-maintenance.md`    | The request targets this repository's own files                 |
 | `json-exchange.md`        | JSON or diagnostic mode, explicit JSON parameter requests       |
 | `operation-timing.md`     | Operation timing under the shared mode names                    |
-| `context-usage.md`        | Context line and context summary table                          |
+| `context-usage.md`        | Evidence-gated context line and context summary table           |
+| `agent-common.md`         | Executing-agent profile selection                               |
+| `agent-portable.md`       | Portable fallback executing-agent behavior                      |
+| `agent-codex.md`          | Codex executing-agent mechanics                                 |
+| `agent-claude.md`         | Claude Code executing-agent mechanics                           |
+| `agent-devin.md`          | Devin executing-agent mechanics                                 |
 | `operation-catalog.md`    | Full operations table for "list all operations" requests        |
 | `decision-modes.md`       | Any operation run - the interaction-mode matrix                 |
 | `session-review.md`       | "Improve the skill from this session" requests                  |
