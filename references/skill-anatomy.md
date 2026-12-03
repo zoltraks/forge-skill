@@ -33,7 +33,8 @@ Domain directories are evidence-justified in every profile:
 
 When the evidence carries documents a published standard shapes, `references/template-standards.md` defines the registration, detection, and conversion conventions the generated skill follows.
 
-Evidence sometimes names domain-shaped directories - a source design that asks for `workflows/`, `scouts/` or `tests/` maps onto the canonical set instead of copying the names: workflows and role contracts live in `process/`, test fixtures and scenario matrices live in `evals/` or `tests/`, and the domain semantics survive in filenames inside those directories.
+Evidence sometimes names domain-shaped directories - a source design that asks for `workflows/`, `scouts/` or `tests/` maps onto the canonical set instead of copying the names.
+Workflows and role contracts live in `process/`, test fixtures and scenario matrices live in `evals/` or `tests/`, and the domain semantics survive in filenames inside those directories.
 The recorded justification belongs in the run's architecture document.
 
 A test surface that outweighs the runtime payload - large captured-output fixtures, a test file per tool, generated scenario matrices - separates into a sibling test package outside the shipped skill directory, so the distributed package stays lean while the tests still run against it.

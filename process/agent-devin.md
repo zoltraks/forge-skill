@@ -18,4 +18,4 @@ Context usage is unavailable on Devin unless the active request explicitly suppl
 The supplied output must state exact current occupancy and carry enough provenance to bind it to the active session and capture point.
 
 Never use values visible only to the model, pressure signals, hidden or internal runtime annotations, session stores, databases, logs, transcripts, API responses, usage objects, compaction or continuation metadata, cumulative or per-call token accounting, billing or cost figures, or token estimates as evidence.
-When that output is absent or uncertain, omit numeric context elements and report once `Context usage is unavailable on this host.`
+When that output is absent or uncertain, omit numeric context elements and report `Context usage is unavailable on this host.` once per session, and later responses print no context element.

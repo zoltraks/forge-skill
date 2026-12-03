@@ -8,7 +8,9 @@
 
 The canonical specification lives at `https://agentskills.io/specification` - it is the authority this file condenses, and it wins any disagreement.
 
-When network access is approved, verify against the upstream specification, this file is the local working contract.
+When network access is approved, verify against the upstream specification.
+
+This file is the local working contract.
 
 This file is also the `spec` profile contract - the minimal layout a generated skill must satisfy outside the astra member conventions recorded in `references/astra-conventions.md`.
 
@@ -52,7 +54,9 @@ The Markdown body is the skill instructions the agent loads whole on activation 
 Recommended sections are step-by-step instructions, input and output examples, and common edge cases.
 
 Keep the router lean - route to resource files rather than inlining them.
+
 The specification recommends under 500 lines and under 5000 tokens.
+
 The astra convention enforces the same 500-line ceiling.
 
 ## Progressive Disclosure
@@ -64,6 +68,7 @@ Three levels:
 3. Resource files - read on demand when the task reaches them, at zero token cost while idle.
 
 Write `description` as the routing surface: what the skill does plus explicit trigger scope.
+
 Keep deep detail in resource files, and tell the agent when to load each one - a gated reference beats a generic pointer.
 
 ## File References
@@ -79,6 +84,7 @@ skills-ref validate ./my-skill
 ```
 
 It checks the frontmatter and naming conventions.
+
 Forge's own `scripts/validate-skill.py` covers the same surface locally - pass `--profile spec` for a spec-layout tree.
 
 ## Validation Points

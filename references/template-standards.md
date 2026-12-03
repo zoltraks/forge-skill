@@ -20,7 +20,9 @@ A template standard carries five defining properties, each owned in exactly one 
 - evaluation criteria - mechanical checks plus evaluative dimensions for the standard's role
 - conversion hooks - the declarations a conversion run reads to map material into the skeleton
 
-The type file owns the skeleton, declarations, detection signature, and mechanical checklist, the knowledge reference owns the guidance digest, forms, language tables, and mapping hints.
+The type file owns the skeleton, declarations, detection signature, and mechanical checklist.
+
+The knowledge reference owns the guidance digest, forms, language tables, and mapping hints.
 
 ## Registration Convention
 

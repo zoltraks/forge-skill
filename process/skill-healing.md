@@ -4,7 +4,7 @@
 
 > **Scope:** The evidence-gated repair and improvement procedure for an existing skill that is not this repository
 
-> **Key items:** safety taxonomy, healing directives, the evaluate-patch- replay-promote loop, external verifiers, continuous improvement, rollback
+> **Key items:** safety taxonomy, healing directives, the evaluate-patch-replay-promote loop, external verifiers, continuous improvement, rollback
 
 This file defines the repair path of operation mode: the agent diagnoses a named skill's defect, produces minimal patches, verifies each against an external signal, and promotes only what improves without regression.
 
@@ -17,6 +17,7 @@ Read the sections the task needs - grep the `## ` heading for `Safety Taxonomy` 
 ## Safety Taxonomy
 
 Not every self-repair pattern is safe.
+
 The run classifies its approach first:
 
 | Pattern                         | Verdict     | Constraint                                   |
@@ -33,6 +34,7 @@ A patch is never promoted on reflection alone - an internal judgment that a patc
 The request may carry high-priority patch rules - "never remove existing constraints", "prioritize citation accuracy over completeness".
 
 Record each directive in the run ledger.
+
 Directives outrank the patcher's defaults and travel with every candidate patch.
 
 ## The Healing Loop
@@ -42,7 +44,9 @@ Run state lives at `work/<YYYY-MM>/<YYYY-MM-DD>/heal-run-<id>/state.json` and fo
 ### 1. Evaluate
 
 Score the skill against its own constraints: its `SKILL.md` contract, its evals where present, and the named defect or regression.
+
 Use the Operation Review in `references/instruction-patterns.md` for the affected path.
+
 Capture the original route, applicable reads, and observed failure before proposing a patch.
 
 Use structured failure tags - "missed-trigger", "contradiction", "stale- reference", "prose-question" - not regex heuristics over prose.
@@ -50,24 +54,29 @@ Use structured failure tags - "missed-trigger", "contradiction", "stale- referen
 ### 2. Patch
 
 Generate two or three minimal, targeted patches - a constraint, an example, an output format, a routing line.
+
 Never rewrite the skill wholesale.
 
 Each candidate records what it changes and the failure tag it addresses.
 
 ### 3. Replay
 
-Verify every candidate against an external verifier (below) before it touches the target:
-re-run the failing path, the target's own validation suite, or the recorded trace.
+Verify every candidate against an external verifier (below) before it touches the target: re-run the failing path, the target's own validation suite, or the recorded trace.
 
 For a changed route, replay the original case and an adjacent case.
+
 Check that required files were read before use and that deferred files stayed unopened.
+
 Use structural validation as supporting evidence for behavior changes.
+
 A patch that improves the target metric without regressing others passes the gate.
+
 A patch with no measurable improvement is not promoted - report it as inconclusive rather than applying it.
 
 ### 4. Promote
 
 Apply the winning patch.
+
 Snapshot the target first via `scripts/archive-skill.py` - the snapshot is the rollback path.
 
 Record the change per the target's own versioning rules: bump its version once, write its changelog entry with the before/after, the rationale (which failure tag triggered it), and the evidence (replay results).
@@ -95,8 +104,7 @@ For repeated or systematic improvement requests, run the wider loop:
 3. Optimize - apply the targeted fix: patch, split, merge, or reroute.
 4. Re-evaluate - confirm the fix held and nothing else regressed.
 
-For targets that ship evals, an optional deeper pass runs propose, probe, compose:
-propose several candidate modifications, probe each against the same task for behavioral evidence, compose the improvements that measured better.
+For targets that ship evals, an optional deeper pass runs propose, probe, compose: propose several candidate modifications, probe each against the same task for behavioral evidence, compose the improvements that measured better.
 
 Execution traces - step-by-step runs compared against the expected workflow - feed all three stages when the user supplies them.
 

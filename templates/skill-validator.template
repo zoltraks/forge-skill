@@ -54,6 +54,7 @@ CONTEXT_REQUIRED_MARKERS = (
     "immediately before and immediately after the operation",
     "treat compaction as discontinuity",
     "context usage is unavailable on this host",
+    "once per session",
 )
 
 AGENT_EVIDENCE_MARKERS = {

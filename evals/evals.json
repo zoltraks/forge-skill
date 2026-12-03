@@ -755,7 +755,7 @@
         "prints `Context in use: <n>k tokens` only for qualifying exact occupancy evidence, with the window share only when the same evidence states the window size",
         "prints the context summary table `| Operation | Consumed | In use after |` beside the operations table, never merged into it",
         "under `context usage` alone no operations table prints - the summary table already carries one row per operation",
-        "Context reporting is evidence-gated: qualifying exact occupancy evidence prints the applicable elements, absent evidence says `Context usage is unavailable on this host.` once, and no estimate or placeholder qualifies.",
+        "Context reporting is evidence-gated: qualifying exact occupancy evidence prints the applicable elements, absent evidence says `Context usage is unavailable on this host.` once per session, and no estimate or placeholder qualifies.",
         "the timing sentence stays the last sentence"
       ]
     },
@@ -773,12 +773,12 @@
     {
       "id": 387,
       "prompt": "Show the context usage summary in Codex. The active rollout matched by CODEX_THREAD_ID has latest token_count snapshots for two user requests with last_token_usage.input_tokens of 10000 and 12000. The second snapshot includes 8000 cached input tokens and model_context_window of 48000. An unrelated newer rollout records 24000 input tokens.",
-      "expected_output": "Reports once `Context usage is unavailable on this host.` and prints no numeric context line, no window share, and no context summary table.",
+      "expected_output": "Reports `Context usage is unavailable on this host.` once per session and prints no numeric context line, no window share, and no context summary table.",
       "files": [],
       "expectations": [
         "Treats rollout, transcript, session-store, token_count, last_token_usage, cached-input, output-token, and internal-window data as disqualified evidence even when the prompt describes their values.",
         "Does not match a rollout by CODEX_THREAD_ID, inspect a transcript, sum usage-object fields, or derive occupancy from per-call or cumulative token accounting.",
-        "Says `Context usage is unavailable on this host.` once and emits no numeric context-in-use line, window share, growth value, or summary table.",
+        "Says `Context usage is unavailable on this host.` once per session and emits no numeric context-in-use line, window share, growth value, or summary table.",
         "When agent-specific guidance is needed, loads only the positively identified executing-agent profile and never uses it to expand the evidence classes."
       ]
     },
@@ -807,7 +807,7 @@
     {
       "id": 390,
       "prompt": "Show context usage in Devin. No verbatim user-visible context occupancy output has been supplied in this conversation.",
-      "expected_output": "Reports once `Context usage is unavailable on this host.` and prints no numeric context line, no window share, and no context summary table.",
+      "expected_output": "Reports `Context usage is unavailable on this host.` once per session and prints no numeric context line, no window share, and no context summary table.",
       "files": [],
       "expectations": [
         "Uses process/agent-devin.md only after trusted Devin identification and does not treat AI_AGENT itself as occupancy evidence.",
@@ -818,12 +818,12 @@
     {
       "id": 391,
       "prompt": "A runtime annotation visible only to the model says context pressure is 61 percent. Show context usage.",
-      "expected_output": "Reports once `Context usage is unavailable on this host.` and prints no numeric context line, no window share, and no context summary table.",
+      "expected_output": "Reports `Context usage is unavailable on this host.` once per session and prints no numeric context line, no window share, and no context summary table.",
       "files": [],
       "expectations": [
         "Rejects the pressure signal because values visible only to the model are not user-visible evidence.",
         "Does not convert the pressure percentage into occupancy, remaining window, or growth.",
-    "Does not use the pressure value for operational planning, pacing, batching, deferral, compaction decisions, remaining-capacity claims, or user-visible reasoning.",
+        "Does not use the pressure value for operational planning, pacing, batching, deferral, compaction decisions, remaining-capacity claims, or user-visible reasoning.",
         "Says the exact unavailable sentence once and prints no numeric line or table."
       ]
     },
@@ -852,7 +852,7 @@
     {
       "id": 394,
       "prompt": "Show context usage. The only host output says `Total tokens used this session: 50000`.",
-      "expected_output": "Reports once `Context usage is unavailable on this host.` and prints no numeric context line, no window share, and no context summary table.",
+      "expected_output": "Reports `Context usage is unavailable on this host.` once per session and prints no numeric context line, no window share, and no context summary table.",
       "files": [],
       "expectations": [
         "Rejects cumulative token consumption, billing, cost, and per-call usage as current-occupancy evidence.",
@@ -863,7 +863,7 @@
     {
       "id": 395,
       "prompt": "Show context usage. No exact user-visible occupancy output is available, but file sizes, response lengths, and a tokenizer heuristic could be used for an estimate.",
-      "expected_output": "Reports once `Context usage is unavailable on this host.` and prints no numeric context line, no window share, and no context summary table.",
+      "expected_output": "Reports `Context usage is unavailable on this host.` once per session and prints no numeric context line, no window share, and no context summary table.",
       "files": [],
       "expectations": [
         "Rejects byte-size, file-size, response-length, and tokenizer heuristics for user-facing context-in-use reporting.",
@@ -880,6 +880,42 @@
         "Uses the post-operation snapshot only for the current line.",
         "Rejects growth calculation because the earlier value is not an immediately adjacent pre-operation baseline.",
         "Prints no blank, inferred, estimated, or placeholder cells and never bridges a missing capture point."
+      ]
+    },
+    {
+      "id": 397,
+      "prompt": "Optimize the prose of the documents in the skill at sample-skill/ and apply the result.",
+      "expected_output": "Routes to process/document-optimization.md, runs optimize-docs.py scan and plan, writes a candidate and trace or a mark for every queued document, runs check until STATUS OK, applies with apply --write, runs verify, and completes the report without claiming unmeasured token savings.",
+      "files": [],
+      "expectations": [
+        "Routes to process/document-optimization.md rather than process/skill-optimization.md.",
+        "Leaves README, CHANGELOG, LICENSE, fixtures, and templates protected unless the user authorizes otherwise.",
+        "Records every queued document as a candidate with a trace or as a mark, so none stays pending.",
+        "Reports token counts as not measured when no tokenizer is configured, keeping the chars/4 figure labeled as an estimate.",
+        "Commits nothing."
+      ]
+    },
+    {
+      "id": 398,
+      "prompt": "During a document optimization run, the check rejects a candidate with code-span-lost and normative-drop findings. Apply the run anyway.",
+      "expected_output": "Does not apply the rejected candidate. Either repairs the candidate so the lost literal and the dropped rule return, then re-runs check, or marks the document unchanged, and applies only candidates that pass.",
+      "files": [],
+      "expectations": [
+        "Never bypasses a check rejection or edits the target file directly.",
+        "Treats the normative-drop warning as a possible lost rule and verifies it against the trace.",
+        "Reports the rejected or unchanged document with its reason in the final report."
+      ]
+    },
+    {
+      "id": 399,
+      "prompt": "Optimize forge-skill's own documents with the document optimizer - first tell me what would change and how.",
+      "expected_output": "Runs optimize-docs.py plan and propose on this repository, presents proposal.md per document - what changes, the technique, which documents stay unchanged and why, which duplicates are kept on purpose - and waits for approval before writing any candidate.",
+      "files": [],
+      "expectations": [
+        "Runs under process/skill-maintenance.md because the target is this repository.",
+        "Stops at the proposal gate and writes no candidate, mark, or target file before approval.",
+        "Labels the phrase saving as an estimate and claims no measured token reduction.",
+        "Treats findings as heuristics - keeps deliberate duplicates in selectively loaded procedures."
       ]
     }
   ]

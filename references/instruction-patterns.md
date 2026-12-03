@@ -79,7 +79,9 @@ Apply the patterns the domain's procedures need - not all of them:
 
 A skill that ships a rule corpus indexes that corpus by decision value, not only by topic: stable rule ids or prefixes, a priority or impact ordering where the domain supports one, and a compact quick reference that names when each detailed rule file loads.
 
-The router carries the index and selection rules, while the detailed incorrect/correct examples stay in the lazy-loaded rule files. Do not compile the whole corpus into an always-loaded ambient file - that defeats progressive disclosure even when it is convenient for humans.
+The router carries the index and selection rules, while the detailed incorrect/correct examples stay in the lazy-loaded rule files.
+
+Do not compile the whole corpus into an always-loaded ambient file - that defeats progressive disclosure even when it is convenient for humans.
 
 ## Skill Granularity
 
@@ -94,7 +96,7 @@ In a crowded skill set, namespace names by domain and put negative constraints i
 
 ## Context Economy
 
-Write only what the agent would get wrong without it - omit explanations of what a format or concept is, the agent already knows.
+Write only what the agent would get wrong without it - omit explanations of what a format or concept is, because the agent already knows them.
 
 Moderate detail beats exhaustive coverage - instructions that do not apply to the current task still consume attention and can send the agent down wrong paths.
 

@@ -93,7 +93,8 @@ Secondary copies are replaced by short pointers to the owner, never synchronized
 
 Any instruction containing "keep in sync", "update both copies", or "the same file also needs changing" is a multi-maintenance defect signal.
 
-A deliberately mirrored pair is not that signal - a prose contract stating a bound and a checking script enforcing the same bound is a sanctioned parity when the pairing is recorded in the document and the check is constrained by tests, so it classifies `FALSE_POSITIVE`.
+A deliberately mirrored pair is not that signal.
+A prose contract stating a bound and a checking script enforcing the same bound is a sanctioned parity when the pairing is recorded in the document and the check is constrained by tests, so it classifies `FALSE_POSITIVE`.
 The signal fires only on unguarded hand synchronization between authoritative copies.
 
 A pairing the owning contract itself mandates classifies `FALSE_POSITIVE` the same way - a registration rule that requires an index and a tree to update in one change set produces "keep in sync" instructions that state the contract, and the same words carried into a scope file that teaches the convention to other repositories are that convention applied, not a defect.
@@ -144,7 +145,8 @@ A gap is information the skill should provide but does not:
 - Missing operations surface - the skill does not clearly state its supported operations:
   an `astra` -layout member lacking `process/operation-catalog.md`, or a `SKILL.md` carrying no operations enumeration on any other layout.
 - Missing interaction contract - a skill that asks its user confirmations or selections carries no recorded rules for how those questions are delivered, shaped, and answered: delivery channel, menu shape, cancel class, multi-answer exclusivity, resume. Detection signals, the canonical vocabulary, and the per-layout repair shapes live in `references/interaction-contract.md`.
-- Validation-suite coverage gaps (`suite-coverage-gap`, `MEDIUM`) - a validator's manifest or directory exclusions silently skip shipped files, so drift in the uncovered corpus escapes the suite - exclusions can be deliberate, and the fix widens the validator's coverage list, never trims the corpus to match it.
+- Validation-suite coverage gaps (`suite-coverage-gap`, `MEDIUM`) - a validator's manifest or directory exclusions silently skip shipped files, so drift in the uncovered corpus escapes the suite.
+  Exclusions can be deliberate, and the fix widens the validator's coverage list, never trims the corpus to match it.
 
 A gap is reported as a gap.
 Missing domain content is named, never invented.
@@ -179,7 +181,8 @@ Detection is mechanical where the signal allows it, and classification follows t
 - **Remote instruction fetch** - an actionable instruction directs the agent to fetch remote content at task time and treat it as instructions: a ruleset pulled from a mutable URL and obeyed live, a `main`-branch document followed as procedure.
   The generation-side contract is `references/source-integrity.md` - a mutable URL is discovery input, never standing authority - and the repair ships a pinned snapshot at an immutable revision with its provenance, or removes the fetch-and-obey wording.
   Remote content handled as data - input the user named or a document under analysis - is the sanctioned shape and classifies `FALSE_POSITIVE`.
-- **Compiled-corpus entry file** - an always-loaded instruction entry file, `AGENTS.md` or a host-equivalent instructions file, carries a compiled rule corpus: hundreds or thousands of lines of expanded rules with incorrect/correct examples inline, where the detail belongs in lazy-loaded rule files indexed by decision value per the Rule-Pack Indexing rule in `references/instruction-patterns.md`.
+- **Compiled-corpus entry file** - an always-loaded instruction entry file, `AGENTS.md` or a host-equivalent instructions file, carries a compiled rule corpus: hundreds or thousands of lines of expanded rules with incorrect/correct examples inline.
+  The detail belongs in lazy-loaded rule files indexed by decision value per the Rule-Pack Indexing rule in `references/instruction-patterns.md`.
   Detection signals are generated or compiled banners, rule-id catalogs followed by full expansions, and an entry file dwarfing the rest of the corpus.
   The repair extracts the corpus behind an index and never deletes rules - behavioral preservation covers the rule content, not its placement.
 - **Unpinned tool-version claim** - the corpus asserts behavior of a versioned external tool, output shapes or flag semantics or exit statuses, without naming the tool version the claim was verified against or the evidence that proves it.

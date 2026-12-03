@@ -119,7 +119,7 @@ For a combined request, apply fixes already authorized within the stated change 
 On approval, apply only the approved items, and only through this order:
 
 1. Snapshot every file to be removed or rewritten via `scripts/archive-skill.py snapshot <target> --archive-dir <dir> --apply` - the archive dir resolves per the target's own conventions (`work/` for astra-convention targets, a user-named directory otherwise).
-2. Apply the edit, then re-read the changed file to confirm the change actually landed - never trust a substitution tool's exit status.
+2. Apply the edit, then re-read the changed file to confirm the change landed - never trust a substitution tool's exit status.
 3. Re-validate before the next mutation - the file may have changed since the audit.
 
 Ownership duplicates become short pointers to the single owner.

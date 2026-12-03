@@ -53,12 +53,14 @@ A name collision never resolves by silently deleting a copy.
 ## Portability
 
 The Agent Skills `SKILL.md` format is the canonical source.
+
 Platform-specific artifacts - `.mdc` files, Antigravity metadata fields, tool-specific trigger frontmatter - are generated or preserved as extensions, and unknown fields are ignored by other platforms.
 
 Housekeeping preserves harmless platform extension fields verbatim and keeps the canonical skill fully functional without them.
 
 ## Boundaries
 
-- Discovery is read-only. Roots are scanned, never created, and a platform the machine does not run is simply absent from the inventory.
+- Discovery is read-only.
+- Roots are scanned, never created, and a platform the machine does not run is absent from the inventory.
 - User-home scanning stays inside the listed roots - the audit never sweeps the home directory at large.
 - A copy the inventory cannot parse is reported `invalid`, not assumed stale.

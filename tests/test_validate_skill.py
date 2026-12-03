@@ -51,7 +51,7 @@ def make_skill(root: Path, name: str = "sample-skill", **overrides: str) -> Path
         "Internal values are never used for operational control.\n"
         "Snapshots sit immediately before and immediately after the operation.\n"
         "Treat compaction as discontinuity.\n"
-        "Absent evidence says Context usage is unavailable on this host.\n"
+        "Absent evidence says Context usage is unavailable on this host once per session.\n"
     )
     (skill / "process" / "context-usage.md").write_text(strict_context, encoding="utf-8")
     profile_text = {

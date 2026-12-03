@@ -81,7 +81,11 @@ Map the synthesized knowledge onto the skill contract:
 
 1. Pick the skill slug (`<domain>-skill` unless the target convention says otherwise) and the one-line purpose.
 2. Design triggers: inclusion phrases and explicit near-miss exclusions, per `references/trigger-design.md`.
-3. Lay out the operation families and the resource directories the domain needs - `process/`, `references/`, `scripts/`, plus domain-specific directories only when the evidence justifies them, per `references/skill-anatomy.md`. The operations surface is recorded the same way - the router's operations table plus the catalog procedure per `process/operation-catalog.md`. The router's instructions follow `references/instruction-patterns.md`, the trigger surface follows `references/trigger-design.md`, and the eval set follows `references/evaluation-design.md`. An `astra` render treats knowledge transfer as a fixed shared operation: the router and catalog carry the `process/knowledge-transfer.md` route, the generated README and activation surfaces summarize it, and the agent-written `process/README.md` indexes the file. The domain operations-table value does not duplicate that fixed row.
+3. Lay out the operation families and the resource directories the domain needs - `process/`, `references/`, `scripts/`, plus domain-specific directories only when the evidence justifies them, per `references/skill-anatomy.md`.
+   The operations surface is recorded the same way - the router's operations table plus the catalog procedure per `process/operation-catalog.md`.
+   The router's instructions follow `references/instruction-patterns.md`, the trigger surface follows `references/trigger-design.md`, and the eval set follows `references/evaluation-design.md`.
+   An `astra` render treats knowledge transfer as a fixed shared operation: the router and catalog carry the `process/knowledge-transfer.md` route, the generated README and activation surfaces summarize it, and the agent-written `process/README.md` indexes the file.
+   The domain operations-table value does not duplicate that fixed row.
 4. Apply the Operation Review in `references/instruction-patterns.md` to each designed route.
    Record the mandatory reads, conditions, and verification step in `architecture.md`.
    Include a realistic match and near miss in the eval plan.
@@ -94,12 +98,15 @@ Checkpoint: the design summary resolves per the interaction mode.
 
 ## Phase 3: Generation
 
-1. Render the profile's template set into a fresh staging directory inside the run workspace through `scripts/render-templates.py` with `template-input.json` - the `astra` profile renders the `single` set, `spec` renders the `spec` set, and `plugin` renders the `spec` set into `skills/<skill-name>/` plus the `plugin` set into the plugin root. A marketplace request adds the `marketplace` set into the marketplace root.
-2. Run `scripts/validate-skill.py --profile <profile>` on each staged skill (use `spec` for plugin members). A failed stage never reaches the target.
+1. Render the profile's template set into a fresh staging directory inside the run workspace through `scripts/render-templates.py` with `template-input.json` - the `astra` profile renders the `single` set, `spec` renders the `spec` set, and `plugin` renders the `spec` set into `skills/<skill-name>/` plus the `plugin` set into the plugin root.
+   A marketplace request adds the `marketplace` set into the marketplace root.
+2. Run `scripts/validate-skill.py --profile <profile>` on each staged skill (use `spec` for plugin members).
+   A failed stage never reaches the target.
    An editorial Markdown battery applies over every staged Markdown file where the host provides one
    - long context values and prose wrapping around inserted placeholders are recurring defects,
    and a `description: >-` frontmatter scalar past 100 characters needs manual folding the renderer does not do.
-3. Trace the staged routes against the architecture review. Correct missing prerequisites, unresolved conditions, and broken paths before delivery.
+3. Trace the staged routes against the architecture review.
+   Correct missing prerequisites, unresolved conditions, and broken paths before delivery.
    Run available behavioral cases per `references/evaluation-design.md`.
    Record skipped cases and report static trace results separately from model replay.
 4. Write the staged tree to the approved target directory.
@@ -134,6 +141,10 @@ Resolution per `process/decision-modes.md`:
 
 ## Partial Runs
 
-A run with skipped or blocked phases is partial. The delivery report says so, names the uncovered ground, and never calls the output complete.
+A run with skipped or blocked phases is partial.
 
-The `skipped` means the mode rules dropped a step that could not resolve - `blocked` means a precondition failed. Both keep their reason in the ledger.
+The delivery report says so, names the uncovered ground, and never calls the output complete.
+
+`skipped` means the mode rules dropped a step that could not resolve, and `blocked` means a precondition failed.
+
+Both keep their reason in the ledger.

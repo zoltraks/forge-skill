@@ -26,7 +26,7 @@ For every other request the target decides the mode, not the trigger phrase.
 
 "Work on forge-skill" phrasing signals the start of adjustment, extension, or fixing of the skill's documents.
 
-Expect the following requests in the same session to stay in this mode.
+Expect later requests in the same session to stay in this mode.
 
 A request to create or analyze something outside this repository follows the Operations table through operation mode instead.
 
@@ -36,7 +36,9 @@ When the target is ambiguous, ask which mode applies - under JSON exchange the q
 
 A maintenance request that names a direction routes directly - a skill change continues under this file, and a request to improve the skill from the current session follows `process/session-review.md`.
 
-Carry the selected interaction mode and reporting flags into the target procedure. Interactive mode is the default, and explicit `non-interactive` uses reply-based decisions per `process/decision-modes.md`.
+Carry the selected interaction mode and reporting flags into the target procedure.
+
+Interactive mode is the default, and explicit `non-interactive` uses reply-based decisions per `process/decision-modes.md`.
 
 ## Governing Set
 
@@ -76,6 +78,7 @@ git diff --check
 ```
 
 Do not claim validation that did not run.
+
 Report what passed and what was skipped.
 
 Never commit automatically - propose a one-sentence commit message per `AGENTS.md`.

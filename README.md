@@ -39,6 +39,7 @@ This skill is not built for one specific agent, it follows the open Agent Skills
 | Adopt a foreign skill into the astra layout        | Layout migration                           |
 | Assess a skill's instructions, routing, or loading | Project housekeeping, read-only assessment |
 | Optimize a skill's context cost or compact evals   | Skill optimization                         |
+| Tighten the prose of a skill's documents           | Document optimization, staged and verified |
 | Price agent intake paths of a project or folder    | Intake analysis, arc42-shaped report       |
 | Repair a failing skill                             | Skill healing, evidence-gated              |
 | Improve Forge from a bounded external source       | Knowledge transfer                         |

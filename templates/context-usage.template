@@ -45,7 +45,7 @@ Byte-size, file-size, response-length, and tokenizer heuristics may inform offli
 Internal or hidden values are never used for operational control, user-visible reasoning, planning, pacing, batching, deferral, compaction decisions, or claims about remaining capacity.
 The host owns context management and compaction; uncertainty never justifies narrowing an approved task, and only explicit user-visible host state or instruction changes scope.
 
-When no qualifying evidence states exact current occupancy, omit every numeric context element and say once `Context usage is unavailable on this host.`
+When no qualifying evidence states exact current occupancy, omit every numeric context element and say `Context usage is unavailable on this host.` once per session, and later responses print no context element.
 
 ## Context Line
 
@@ -93,7 +93,7 @@ The context elements that qualify print before the timing elements of `process/o
 1. Context line.
 2. Context summary table.
 
-When no context line qualifies, the sentence `Context usage is unavailable on this host.` is the only context element and prints once in the same position.
+When no context line qualifies, the sentence `Context usage is unavailable on this host.` is the only context element, prints once per session in the same position, and later responses print no context element.
 The timing elements - breakdown table, operations table, and the timing sentence - follow, and the timing sentence stays the last sentence of the response.
 
 ## What Does Not Apply

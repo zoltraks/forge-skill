@@ -6,10 +6,9 @@
 
 > **Key items:** template sets, placeholder vocabulary, render contract
 
-Templates render through `scripts/render-templates.py` with a context document the agent writes from
-verified evidence.
-A `{{placeholder}}` is a named value,
-never logic - the renderer is a substitution engine.
+Templates render through `scripts/render-templates.py` with a context document the agent writes from verified evidence.
+
+A `{{placeholder}}` is a named value, never logic - the renderer is a substitution engine.
 
 ## Sets
 
@@ -62,8 +61,7 @@ never logic - the renderer is a substitution engine.
 | `skill-check-all.template`        | `scripts/check-all.py`          |
 | `skill-check-all-config.template` | `scripts/check-all.json`        |
 
-The agent-written files beside them - `process/README.md`, `scripts/README.md`,
-domain `process/` and `references/` files - come from the rule map, not templates.
+The agent-written files beside them - `process/README.md`, `scripts/README.md`, domain `process/` and `references/` files - come from the rule map, not templates.
 
 ## Spec Set - Template To Output Map
 
@@ -75,6 +73,7 @@ domain `process/` and `references/` files - come from the rule map, not template
 | `specification-evaluation.template` | `evals/evals.json` |
 
 The `spec` set emits the minimal spec-conformant package - no member-contract files.
+
 Domain directories are written by the agent beside the rendered set.
 
 ## Plugin Set - Template To Output Map
@@ -83,8 +82,9 @@ Domain directories are written by the agent beside the rendered set.
 |----------------------------|------------------------------|
 | `plugin-manifest.template` | `.claude-plugin/plugin.json` |
 
-The `plugin` set renders into a plugin root whose `skills/<name>/` payload is a separate `spec`
-render - the plugin packaging wraps the skill, it never rewrites it.
+The `plugin` set renders into a plugin root whose `skills/<name>/` payload is a separate `spec` render.
+
+The plugin packaging wraps the skill and never rewrites it.
 
 ## Marketplace Set - Template To Output Map
 
@@ -92,8 +92,7 @@ render - the plugin packaging wraps the skill, it never rewrites it.
 |-------------------------------|-----------------------------------|
 | `plugin-marketplace.template` | `.claude-plugin/marketplace.json` |
 
-The `marketplace` set renders into a marketplace root - a separate directory that lists
-plugin sources by path.
+The `marketplace` set renders into a marketplace root - a separate directory that lists plugin sources by path.
 
 ## Report Set - Template To Output Map
 
@@ -102,9 +101,9 @@ plugin sources by path.
 | `intake-report.template`       | `intake-report.html`       |
 | `intake-report-arc42.template` | `intake-report-arc42.html` |
 
-The `report` set holds the HTML pages `scripts/trace-intake.py` fills - `intake` is the default
-dashboard style and `arc42` the twelve-section style. The tool writes the file the request names,
-and the map entries keep both templates under the renderer self-test.
+The `report` set holds the HTML pages `scripts/trace-intake.py` fills - `intake` is the default dashboard style and `arc42` the twelve-section style.
+
+The tool writes the file the request names, and the map entries keep both templates under the renderer self-test.
 
 ## Collection Set - Template To Output Map
 
@@ -121,8 +120,8 @@ and the map entries keep both templates under the renderer self-test.
 The collection root also renders the timing, context, JSON exchange, and agent-profile files from the single set for its development readiness report.
 
 Each collection member renders the full `single` set into its own `skills/<name>/` directory, either in the member repository checkout under the `submodule` model or in the collection staging tree under the `tracked` model.
-The `collection-gitmodules` output is emitted only for `submodule` collections - a `tracked` run
-drops the staged `.gitmodules` and records the decision.
+
+The `collection-gitmodules` output is emitted only for `submodule` collections - a `tracked` run drops the staged `.gitmodules` and records the decision.
 
 ## Placeholder Vocabulary
 
@@ -176,4 +175,6 @@ different schema (`Operation | Family | What it covers`) than the router's two-c
 Supplying a full table either way is safe - the renderer strips a duplicated header
 block when the template already emitted one, so generated output never doubles a header.
 
-The machine-readable map is `templates/map.json`, keep both in sync per `docs/MAINTENANCE.md`.
+The machine-readable map is `templates/map.json`.
+
+Keep both in sync per `docs/MAINTENANCE.md`.

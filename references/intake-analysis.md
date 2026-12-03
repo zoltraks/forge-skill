@@ -30,8 +30,8 @@ Claude Code follows them four hops deep.
 
 Devin rule files carry `trigger` frontmatter: `always_on` loads the body in every session, `glob` loads it for matching files, `model_decision` shows only the description until the agent chooses the rule, and `manual` loads only when invoked.
 
-A `.devin/rules` or `.windsurf/rules` file without `trigger` frontmatter is treated as always-on:
-the Devin Local customization guide separates always-on rules from rules controlled by trigger frontmatter, and its table gives no separate no-trigger activation mode.
+A `.devin/rules` or `.windsurf/rules` file without `trigger` frontmatter is treated as always-on.
+The Devin Local customization guide separates always-on rules from rules controlled by trigger frontmatter, and its table gives no separate no-trigger activation mode.
 
 User-global `.devin/global_rules.md` and `.windsurf/global_rules.md` files sit outside the project-local trace boundary.
 
@@ -40,7 +40,8 @@ Rule files in both `.devin/rules/` and `.windsurf/rules/` load, recursively.
 Cursor recognizes only `.mdc` files under `.cursor/rules` as project rules.
 Its activation matrix is `alwaysApply: true` for always-on, globs for file attachment, description alone for agent selection, and neither for manual invocation.
 
-The trace records each rule's activation, evidence string, immediate token cost, and deferred full body cost. Model-decision descriptions count as ambient evidence-bearing context - conditional and manual rule bodies do not count as ambient context.
+The trace records each rule's activation, evidence string, immediate token cost, and deferred full body cost.
+Model-decision descriptions count as ambient evidence-bearing context - conditional and manual rule bodies do not count as ambient context.
 
 Devin project skill discovery covers `.agents/skills/`, `.devin/skills/`, `.windsurf/skills/`, `.codeium/skills/`, `.claude/skills/`, `.github/skills/`, `.codex/skills/`, and `.kiro/skills/`.
 The last four roots scan recursively because the configuration-import documentation uses `**/SKILL.md`.

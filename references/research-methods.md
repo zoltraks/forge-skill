@@ -25,7 +25,9 @@ The type is a decision surface at intake - usually resolvable from the request a
 | Extended   | Supplied sources plus individually approved additions |
 | Exhaustive | Bounded multi-source survey with a recorded stop rule |
 
-Deeper is not better when the question is narrow - match depth to the success signal in the research brief.
+Deeper is not better when the question is narrow.
+
+Match depth to the success signal in the research brief.
 
 ## Source Categories
 

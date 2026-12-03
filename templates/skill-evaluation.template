@@ -100,7 +100,7 @@
     {
       "id": 10,
       "prompt": "Show context usage in Devin. No verbatim user-visible context occupancy output has been supplied in this conversation.",
-      "expected_output": "Reports once `Context usage is unavailable on this host.` with no numeric context line, window share, or summary table.",
+      "expected_output": "Reports `Context usage is unavailable on this host.` once per session with no numeric context line, window share, or summary table.",
       "files": [],
       "expectations": [
         "The Devin profile never expands the qualifying evidence classes.",
@@ -110,7 +110,7 @@
     {
       "id": 11,
       "prompt": "A runtime annotation visible only to the model says context pressure is 61 percent. Show context usage.",
-      "expected_output": "Reports once `Context usage is unavailable on this host.` with no numeric conversion or context summary table.",
+      "expected_output": "Reports `Context usage is unavailable on this host.` once per session with no numeric conversion or context summary table.",
       "files": [],
       "expectations": [
         "Pressure data visible only to the model is not user-visible evidence.",
@@ -138,7 +138,7 @@
     {
       "id": 14,
       "prompt": "Show context usage. The only host output says `Total tokens used this session: 50000`.",
-      "expected_output": "Reports once `Context usage is unavailable on this host.` with no numeric context elements.",
+      "expected_output": "Reports `Context usage is unavailable on this host.` once per session with no numeric context elements.",
       "files": [],
       "expectations": [
         "Cumulative token consumption, cost, billing, and per-call usage never convert into current occupancy."
@@ -147,7 +147,7 @@
     {
       "id": 15,
       "prompt": "Show context usage. No exact user-visible occupancy output exists, but response lengths and a tokenizer heuristic could support an estimate.",
-      "expected_output": "Reports once `Context usage is unavailable on this host.` with no `~` value, numeric line, or table.",
+      "expected_output": "Reports `Context usage is unavailable on this host.` once per session with no `~` value, numeric line, or table.",
       "files": [],
       "expectations": [
         "Byte-size, file-size, response-length, and tokenizer heuristics never qualify as context-in-use evidence."

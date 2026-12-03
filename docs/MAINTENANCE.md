@@ -32,16 +32,19 @@ A directory that must hold subdirectories keeps only directories at that level -
 
 ## File Naming
 
-Authored filenames are lowercase kebab-case. Conventional uppercase names stay exempt - `README.md`, `AGENTS.md`, `LICENSE`, and the governance documents under `docs/` - `STYLE.md`, `VERSIONING.md`, `MAINTENANCE.md`, `SECURITY.md`, `CONTRIBUTING.md`.
+Authored filenames are lowercase kebab-case.
+Conventional uppercase names stay exempt - `README.md`, `AGENTS.md`, `LICENSE`, and the governance documents under `docs/` - `STYLE.md`, `VERSIONING.md`, `MAINTENANCE.md`, `SECURITY.md`, `CONTRIBUTING.md`.
 
 Procedure and rule documents carry at least two words in `<domain>-<role>` or `<verb>-<object>` form, keeping three or more words where meaningful - `process/` and `references/` follow it:
 `skill-development.md`, `project-housekeeping.md`, `source-conversion.md`.
-A file named for a single unambiguous thing may keep one word - `templates/map.json`, a fixture, or an operation name. Document exceptions for recognized identifiers.
+A file named for a single unambiguous thing may keep one word - `templates/map.json`, a fixture, or an operation name.
+Document exceptions for recognized identifiers.
 
 - Tools under `scripts/`: `<verb>-<object>.py` - `validate-skill.py`, `render-templates.py`.
 - Templates under `templates/`: two words plus `.template` suffix - `skill-router.template`, `collection-router.template`, `skill-maintenance.template`.
 
-Every new rule file carries an H1, a `## Purpose` section, and content sections, files over 300 lines add a `## Contents` table.
+Every new rule file carries an H1, a `## Purpose` section, and content sections.
+Files over 300 lines add a `## Contents` table.
 
 ## Registration Contract
 
@@ -69,9 +72,7 @@ Create anonymized skill-owned examples instead - external material may be unreac
 1. Create `references/<two-words>.md`.
 2. Register it in `references/README.md` with its load trigger.
 3. Update the `README.md` tree.
-4. A contract-bearing reference - one that defines what an audit detects and how a repair shapes it
-   - also registers a gap class and apply gate in `references/skill-hygiene.md`,
-   a load pointer in the procedure that audits it, and a regression prompt in `evals/evals.json`.
+4. A contract-bearing reference - one that defines what an audit detects and how a repair shapes it - also registers a gap class and apply gate in `references/skill-hygiene.md`, a load pointer in the procedure that audits it, and a regression prompt in `evals/evals.json`.
 
 ## Adding A Template
 

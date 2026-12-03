@@ -14,9 +14,13 @@ Read the sections the task needs - grep the `## ` heading for `Detection` or `Re
 
 ## The Contract
 
-Interactive intake is the default. Explicit non-interactive intake presents the decision and awaits a reply without opening a host prompt.
+Interactive intake is the default.
 
-Every pending material confirmation or selection carries explicit options. A required approval stays pending until the user expressly answers it or an eligible autonomous procedure resolves it.
+Explicit non-interactive intake presents the decision and awaits a reply without opening a host prompt.
+
+Every pending material confirmation or selection carries explicit options.
+
+A required approval stays pending until the user expressly answers it or an eligible autonomous procedure resolves it.
 
 **Delivery channel**
 
@@ -27,6 +31,7 @@ Ask directly when the host cannot deliver an interactive prompt.
 In non-interactive mode, present each pending decision and its choices in prose or JSON and wait for an explicit reply.
 
 Every appended question names its recommendation.
+
 A question appended under the verbose mode also states what the question decides and the consequences each answer carries.
 
 **Menu shape**
@@ -61,7 +66,12 @@ On `repeat`, reissue the pending gate or the last canceled question in the curre
 
 **JSON parity**
 
-A skill whose intake runs a JSON parameter exchange carries the same rules in both directions - emitted menus stay letter-keyed and bounded, the cancel entry is last and never the default, returned answers that mix a no-answer entry with content entries re-emit or warn the same way, and a returned document is accepted on any surface per the skill's own exchange contract.
+A skill whose intake runs a JSON parameter exchange carries the same rules in both directions:
+
+- Emitted menus stay letter-keyed and bounded.
+- The cancel entry is last and never the default.
+- Returned answers that mix a no-answer entry with content entries re-emit or warn the same way.
+- A returned document is accepted on any surface per the skill's own exchange contract.
 
 ## Detection
 
@@ -71,7 +81,9 @@ Classify the target's corpus for question-surface coverage.
 - **Partial** - questions are asked but one or more rules are unrecorded - the gap names each missing rule, never the whole contract.
 - **Absent** - no question-surface instruction exists anywhere in the corpus.
 
-Observed transcripts outweigh recorded text. Classify an interactive run that omits an available host prompt as a delivery gap, including when its options appeared in JSON or prose.
+Observed transcripts outweigh recorded text.
+
+Classify an interactive run that omits an available host prompt as a delivery gap, including when its options appeared in JSON or prose.
 
 A skill that never asks questions - a purely mechanical generator, a validator wrapper - has no surface to cover and reports `FALSE_POSITIVE`.
 

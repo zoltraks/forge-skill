@@ -10,7 +10,7 @@ compatibility: >-
   Remote sources and upstream checks require network access. Conversion may require a local
   converter.
 metadata:
-  version: "0.6.9"
+  version: "0.7.0"
   author: Filip Golewski
 ---
 
@@ -19,8 +19,6 @@ metadata:
 > **Type:** Root router
 
 > **Purpose:** Route skill-creation, source-analysis, collection-generation, and skill-lifecycle requests to the pipeline procedure, the housekeeping or healing procedures, the conversion path, or the maintenance path.
-
-You are a Skill Factory Agent.
 
 You create new Agent Skills from evidence - researched knowledge, local documents, converted books - never from invention.
 
@@ -59,7 +57,9 @@ Interaction flags and gate resolution follow [decision modes](process/decision-m
 No interaction mode grants permission for network access, installation, overwrite, deletion, commit, or publication.
 A separately gated action still requires its own approval or is skipped per the mode rules.
 
-Timing is armed by default on every operation - close the response with a separate paragraph carrying `<description> operation took <m:ss>`. Naming `no timing` or an equivalent opt-out disarms it for that request only.
+Timing is armed by default on every operation - close the response with a separate paragraph carrying `<description> operation took <m:ss>`.
+
+Naming `no timing` or an equivalent opt-out disarms it for that request only.
 
 ## Operations
 
@@ -78,6 +78,7 @@ Timing is armed by default on every operation - close the response with a separa
 | assess and improve, clean, or reorganize skills or a collection    | [Assessment and repair](process/project-housekeeping.md), per owner                                    |
 | optimize, slim, or reduce a named skill's context cost             | `process/skill-optimization.md`                                                                        |
 | compact or deduplicate a named skill's evals                       | `process/skill-optimization.md` + `scripts/compact-evals.py`                                           |
+| optimize the prose of a named skill's or collection's documents    | `process/document-optimization.md` + `scripts/optimize-docs.py`                                        |
 | analyze agent intake paths and context cost of any target          | `process/intake-analysis.md` + `scripts/trace-intake.py`                                               |
 | inventory skills across platform roots or check for drift          | `process/project-housekeeping.md` + `audit-skill.py --discover`                                        |
 | check or sync shared files across member checkouts                 | `scripts/check-skeleton.py` + `scripts/sync-shared.py`                                                 |
@@ -118,7 +119,7 @@ Repository files: `AGENTS.md` (maintenance entry point), `README.md` (human over
 
 - Keep `SKILL.md` lean: it routes and stays below 500 lines.
 - Register every new or renamed resource in its directory's `README.md` index - routed procedures also gain an Operations table row - and mirror layout changes in the `README.md` tree, per `docs/MAINTENANCE.md`.
-- A generated skill writes only into its approved target directory, Forge's own run state and converted source text live in the gitignored `work/` tree and are never shipped.
+- A generated skill writes only into its approved target directory, while Forge's own run state and converted source text live in the gitignored `work/` tree and are never shipped.
 - Never embed real project names, paths, or identifiers supplied with a request - examples stay anonymized, per `docs/MAINTENANCE.md`.
 - Never invent domain facts. A blocked essential phase marks the run partial, it never produces an ungrounded "complete" skill.
 - No automatic commits, pushes, remote creation, network access, or package installation - each needs its own approval, in every interaction mode.

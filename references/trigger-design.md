@@ -19,10 +19,9 @@ A good description carries, in order:
 4. Maintenance scope - the "work on <name>" boundary.
 
 Stay under 1024 characters.
-Prefer specific verbs ("converts PDF books into skills") over capabilities adjectives ("powerful document processor").
+Prefer specific verbs ("converts PDF books into skills") over capability adjectives ("powerful document processor").
 
-Phrase the description as an instruction to the agent - "Use this skill when..."
-reads as a routing rule, "This skill does..." reads as documentation.
+Phrase the description as an instruction to the agent - "Use this skill when..." reads as a routing rule, "This skill does..." reads as documentation.
 
 Describe what the user is trying to achieve, not the skill's internals - the agent matches against the user's request.
 
@@ -55,8 +54,7 @@ Near-miss entries belong in `evals/evals.json` too - a regression prompt per bou
 
 ## Evidence For Triggers
 
-Draw trigger vocabulary from the synthesis, not invention:
-the terminology the sources actually use is what users of that domain will type.
+Draw trigger vocabulary from the synthesis, not invention - the terminology the sources use is what users of that domain will type.
 When evidence is thin, mark trigger coverage as a gap rather than padding with guesses.
 
 ## Test Cases

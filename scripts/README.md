@@ -23,6 +23,7 @@ The tools are self-contained single files, standard library only.
 | `audit-skill.py`      | read-only    | Inventories skills and collections, `--discover` scans platform roots, `--load-profile` reports per-surface load metrics |
 | `archive-skill.py`    | staged-write | Snapshots, lists, and restores archives, dry-run until `--apply`                                                         |
 | `compact-evals.py`    | read-only    | Reports evals.json compaction candidates - duplicate prompts, repeated checks, savings estimates                         |
+| `optimize-docs.py`    | staged-write | Stages, validates, applies, and verifies agent-written document candidates, dry-run until `apply --write`                |
 | `trace-intake.py`     | read-only*   | Traces agent intake paths per host and operation, prices them, renders text, JSON, Markdown, or HTML                     |
 | `check-contents.py`   | read-only*   | Verifies numeric `## Contents` line anchors, notes name-only maps, `--fix` re-anchors eligible tables                    |
 | `check-references.py` | read-only    | Verifies relative file references in rule documents resolve                                                              |
@@ -37,8 +38,7 @@ The `sync-shared.py` footnote: multiple relpaths run as one batch, and without `
 
 A table that declares no line column is a name-only map - it reports one NOTE and skips both verification and `--fix`, per the name-only-map convention.
 
-The `validate-skill.py` tool takes `--profile astra|spec` - `astra` (the default) enforces the full member contract, `spec` enforces only the portable specification surface:
-`SKILL.md`, frontmatter rules, resolvable references, no unresolved placeholders, and the canonical evals schema when `evals.json` exists.
+The `validate-skill.py` tool takes `--profile astra|spec` - `astra` (the default) enforces the full member contract, `spec` enforces only the portable specification surface: `SKILL.md`, frontmatter rules, resolvable references, no unresolved placeholders, and the canonical evals schema when `evals.json` exists.
 
 A `spec` run on a tree carrying the astra member markers (`AGENTS.md`, `scripts/check-update.py`, `process/skill-activation.md`) closes with a profile-mismatch advisory as its last line.
 
@@ -61,6 +61,7 @@ Eval issues name the list position and add the eval `id` when the two differ.
 | `audit-skill.py`      | inspected      | nothing inspectable    | usage error           |
 | `archive-skill.py`    | done/dry-run   | failure                | usage error           |
 | `compact-evals.py`    | inspected      | nothing inspectable    | usage error           |
+| `optimize-docs.py`    | completed      | findings or failures   | usage error           |
 | `trace-intake.py`     | traced         | no instruction surface | usage error           |
 | `check-contents.py`   | pass           | issues found           | -                     |
 | `check-references.py` | pass           | issues found           | -                     |
@@ -77,13 +78,15 @@ Eval issues name the list position and add the eval `id` when the two differ.
 - The `archive-skill.py` tool never deletes - restores preserve conflicting files under a `<name>.conflict-<timestamp>` suffix instead of overwriting them.
 - The `compact-evals.py` tool is read-only end to end - it parses `evals/evals.json` under a skill directory or a direct JSON path and reports findings, it never rewrites the suite.
 - The `convert-source.py` tool treats document content as untrusted data - the only subprocess argument is the resolved file path.
+- The `optimize-docs.py` tool's `propose` command writes `proposal.md` and `proposal.json` into the stage - detected opportunities per document with line, technique, and an estimated phrase saving - and edits nothing.
+- The `optimize-docs.py` tool writes only its stage until `apply --write` or `restore --write` - it refuses a source changed since planning, restores the original encoding, line endings, and permissions, replaces files atomically, and calls no model or network service, only an explicitly configured local `--token-counter` command.
 - The `sync-shared.py` tool writes member copies only on the explicit `--sync` flag - an absent or unlisted `--canonical` member is a hard refusal and the tool never creates the canonical copy.
 
 ## Document-Formatting Tools
 
 The document-formatting battery lives in this directory and loads only for document-formatting tasks: `detect-encoding.py`, `census-document.py`, `normalize-chars.py`, `split-sentences.py`, `reflow-prose.py`, `wrap-prose.py`, `format-table.py`, `align-comments.py`, `validate-document.py`, `check-document.py`, `diff-content.py`, `renumber-sections.py`.
 
-Layout handling: `reflow-prose.py` refuses `--wrap` or `--justify` on a document that reads as unwrapped - over-width lines that open their own prose units rather than continuing wrapped text.
+The `reflow-prose.py` tool refuses `--wrap` or `--justify` on a document that reads as unwrapped - over-width lines that open their own prose units rather than continuing wrapped text.
 Pass `--convert` for an intentional layout conversion.
 The `--loose` flag reflows only multi-line blocks that contain an over-width line and leaves unwrapped sentences alone.
 

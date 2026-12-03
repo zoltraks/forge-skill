@@ -7,11 +7,15 @@
 > **Key items:** converter location, preflight, authorization, extraction quality, scratch boundary
 
 This file defines how binary and markup sources become text the gathering pass can read.
-The mechanical preflight and invocation live in `scripts/convert-source.py`, the converter reference is `references/markitdown-reference.md`.
+
+The mechanical preflight and invocation live in `scripts/convert-source.py`.
+
+The converter reference is `references/markitdown-reference.md`.
 
 ## When This Applies
 
 A source whose `format` in the inventory is `pdf`, `epub`, `docx`, `pptx`, `html`, or another binary/markup format needs conversion before extraction.
+
 `markdown` and `text` sources read directly - no converter runs.
 
 ## Converter Location
@@ -22,8 +26,10 @@ Resolve a converter in this order:
 2. A previously approved local clone, recorded in the run ledger.
 3. Otherwise - conversion is blocked pending approval.
 
-An install, clone, or environment change is a separately gated action:
-interactive and autonomous modes ask first, fully autonomous mode skips it and records the blocker.
+An install, clone, or environment change is a separately gated action.
+
+Interactive and autonomous modes ask first, and fully autonomous mode skips it and records the blocker.
+
 Never silently modify the host's Python environment, and never fetch on assumption.
 
 ## Preflight
@@ -39,6 +45,7 @@ Before invoking a converter:
 Run the converter as a subprocess with the absolute source path, capture the text, and write it only into the run workspace - `work/<date>/forge-run-<id>/sources/<id>.md` with a per-source digest recorded in the inventory.
 
 Pass no document-derived string as an argument.
+
 The converter performs I/O with the process's privileges, so the input is the file path alone.
 
 ## Extraction Quality
@@ -50,11 +57,13 @@ After conversion, inspect the output before extraction relies on it:
 - Residual invisible or tag-range Unicode - flag per `references/source-integrity.md`.
 
 Record an `extraction-quality` note per source: `clean`, `lossy` (with the lost elements named), or `failed`.
-Lossy output is usable with its losses named, failed output degrades per `process/research-gathering.md`.
+
+Lossy output is usable with its losses named, and failed output degrades per `process/research-gathering.md`.
 
 ## Scratch Boundary
 
 Converted text, source digests, and long excerpts stay in the run workspace - they never land in shipped files or generated skill content.
+
 Only derived, cited knowledge moves forward into `evidence.md`.
 
 Never ship raw copyrighted source text in a generated skill - paraphrased, attributed knowledge only, per `references/source-integrity.md`.

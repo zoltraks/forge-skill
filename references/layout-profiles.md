@@ -40,10 +40,10 @@ An ambiguous profile ask resolves per the active interaction mode.
 | `.claude-plugin/plugin.json`                                                                                              | no           | no           | plugin root             |
 | `.claude-plugin/marketplace.json`                                                                                         | no           | no           | marketplace root        |
 
-A `spec` tree may legally carry any additional directories the evidence justifies - the profile drops only the astra member contract, not the domain payload.
+A `spec` tree may carry any additional directories the evidence justifies - the profile drops only the astra member contract, not the domain payload.
 
-The `plugin` profile renders in two passes:
-the `spec` set into `<plugin-root>/skills/<skill-name>/`, then the `plugin` set into the plugin root.
+The `plugin` profile renders in two passes: the `spec` set into `<plugin-root>/skills/<skill-name>/`, then the `plugin` set into the plugin root.
+
 A marketplace request adds a third pass rendering the `marketplace` set into the marketplace root.
 
 ## Harness Discovery
@@ -61,6 +61,7 @@ The spec package is the portable unit - hosts differ only in where they look for
 | Devin          | `.devin/skills/<name>/`    |                                                               |
 
 These paths come from the 2026-10 source survey - treat them as evidence, not law.
+
 When the placement matters, verify against the host's current documentation, and record the checked source in the run ledger.
 
 Hosts not in the table follow the same pattern under their own dot-directory - check `https://agentskills.io/clients` for the supported-product list.

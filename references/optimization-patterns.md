@@ -43,7 +43,11 @@ The token budgets in `references/skill-hygiene.md` set the targets - ~100 tokens
 
 For the evals surface, `scripts/compact-evals.py <target>` reports `entries`, `expectations`, `bytes`, the candidate findings below, and an `est_savings_bytes` estimate.
 
-For Contents anchors, `scripts/check-contents.py <target>` reports every line-numbered table whose stated lines drifted from the real `## ` headings - its FAIL lines are `stale-section-map` evidence, its NOTE lines mark name-only maps that declare no line column and carry nothing to verify, and `--fix` re-anchors only tables whose rows map one-to-one onto the headings.
+For Contents anchors, `scripts/check-contents.py <target>` reports every line-numbered table whose stated lines drifted from the real `## ` headings - its FAIL lines are `stale-section-map` evidence.
+
+Its NOTE lines mark name-only maps that declare no line column and carry nothing to verify.
+
+`--fix` re-anchors only tables whose rows map one-to-one onto the headings.
 
 Baselines are recorded before diagnosis - the report's byte deltas compare against them.
 
@@ -87,11 +91,17 @@ A compaction finding never asks to drop a behavioral surface - one entry stays p
 
 `description-routing-gap` fires on a description inside the length budget that still fails routing - a missing what, when, or when-not leg, absent trigger vocabulary, or first or second person prose - and resolves through the Description diet pattern with `references/trigger-design.md` evidence.
 
-`index-row-no-trigger` resolves the target's own registration contract before classifying - `HIGH` only where that contract mandates a load trigger or read condition per index row, `MEDIUM` where the row shape stays contract-open, and never where the contract registers routes in a router table and files in a directory tree instead of per-row index entries - and the fix writes the missing trigger or read condition into the row.
+`index-row-no-trigger` resolves the target's own registration contract before classifying.
+
+It classifies `HIGH` only where that contract mandates a load trigger or read condition per index row, `MEDIUM` where the row shape stays contract-open, and never where the contract registers routes in a router table and files in a directory tree instead of per-row index entries.
+
+The fix writes the missing trigger or read condition into the row.
 
 Layout alone is not the contract - a member on the `astra` layout whose own documents register routes in the router plus a tree carries no per-row mandate, so the class never fires there.
 
-`deep-load-chain` fires when a required resource is reachable only by following file-to-file links - one unmediated hop from `SKILL.md` is the bar, and an index the router names mediates the path - and resolves by registering the file in the owning directory's index or naming it in a conditional router pointer.
+`deep-load-chain` fires when a required resource is reachable only by following file-to-file links - one unmediated hop from `SKILL.md` is the bar, and an index the router names mediates the path.
+
+It resolves by registering the file in the owning directory's index or naming it in a conditional router pointer.
 
 `load-set-gap` classifies against the per-route load sets the measure stage records - a set missing resources its route calls for is incomplete, a set provably pulling files no operation needs is over-broad.
 
@@ -107,7 +117,9 @@ Layout alone is not the contract - a member on the `astra` layout whose own docu
 
 A finding never fires on structure the target's own contract mandates - a collection index's member roster or a spec router's workflow table is the contract, not bloat.
 
-On a collection target, files the member contract owns as shared skeleton - the contract-mandated procedure and contract files inside each member - are marked out of apply scope before findings classify: whether even a mechanical note on them is drift is gated by the contract's member-owned-areas list, so they surface as proposals to the collection, never member-local patches.
+On a collection target, files the member contract owns as shared skeleton - the contract-mandated procedure and contract files inside each member - are marked out of apply scope before findings classify.
+
+The contract's member-owned-areas list gates whether even a mechanical note on them is drift, so they surface as proposals to the collection, never member-local patches.
 
 A finding inside a verbatim-vendored file - an external corpus shipped unmodified - classifies `vendored-drift` and stays report-only: internal drift fixes land upstream and re-sync into the member, and local patches to vendored content are forbidden.
 
@@ -125,7 +137,9 @@ A finding inside a verbatim-vendored file - an external corpus shipped unmodifie
 - **Trigger compression** - keyword lists compress to one line per family plus the near-miss list.
   Scope-match wording carries the coverage.
 - **Contents threshold** - files under 100 lines carry no Contents table. Drop any that exist, per the target's own style rules. Files from 100 to 300 lines may keep one - the Anthropic authoring guidance recommends a table of contents above 100 lines - and files over 300 lines require one.
-- **Section-map retrofit** - a file over 300 lines gains a `## Contents` map placed directly under its front matter: one row per `## ` section carrying the heading's line number and a `Read when` trigger - `Always -` for sections every task reads, `When ...` for task-scoped sections, `Reference -` for lookup material - closing with the instruction to read only the sections whose trigger matches the task.
+- **Section-map retrofit** - a file over 300 lines gains a `## Contents` map placed directly under its front matter.
+  The map has one row per `## ` section carrying the heading's line number and a `Read when` trigger - `Always -` for sections every task reads, `When ...` for task-scoped sections, `Reference -` for lookup material.
+  The map closes with the instruction to read only the sections whose trigger matches the task.
   `scripts/check-contents.py --fix` re-anchors one-to-one maps mechanically. Grouped, selective, or wrongly shaped tables are corrected by hand.
 - **Inline-detail extraction** - detail blocks over a few lines move from the router into a `process/` or `references/` file the route names on demand.
 - **Corpus-domain split** - a resource serving mutually exclusive operations splits per domain so each half loads on its own trigger, and the sibling direction merges files every route co-loads.

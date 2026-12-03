@@ -8,7 +8,7 @@
 
 ## Identity
 
-MarkItDown is Microsoft's document-to-Markdown converter, used by Forge as the preferred converter for PDF, EPUB, DOCX, PPTX, and HTML sources.
+MarkItDown is Microsoft's document-to-Markdown converter and Forge's preferred converter for PDF, EPUB, DOCX, PPTX, and HTML sources.
 
 - Upstream repository: `https://github.com/microsoft/markitdown`
 - Distribution: `pip install markitdown` or `pip install 'markitdown[all]'`

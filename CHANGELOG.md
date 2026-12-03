@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.7.0] - 2026-12-03
+
+### Added
+
+- `process/document-optimization.md` - a staged prose-optimization procedure for the Markdown documents of a named skill or collection: classification with protected record, fixture, template, and human-facing classes, semantic-preservation and formatting-contract rules, conflict handling, an agent-written candidate and requirement trace per document, deterministic validation, atomic application, final verification, and a ten-section report.
+- `scripts/optimize-docs.py` - the staged-write tool behind it, with `scan`, `plan`, `mark`, `check`, `apply`, `restore`, and `verify` commands, per-document briefs and a prioritized queue, protected-span and layout checks, hash-guarded atomic writes that restore encoding, BOM, line endings, final newline, and permissions, optional local tokenizer measurement, and no model or network calls.
+- `tests/test_optimize_docs.py` and regression prompts covering the full cycle and the rejection gates.
+- `optimize-docs.py propose` and the proposal gate - a per-document report of detected verbose phrases, filler words, role declarations, long sentences, repeated openings, and sentences duplicated within or across files, with line, technique, and estimated phrase saving. A run on this repository, or a request asking what would change, stops at the proposal for approval before any candidate.
+
+### Changed
+
+- Context reporting prints `Context usage is unavailable on this host.` once per session when no qualifying occupancy evidence exists, and later responses print no context element. Shared procedures, agent profiles, validators, evals, and fixtures carry the rule.
+- `docs/STYLE.md` - a shell in-place editor such as `sed -i` under Git for Windows can rewrite CRLF to LF, so mechanical edits run through a Python script with `newline=""`.
+- `SKILL.md`, `process/README.md`, `process/operation-catalog.md`, `scripts/README.md`, `tests/README.md`, and `README.md` route and register the new operation, and `process/skill-optimization.md` hands prose-only requests to it.
+- Forge's own documents ran through the new optimizer: 31 documents take clarity edits - comma splices, prose semicolons, and over-long sentences split into one rule per line, and the redundant role declaration leaves `SKILL.md` - each passing the deterministic check and an independent semantic verification. Eighteen shared collection procedures, protected records, and already concise documents stay unchanged.
+
 ## [0.6.9] - 2026-12-02
 
 ### Changed

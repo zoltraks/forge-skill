@@ -41,6 +41,7 @@ Answer with the operations table below, reproduced inline and re-aligned to sour
 | housekeep          | Govern   | clean or reorganize a skill or collection                         |
 | assess and improve | Govern   | trace routes, assess context and portability, verify repairs      |
 | optimize           | Govern   | context-diet restructure of a named skill                         |
+| optimize documents | Govern   | staged prose optimization of skill documents, validated per file  |
 | intake analysis    | Govern   | trace agent intake paths and context cost, arc42-shaped report    |
 | inventory          | Govern   | multi-root skill discovery and drift check                        |
 | sync shared files  | Govern   | cross-checkout shared-file drift report and canonical sync        |

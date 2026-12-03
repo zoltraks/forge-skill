@@ -8,7 +8,9 @@
 
 Follow it for requests like "adopt this skill into astra", "migrate this skill to the spec layout", "export <skill> as a portable package", or "package this skill as a Claude plugin".
 
-Migration works on a copy or on the source in place only when the user explicitly approves it - the source skill's own repository rules always apply, and Forge never commits the result.
+Migration works on a copy or on the source in place only when the user explicitly approves it.
+
+The source skill's own repository rules always apply, and Forge never commits the result.
 
 ## Directions
 
@@ -18,7 +20,9 @@ Migration works on a copy or on the source in place only when the user explicitl
 | Export    | `astra` member          | `spec` minimal package               |
 | Package   | `spec` or `astra` skill | `plugin` - Claude Code plugin layout |
 
-The `layout-profiles.md` file in `references/` defines what each profile carries - the migration computes the delta between the source's layout and the target profile's contract.
+The `layout-profiles.md` file in `references/` defines what each profile carries.
+
+The migration computes the delta between the source's layout and the target profile's contract.
 
 ## Procedure
 
@@ -29,7 +33,9 @@ Read the source skill: `SKILL.md` frontmatter and body, the directory tree, any 
 Classify the current layout - an astra member carries the shared procedures and `docs/` set, a spec skill is `SKILL.md` plus optional resources, a plugin root carries `.claude-plugin/plugin.json`.
 
 A source that is not a skill at all - no `SKILL.md` - is not a migration.
+
 It is either an analysis source for a fresh run or out of scope.
+
 Report which.
 
 ### Plan The Delta
@@ -40,7 +46,7 @@ Name every file the migration adds, rewrites, or drops, and why:
   The router body is re-shaped to the astra skeleton while its domain triggers, operations, and listings survive verbatim or adapted.
 - **Export** keeps `SKILL.md`, the domain directories, and `evals/` - the router body is rewritten without the astra machinery (update check, shared procedures, autonomy matrix) while preserving domain routing, and `expectations` entries map to `assertions`.
   Member-contract files are left behind in the source, not copied.
-- **Package** keeps the skill tree as-is under `skills/<name>/` and adds only the `.claude-plugin/` manifests - a package step never rewrites the payload.
+- **Package** keeps the skill tree as-is under `skills/<name>/` and adds only the `.claude-plugin/` manifests, and a package step never rewrites the payload.
   Render order matters because the renderer refuses a non-empty target:
   render the `plugin` set into the fresh plugin root first, then render the `spec` payload into `skills/<name>/`, which is still empty.
   For an existing skill the payload is copied, not re-rendered.
@@ -63,5 +69,6 @@ Report the applied delta: files added, rewritten, left behind, and every validat
 
 ## What Does Not Apply
 
-- No research pipeline runs - migration converts layout, it does not gather or synthesize domain evidence. Missing domain content is a gap to report, not to invent.
+- No research pipeline runs, because migration converts layout and does not gather or synthesize domain evidence.
+- Missing domain content is a gap to report, not to invent.
 - A migration never publishes, commits, registers submodules, or touches the collection - those stay user-side steps named in the report.
