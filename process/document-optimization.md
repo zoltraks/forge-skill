@@ -48,9 +48,9 @@ The tool inventories every Markdown file under the target in sorted order and cl
 | `license`, `history`, `fixture`, `template`, `example`, `generated`, `report` | protected      | Records, fixtures, and produced artifacts |
 | `human-overview`, `governance-human`                                          | protected      | Human-facing material                     |
 | `translation`                                                                 | protected      | Bilingual pair data, language-bound text  |
+| gitignored, symlinked, non-UTF-8, nested-repository, or filter-excluded paths | excluded       | Outside the authorized or decodable scope |
 
 Decision records under `decisions/` or `adr/` classify as `history`, and files under a `template/` or `templates/` directory classify as `template`.
-| gitignored, symlinked, non-UTF-8, nested-repository, or filter-excluded paths | excluded       | Outside the authorized or decodable scope |
 
 The `--unprotect CLASS` option admits a protected class only on explicit user authorization.
 
@@ -132,6 +132,10 @@ Sample the host clock first and keep the start for the closing timing line.
 
 Run `python3 <skill-root>/scripts/optimize-docs.py scan <target>` and read the target's governing documents.
 
+Record the instruction source governing the run - this procedure alone, a directly loaded external specification, or both - and carry it into the report and final answer.
+
+When the target is a Git worktree, record `git status --short` as baseline and disclose pre-existing dirty or staged files in the report.
+
 Run the target's own validators and record their failures as baseline state, never as defects of this run.
 
 Run `python3 <skill-root>/scripts/optimize-docs.py plan <target>` - it stages byte copies, hashes, encodings, per-document briefs, and `queue.md` in an empty stage under this skill's gitignored `work/` tree, or under `--stage`.
@@ -205,6 +209,8 @@ Apply re-validates every candidate, refuses a source whose hash changed since pl
 
 Rejected, pending, blocked, and unchanged documents are never written, and unrelated or uncommitted work is never reverted.
 
+Before writing a target path already modified, staged, added, or untracked in the baseline Git status, confirm that the user's authorization covers that open change set. Otherwise leave the document unchanged and record the boundary.
+
 Use the dry run alone when the user asked for it or application is not authorized.
 
 When the target versions documents through their own `<!-- Version: x.y.z | Date: ... -->` comment, add `--bump-version-comments` - apply bumps each written document's comment once and sets its date, while candidates leave the comment untouched so the check stays strict.
@@ -215,7 +221,9 @@ Run `optimize-docs.py verify <stage>` - it rescans the target, assigns every dis
 
 Re-run the target's validators and review the final diff for unrelated changes, lost content, formatting drift, and broken references.
 
-When a post-application check fails, run `optimize-docs.py restore <stage> --only <rel> --write` for the affected files and report the failure.
+When a post-application check fails because a utility edit is wrong, run `optimize-docs.py restore <stage> --only <rel> --write` for the affected files and report the failure.
+
+When validation exposes a correction that should remain, fold it into the candidate and trace, restore the affected applied file while its apply hash still matches, and reapply through `apply --write` - never hand-edit an applied file outside the utility.
 
 Delete only the stage the run created, and only when the user does not need its evidence.
 
@@ -234,6 +242,8 @@ Never claim that a smaller file runs faster or cheaper without that evidence.
 The `verify` command writes the report skeleton with these sections - Executive Summary, Target And Scope, Utility Implementation And Usage, Optimization Method, Baseline And Final Measurements, Per-Document Results, Validation And Behavioral Evidence, Unresolved Conflicts And Rejected Changes, Structural Optimization Opportunities, and Final Assessment.
 
 The agent replaces each `TBD` with the behavioral evidence and the final assessment, keeps measured, estimated, and prospective figures distinct, and claims no cross-agent improvement without an evaluation that shows it.
+
+Target And Scope or the final answer names the instruction source and any pre-existing dirty-target state recorded at baseline.
 
 Final statuses are `optimized`, `partial`, `unchanged`, `protected`, `excluded`, `rejected`, `blocked`, and `pending` - every document not optimized names its reason.
 

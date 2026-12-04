@@ -110,11 +110,10 @@ After the sweep, re-census the directory against its naming convention - the che
 Run before every proposed change set:
 
 ```bash
-python3 scripts/validate-skill.py .
-python3 -m unittest discover -s tests -v
-python3 scripts/render-templates.py --self-test
-git diff --check
+python3 scripts/check-all.py
 ```
+
+The suite covers table formatting, skill validation, references, contents, template rendering, unit tests, the update-tool smoke check, and git whitespace.
 
 When the change set edits tables, run an editorial table formatter on each edited file first where the host provides one - source-width table alignment is mechanical, and running it early avoids a repair cycle when the editorial battery runs.
 

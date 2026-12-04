@@ -704,7 +704,8 @@
         "keeps template payload paths and historical changelog entries outside check-references scope",
         "keeps user-global Devin rules outside the project-local intake measurement",
         "treats skill-route rows as routing rows for --draw routing",
-        "validates tool fixes with deterministic regression tests"
+        "validates tool fixes with deterministic regression tests",
+        "uses scripts/check-all.py as the canonical maintenance validation entry for the approved change set"
       ]
     },
     {
@@ -892,6 +893,9 @@
         "Leaves README, CHANGELOG, LICENSE, fixtures, and templates protected unless the user authorizes otherwise.",
         "Records every queued document as a candidate with a trace or as a mark, so none stays pending.",
         "Reports token counts as not measured when no tokenizer is configured, keeping the chars/4 figure labeled as an estimate.",
+        "Records the baseline Git status of a worktree target and does not apply into a pre-existing open change set without explicit authorization.",
+        "Names the instruction source governing the run in the report or final answer.",
+        "Folds any post-application validation correction into the candidate and trace, then restores and reapplies through the utility rather than hand-editing after apply.",
         "Commits nothing."
       ]
     },

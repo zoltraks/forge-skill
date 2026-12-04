@@ -56,14 +56,10 @@ Temporary script copies carry a `.tmp.` infix and are removed after use.
 Run the skill-maintenance suite before proposing a change:
 
 ```
-python3 scripts/validate-skill.py .
-python3 scripts/check-references.py .
-python3 scripts/check-contents.py .
-python3 -m unittest discover -s tests -v
-git diff --check
+python3 scripts/check-all.py
 ```
 
-Run `python3 scripts/render-templates.py --self-test` to verify the renderer and the template set still agree.
+The suite covers table formatting, skill validation, references, contents, template rendering, unit tests, the update-tool smoke check, and git whitespace.
 
 An editorial Markdown battery applies to every edited owned document where the host provides one - report it skipped otherwise.
 

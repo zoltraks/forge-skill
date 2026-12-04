@@ -15,7 +15,7 @@ Read the sections the task needs - grep the `## ` heading for `When To Emit` or 
 When the request asks for the questions, settings, or parameters "in JSON", "as JSON", or another machine-readable format, emit a parameter document and keep the selected interaction mode.
 
 Detection and default resolution still run first:
-the document contains only the questions that are actually pending in this session.
+the document contains only the questions pending in this session.
 
 Emit the document where the request directs - inline in the response by default, inside a fenced `json` block.
 
@@ -28,7 +28,7 @@ JSON and diagnostic modes, and an explicit request for the questions in JSON per
 The `verbose`, `timing`, `context usage`, and `informational` modes never trigger this emission.
 They arm only their own reporting surfaces and the closing reports in `process/context-usage.md` and `process/operation-timing.md`.
 
-The document covers only surfaces that are actually pending.
+The document covers only pending surfaces.
 It exposes the intake state and never creates a question.
 
 When no surface is pending, nothing emits - no parameter document, no pending-decisions note, and no question prompts.
