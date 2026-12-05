@@ -921,6 +921,17 @@
         "Labels the phrase saving as an estimate and claims no measured token reduction.",
         "Treats findings as heuristics - keeps deliberate duplicates in selectively loaded procedures."
       ]
+    },
+    {
+      "id": 400,
+      "prompt": "Spawn scouts to inspect these disjoint skill surfaces, but the host reports that no subagent capability is available.",
+      "expected_output": "Reports the delegation blocker and asks whether to proceed sequentially, retry later, adjust, or stop before dependent work continues.",
+      "files": [],
+      "expectations": [
+        "Distinguishes the explicit user requirement to spawn scouts from agent-chosen parallelism.",
+        "Does not silently continue dependent work through the automatic sequential fallback.",
+        "Offers proceeding sequentially, retrying later, adjusting, or stopping unless the user already authorized the fallback."
+      ]
     }
   ]
 }

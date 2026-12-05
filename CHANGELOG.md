@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.7.3] - 2026-12-05
+
+### Changed
+
+- Clarify that an explicit user requirement to spawn scouts gates fallback when delegation fails, while agent-chosen parallelism may still continue sequentially.
+
 ## [0.7.2] - 2026-12-05
 
 ### Fixed
