@@ -89,7 +89,7 @@ A compaction finding never asks to drop a behavioral surface - one entry stays p
 
 `unconditional-load` covers blanket references ("see `references/` for details") and routes that pull a whole corpus for a narrow request.
 
-`description-routing-gap` fires on a description inside the length budget that still fails routing - a missing what, when, or when-not leg, absent trigger vocabulary, or first or second person prose - and resolves through the Description diet pattern with `references/trigger-design.md` evidence.
+`description-routing-gap` fires on a description inside the length budget that still fails routing - a missing what, when, or when-not leg, absent trigger vocabulary, or first-person or user-addressing prose against the shape `references/trigger-design.md` owns - and resolves through the Description diet pattern with `references/trigger-design.md` evidence.
 
 `index-row-no-trigger` resolves the target's own registration contract before classifying.
 
@@ -131,7 +131,7 @@ A finding inside a verbatim-vendored file - an external corpus shipped unmodifie
   A target whose own contract registers resources in the router plus a directory tree needs no per-directory index - its absence classifies `FALSE_POSITIVE`, never `missing-index`.
 - **Conditional pointers** - references resolve through the index or through "read `<file>` when `<condition>`" wording, never blanket directory references.
 - **Run-read signaling** - script pointers state intent explicitly: `Run <script>` for execution, `See <script> for <what>` when the source itself is the reference.
-- **Description diet** - the description answers what the skill does, when to use it, and when not to use it, in third person with concrete trigger keywords.
+- **Description diet** - the description answers what the skill does, when to use it, and when not to use it, in the shape `references/trigger-design.md` owns, with concrete trigger keywords.
   Compress under the ~600-char diet ceiling while keeping the trigger vocabulary - every removed phrase must leave its routing family covered, and the when-not leg stays:
   a description in the 600-700 corridor still exceeds the ~100-token metadata tier, so the leg and the compression apply together, never as alternatives.
 - **Trigger compression** - keyword lists compress to one line per family plus the near-miss list.

@@ -16,18 +16,22 @@ A good description carries, in order:
 1. What the skill is - one line.
 2. What it does - the operation families, concretely.
 3. When to use it - the trigger conditions in the user's own words.
-4. Maintenance scope - the "work on <name>" boundary.
+4. When not to use it - one boundary naming the nearest requests the skill must not take.
+5. Maintenance scope - the "work on <name>" boundary.
 
-Stay under 1024 characters.
+This file owns the description shape - other references cite it rather than restate it.
+
+Aim under ~600 characters, past ~700 is an overrun finding, and 1024 is the hard limit.
 Prefer specific verbs ("converts PDF books into skills") over capability adjectives ("powerful document processor").
 
-Phrase the description as an instruction to the agent - "Use this skill when..." reads as a routing rule, "This skill does..." reads as documentation.
+Write the what in third person ("Creates and validates...") and the when as a routing rule ("Use when..."), never in first person ("I can...") or addressing the user ("you can...").
+A "Use when..." clause reads as a routing rule, while "This skill does..." alone reads as documentation.
 
 Describe what the user is trying to achieve, not the skill's internals - the agent matches against the user's request.
 
 Err on the pushy side: name the contexts where the skill applies, including requests that need it without naming the domain.
 
-In a crowded skill set, negative constraints earn their characters - an explicit "do NOT use for X" boundary keeps selection precise.
+The when-not boundary is required, not optional - a skill sharing vocabulary with any neighbor over-triggers without it, and the boundary describes the excluded requests, never another skill by name.
 
 ## Inclusion Criteria
 

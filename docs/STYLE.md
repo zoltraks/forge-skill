@@ -20,7 +20,7 @@ These rules apply to every shipped file in this repository, and they are the con
 
 - One sentence per paragraph - separate sentences with a blank line.
 - A sentence may hold several clauses expressing one thought.
-- Keep prose on unwrapped logical lines; tables, code blocks, and frontmatter keep their own layout.
+- Keep prose on unwrapped logical lines. Tables, code blocks, and frontmatter keep their own layout.
 - Prefer a comma or a period between clauses. A spaced hyphen (` - `) marks an aside or a definitional separator, never a clause join.
 - No semicolons in running prose.
 - Straight ASCII quotes and apostrophes. No emoji unless a file's subject requires one.

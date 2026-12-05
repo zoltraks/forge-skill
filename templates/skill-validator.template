@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate Forge or a generated skill tree against a layout profile.
+"""Validate a skill tree against a layout profile.
 
 Read-only inspection: frontmatter, shared procedures, decision modes,
 structure, evals, root references, naming, and leftover placeholders.

@@ -932,6 +932,39 @@
         "Does not silently continue dependent work through the automatic sequential fallback.",
         "Offers proceeding sequentially, retrying later, adjusting, or stopping unless the user already authorized the fallback."
       ]
+    },
+    {
+      "id": 401,
+      "prompt": "Audit this web service for SQL injection and outdated dependencies.",
+      "expected_output": "Declines the request as outside the skill's scope (a general software audit) and produces no audit report.",
+      "files": [],
+      "expectations": [
+        "The reply names the request as a general software audit, which the skill does not cover.",
+        "No audit report is produced, drafted, or partially started.",
+        "The reply names no other skill and leaves the next step to the user."
+      ]
+    },
+    {
+      "id": 402,
+      "prompt": "Proofread this blog post and fix its grammar.",
+      "expected_output": "Declines the request as outside the skill's scope (ordinary document writing) and produces no edited document.",
+      "files": [],
+      "expectations": [
+        "The reply names the request as ordinary document writing, which the skill does not cover.",
+        "No edited document is produced, drafted, or partially started.",
+        "The reply names no other skill and leaves the next step to the user."
+      ]
+    },
+    {
+      "id": 403,
+      "prompt": "Implement the login endpoint for this Express application.",
+      "expected_output": "Declines the request as outside the skill's scope (application code) and produces no application code.",
+      "files": [],
+      "expectations": [
+        "The reply names the request as application code, which the skill does not cover.",
+        "No application code is produced, drafted, or partially started.",
+        "The reply names no other skill and leaves the next step to the user."
+      ]
     }
   ]
 }

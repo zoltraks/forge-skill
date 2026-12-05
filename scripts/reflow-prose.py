@@ -509,6 +509,24 @@ def unwrapped_signature(lines, width, payload_markdown):
     return prose, cont, over_starts, sent
 
 
+def declares_lazy_continuation(path):
+    """True when the document's configuration declares the flush-left list
+    dialect, read through validate-document's loader so the key format stays
+    single-sourced. A missing loader or configuration reads as False."""
+    loader = os.path.join(os.path.dirname(os.path.abspath(__file__)), "validate-document.py")
+    if not os.path.isfile(loader):
+        return False
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("validate_document", loader)
+    module = importlib.util.module_from_spec(spec)
+    try:
+        spec.loader.exec_module(module)
+        config, _ = module.load_config(path)
+    except Exception:
+        return False
+    return bool(isinstance(config, dict) and config.get("lazy_continuation"))
+
+
 def main(path, mode, width, payload_markdown, check_only, convert=False,
          excludes=None, loose=False):
     if os.path.isdir(path):
@@ -568,6 +586,8 @@ def main(path, mode, width, payload_markdown, check_only, convert=False,
     open_ok = False      # unwrap: last emitted line may absorb a continuation
     open_min = 0         # unwrap: minimum indent a continuation must reach
     open_quote = False   # unwrap: last emitted line is a quote line
+    item_tail = -1       # unwrap: index in out of the open list item's line
+    lazy = mode == "unwrap" and declares_lazy_continuation(path)
     unit = []            # wrap/justify: buffered (line number, line) of the open unit
     unit_kind = ""       # wrap/justify: "para", "item", or "quote"
     unit_col = 0         # wrap/justify: item content column or paragraph indent
@@ -727,6 +747,7 @@ def main(path, mode, width, payload_markdown, check_only, convert=False,
             open_min = content_col
             open_quote = False
             out.append(line)
+            item_tail = len(out) - 1
             continue
 
         while list_stack and indent < list_stack[-1]:
@@ -752,6 +773,15 @@ def main(path, mode, width, payload_markdown, check_only, convert=False,
             # underline, pseudo-heading, or indented code block
             out.append(line)
             open_ok = False
+            continue
+
+        # A flush-left line directly under a list item is a lazy continuation
+        # of that item, so it joins whatever its punctuation - unless the
+        # document declares the flush-left dialect, which keeps the layout.
+        if not lazy and item_tail == len(out) - 1 and indent < open_min:
+            out[-1] = out[-1].rstrip() + " " + s
+            joins.append(n)
+            open_ok = not SENT_END.search(s)
             continue
 
         if open_ok and not open_quote and open_min <= indent < open_min + 4:

@@ -82,7 +82,7 @@ It never adds a question, changes a selected answer, or changes permissions.
 
 It never emits the JSON parameter document, which belongs to `json` and `diagnostic` mode per `process/json-exchange.md`.
 The `diagnostic` mode is `verbose` plus that document.
-These modes evaluate context evidence per `process/context-usage.md`; any context line and context summary table prints only when that evidence contract is satisfied.
+These modes evaluate context evidence per `process/context-usage.md`. Any context line and context summary table prints only when that evidence contract is satisfied.
 
 ## Permission Boundary
 

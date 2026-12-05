@@ -2,8 +2,11 @@
 """Check Contents tables against actual `##` section positions.
 
 Line-numbered maps declare a numeric line column (`Line`, `Wiersz`, `Zeile`,
-or a localized name discovered from `languages/*.md`). Their row anchors must
-sit near real headings and stay in order. Name-only maps declare no line
+`Ligne`, or `Línea`). A row whose name matches a heading - exact, normalized
+with Unicode letters kept, or a unique prefix - must point at that heading's
+exact line, and every other row must sit within the tolerance of a heading. Rows stay in heading order
+unless `check_contents.strict_order` is false in `scripts/tooling.json`.
+Name-only maps declare no line
 column; they are accepted as a separate mode and reported as NOTE because no
 line anchor can drift or be re-anchored.
 
@@ -34,7 +37,7 @@ HEADING = re.compile(r"^##\s+(.+?)\s*$")
 ROW = re.compile(r"^\|\s*(.+?)\s*\|\s*(\d+)\s*\|")
 TABLE_ROW = re.compile(r"^\|")
 BASE_CONTENTS = {"Contents", "Spis treści", "Inhaltsverzeichnis"}
-BASE_LINE_COLUMNS = {"line", "wiersz", "zeile"}
+BASE_LINE_COLUMNS = {"line", "wiersz", "zeile", "ligne", "línea", "linea"}
 BASE_EXCLUDED = {"work", ".git", "node_modules", "__pycache__"}
 
 
@@ -61,7 +64,18 @@ def fenced_flags(lines: list[str]) -> list[bool]:
 
 def normalize_name(text: str) -> str:
     folded = text.casefold().replace("&", " and ")
-    return re.sub(r"[^0-9a-z]+", "", folded)
+    return re.sub(r"[\W_]+", "", folded)
+
+
+def named_positions(name: str, by_key: dict[str, list[int]]) -> list[int]:
+    """Heading lines (1-based) whose name matches a row name - exact key
+    first, else a unique prefix match of at least four characters."""
+    key = normalize_name(name)
+    if key in by_key:
+        return by_key[key]
+    prefixes = [hkey for hkey in by_key
+                if len(hkey) >= 4 and len(key) >= 4 and (key.startswith(hkey) or hkey.startswith(key))]
+    return by_key[prefixes[0]] if len(prefixes) == 1 else []
 
 
 def heading_key(name: str) -> str:
@@ -93,14 +107,16 @@ def language_names(root: Path) -> tuple[set[str], set[str]]:
 
 def fix_rows(lines: list[str], rows: list[tuple[int, str, int]],
              headings: list[tuple[int, str]], contents_at: int) -> list[str]:
-    after_contents = [(position + 1, name) for position, name in headings
-                      if position > contents_at]
-    anchors = sorted(position for position, _ in after_contents)
+    # Every heading except the Contents heading itself is a valid anchor - a
+    # table may list sections above it, such as Purpose.
+    listed = [(position + 1, name) for position, name in headings
+              if position != contents_at]
+    anchors = sorted(position for position, _ in listed)
     by_name: dict[str, list[int]] = {}
-    for position, name in after_contents:
+    for position, name in listed:
         by_name.setdefault(heading_key(name), []).append(position)
     out = list(lines)
-    previous = contents_at
+    previous = 0
     for row_index, name, recorded in rows:
         key = normalize_name(name)
         named = [anchor for anchor in by_name.get(key, []) if anchor > previous]
@@ -124,8 +140,11 @@ def fix_rows(lines: list[str], rows: list[tuple[int, str, int]],
         if nearest != recorded:
             match = ROW.match(out[row_index])
             if match:
-                replacement = str(nearest).ljust(match.end(2) - match.start(2))
-                out[row_index] = out[row_index][:match.start(2)] + replacement + out[row_index][match.end(2):]
+                # Rewrite the digits plus their padding so the cell keeps its width.
+                cell_end = match.end() - 1
+                width = cell_end - match.start(2)
+                replacement = str(nearest).ljust(width) if len(str(nearest)) < width else f"{nearest} "
+                out[row_index] = out[row_index][:match.start(2)] + replacement + out[row_index][cell_end:]
     return out
 
 
@@ -220,10 +239,23 @@ def inspect_file(path: Path, root: Path, fix: bool = False,
             rows = collect_rows(lines, fences, contents_at)
     after_contents = [(index, name) for index, name in headings if index > contents_at]
     policy = contents_policy(root)
-    strict_order = bool(policy.get("strict_order"))
+    strict_order = bool(policy.get("strict_order", True))
     strict_missing = bool(policy.get("strict_missing"))
-    previous_heading_line = contents_at
+    by_key: dict[str, list[int]] = {}
+    for position, heading in headings:
+        if position != contents_at:
+            by_key.setdefault(heading_key(heading), []).append(position + 1)
+    previous_heading_line = -1
     for row_index, name, recorded in rows:
+        named = named_positions(name, by_key)
+        # A row whose name resolves to a heading must point at it exactly -
+        # the drift tolerance applies only to rows no heading name matches.
+        if named and recorded not in named:
+            actual = min(named, key=lambda line: abs(line - recorded))
+            issues.append(
+                f"{relative}: Contents row '{name}' records line {recorded} but its heading is at line {actual}"
+            )
+            continue
         nearby = [position for position, _ in headings
                   if abs(position + 1 - recorded) <= tolerance]
         if not nearby:

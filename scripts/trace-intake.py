@@ -1575,7 +1575,7 @@ def md_cell(text: str) -> str:
 
 
 def render_md(model: dict, secs: list[dict]) -> str:
-    """Markdown per Panther: purpose first, one sentence per paragraph, aligned tables, no H4."""
+    """Plain-text-readable Markdown: purpose first, one sentence per paragraph, aligned tables, no H4."""
     secs = sorted(secs, key=lambda x: x["num"])
     out = [f"# Agent Intake Report - {model.get('title', model['target'])}", "",
            "> **Purpose:** What a coding agent loads from this target before a request, which "
@@ -1597,7 +1597,7 @@ def render_md(model: dict, secs: list[dict]) -> str:
 
 
 def md_table(header: list[str], rows: list[list[str]]) -> list[str]:
-    """A table aligned by source width, the layout Panther's format-table produces."""
+    """A table aligned by source width, the layout scripts/format-table.py produces."""
     cells = [[md_cell(c) for c in header]] + [[md_cell(c) for c in row] for row in rows]
     widths = [max(len(r[i]) if i < len(r) else 0 for r in cells) for i in range(len(header))]
     widths = [max(w, 1) for w in widths]

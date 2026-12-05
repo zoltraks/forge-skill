@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Format Markdown tables with source-width alignment.
 
-The formatter preserves escaped literal pipes (``a\|b``), pipes inside single
+The formatter preserves escaped literal pipes (``a\\|b``), pipes inside single
 or double backtick spans, and Markdown alignment markers. A pipe between two
 separate code spans remains a table delimiter. Ragged rows are diagnosed and
 padded only after the warning, never silently masked. Rows with an unclosed
@@ -274,7 +274,14 @@ def format_text(raw, drop_empty=False, payload_markdown=False, spaced_sep=False)
     return out, all_warnings, tables
 
 
-def main(path, check_only, payload_markdown, drop_empty, excludes=None, spaced_sep=False):
+def main(path, check_only, payload_markdown, drop_empty, excludes=None, spaced_sep=False,
+         prefix=""):
+    """Format or check one file, or every *.md under a directory.
+
+    Directory mode prefixes each file's findings with its path, so a
+    `line N` finding names the file it belongs to. Single-file output
+    keeps its bare form.
+    """
     if os.path.isdir(path):
         from pathlib import Path
         files = [str(p) for p in sorted(Path(path).rglob("*.md"))
@@ -285,7 +292,8 @@ def main(path, check_only, payload_markdown, drop_empty, excludes=None, spaced_s
         worst = 0
         for f in files:
             worst = max(worst, main(f, check_only, payload_markdown,
-                                    drop_empty, excludes, spaced_sep))
+                                    drop_empty, excludes, spaced_sep,
+                                    prefix=f"{f}: "))
         return worst
     raw = open(path, "rb").read()
     crlf = b"\r\n" in raw
@@ -299,15 +307,15 @@ def main(path, check_only, payload_markdown, drop_empty, excludes=None, spaced_s
         text, drop_empty, payload_markdown, spaced_sep
     )
     for message in warnings:
-        print(message)
+        print(f"{prefix}{message}")
     changed = [i + 1 for i, pair in enumerate(zip(lines, out)) if pair[0] != pair[1]]
 
     if check_only:
         for n in changed:
-            print(f"line {n}: table would be reformatted")
+            print(f"{prefix}line {n}: table would be reformatted")
         skipped = sum(1 for message in warnings if "table skipped" in message)
         if changed or skipped:
-            print(f"{len(changed)} table(s) need formatting, {skipped} skipped")
+            print(f"{prefix}{len(changed)} table(s) need formatting, {skipped} skipped")
             return 1
         print(f"PASS {path}: {tables} table(s) already aligned")
         return 0
@@ -322,8 +330,8 @@ def main(path, check_only, payload_markdown, drop_empty, excludes=None, spaced_s
         if os.path.exists(tmp):
             os.unlink(tmp)
     if crlf:
-        print("note: file uses CRLF line endings - preserved")
-    print(f"formatted {tables} tables")
+        print(f"{prefix}note: file uses CRLF line endings - preserved")
+    print(f"{prefix}formatted {tables} tables")
     return 0
 
 

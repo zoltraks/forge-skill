@@ -1,16 +1,17 @@
 ---
 name: forge-skill
 description: >-
-  Create, package, migrate, audit, and optimize Agent Skills and skill collections.
+  Creates, packages, migrates, audits, and optimizes Agent Skills and skill collections.
   Use for skill routing, progressive disclosure, package validation, or turning sources into
   a skill. Supports portable skills, managed members, and Claude Code plugins.
+  Not for general software audits, application code, or ordinary document writing.
 license: MIT
 compatibility: >-
   Requires local text-file access and Python 3.10+ for bundled tools.
   Remote sources and upstream checks require network access. Conversion may require a local
   converter.
 metadata:
-  version: "0.7.3"
+  version: "0.7.4"
   author: Filip Golewski
 ---
 

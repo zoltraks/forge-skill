@@ -116,7 +116,7 @@ Markdown draws the same model as a Mermaid `block-beta` diagram with rounded blo
 
 Both styles close with an About section: the generating agent and model, a summary of how the simulation works, the method, what was checked, and the authoritative sources kept apart from the tool's own heuristics.
 
-The Markdown output follows Panther's conventions - a purpose line, one sentence per paragraph, tables aligned by source width, no headings below H3 - and passes the battery of the panther member's `check-document.py --english --split` when that member is installed.
+The Markdown output follows plain-text-readable conventions - a purpose line, one sentence per paragraph, tables aligned by source width, no headings below H3 - and passes the skill's own `scripts/check-document.py --split` battery.
 
 ## What Does Not Apply
 

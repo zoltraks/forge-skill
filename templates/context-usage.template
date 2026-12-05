@@ -43,7 +43,7 @@ When any part of that provenance is missing or uncertain, the output does not qu
 Raw transcripts, rollouts, session stores, databases, logs, API responses, usage objects, hidden or internal runtime annotations, pressure signals, compaction notices, continuation metadata, cumulative usage, billing, cost, or token-consumption figures, per-call API usage, and token estimates never qualify.
 Byte-size, file-size, response-length, and tokenizer heuristics may inform offline capacity planning only. They never produce a `Context in use` value or a growth cell.
 Internal or hidden values are never used for operational control, user-visible reasoning, planning, pacing, batching, deferral, compaction decisions, or claims about remaining capacity.
-The host owns context management and compaction; uncertainty never justifies narrowing an approved task, and only explicit user-visible host state or instruction changes scope.
+The host owns context management and compaction. Uncertainty never justifies narrowing an approved task, and only explicit user-visible host state or instruction changes scope.
 
 When no qualifying evidence states exact current occupancy, omit every numeric context element and say `Context usage is unavailable on this host.` once per session, and later responses print no context element.
 

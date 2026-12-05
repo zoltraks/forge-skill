@@ -1,5 +1,26 @@
 # Changelog
 
+## [0.7.4] - 2026-12-05
+
+### Changed
+
+- The document battery is config-driven: `scripts/check-document.py` and `scripts/validate-document.py` read `scripts/document-checks.json` for the per-document configuration file, skill-root variable, repair tool, and optional checks, and name no other skill or its tools. This skill declares no optional checks, so those flags report SKIP.
+- `process/intake-analysis.md`, `scripts/trace-intake.py`, `scripts/validate-skill.py`, and `templates/skill-validator.template` describe their conventions in their own words instead of naming another skill.
+- `references/trigger-design.md` owns one description shape: a third-person what, a "Use when..." routing clause, a required when-not boundary, and the ~600 target, ~700 overrun, and 1024 hard limit. `references/optimization-patterns.md` cites it instead of restating a conflicting person rule, and the skill's own description gains its when-not boundary.
+- `evals/evals.json` gains three near-miss negative cases - a general software audit, ordinary proofreading, and application code - each expected to be declined without naming another skill.
+
+### Fixed
+
+- `scripts/format-table.py` no longer carries an invalid `\|` escape in its docstring, which Python 3.13 warns about and later versions reject.
+- `scripts/check-document.py` resolves `--baseline`, `--terms`, `--expect-map`, `--type`, `--language`, and `--skill-root` paths from the caller's directory instead of the document's folder.
+- `scripts/check-contents.py` checks that a row naming a heading points at that heading, keeps non-ASCII letters when matching names, verifies `Ligne` and `Línea` line columns, and enforces row order by default.
+- `scripts/check-document.py` gains `--exclude NAME` for directory sweeps and `--gated-only`, which skips the checks that cannot gate.
+- `scripts/check-contents.py --fix` anchors rows that list sections above the Contents table, such as Purpose, instead of moving them onto a later heading, and a rewritten number keeps the cell's width.
+- `scripts/check-contents.py` requires a row whose name resolves to a heading to point at that heading's exact line. The drift tolerance now applies only to rows no heading name matches.
+- `scripts/format-table.py` prefixes each directory-mode finding with its file path, and `scripts/reflow-prose.py --unwrap` joins a flush-left line that continues a list item unless the document declares the `lazy_continuation` dialect.
+- `scripts/validate-document.py` warns, without failing, when a code span opens on one line and closes on the next, since a later rejoin of the two lines can shift its backticks.
+- The validation suite runs the document battery over the skill's own documents, and the shared and skill-owned prose semicolons it found are rewritten as sentence breaks.
+
 ## [0.7.3] - 2026-12-05
 
 ### Changed

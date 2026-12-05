@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Run Panther's standard non-mutating document checks in one command.
+"""Run the skill's standard non-mutating document checks in one command.
 
-Executes the mechanical battery from process/document-checklist.md against a
-single file and prints a consolidated verdict line per tool, so one invocation
-replaces a run of each checker separately:
+Executes the skill's mechanical document battery against a single file and
+prints a consolidated verdict line per tool, so one invocation replaces a run
+of each checker separately:
 
     detect-encoding.py            report only, never gates
     validate-document.py          gates
@@ -11,22 +11,24 @@ replaces a run of each checker separately:
     align-comments.py --check     gates
     reflow-prose.py --wrap/--unwrap --check   advisory unless --layout picks a side
     split-sentences.py --check    runs only with --split, in the mode the
-                                  document's panther.json declares through
+                                  document configuration declares through
                                   `sentence_layout` - `paragraphs`/`separated`
                                   selects --paragraphs, `flow`/`flowing`/`packed`
                                   selects --flow, anything else keeps the
                                   sentence-per-line default
-    lint-polish.py                runs only with --polish
-    lint-english.py               runs only with --english
-    check-consistency.py          runs only with --consistency
-    check-sections.py             runs only with --type
     diff-content.py               runs only with --baseline
-    check-parity.py               runs only with --parity <source.md>
-    check-titles.py      runs only with --title-agreement
 
-Sibling tools are located next to this script, else under ``--skill-root <dir>``
-or ``PANTHER_SKILL_ROOT`` - running from the skill tree needs no flag at all.
-A missing sibling reports SKIP and never gates.
+The optional checks - --polish, --english, --consistency, --type, --parity,
+and --title-agreement - run the tools this skill declares under `optional` in
+`scripts/document-checks.json`, which also names the per-document
+configuration file (`document_config`), the skill-root environment variable
+(`root_env`), and the repair tool (`fixer`). A check the skill does not
+declare reports SKIP and never gates.
+
+Tools are located next to this script, else under ``--skill-root <dir>``,
+the declared ``root_env`` variable, or ``DOCUMENT_CHECKS_ROOT`` - running from
+the skill tree needs no flag at all. A missing tool reports SKIP and never
+gates.
 
 Usage:
     python check-document.py <file.md|dir> [--width N] [--payload-markdown]
@@ -39,20 +41,47 @@ with an aggregate verdict. Per-file arguments apply to every file.
         [--language <code-or-path>] [--baseline <file>] [--normalize-chars]
         [--parity <source.md>] [--terms <glossary.md> ...]
         [--expect-map <file> ...] [--eol lf|crlf] [--title-agreement]
-        [--skill-root <dir>]
+        [--skill-root <dir>] [--exclude NAME ...] [--gated-only]
 """
 
 from __future__ import annotations
 
 import argparse
 import importlib.util
+import json
 import os
 import subprocess
 import sys
 from pathlib import Path
 
-POLISH_RULES = ("languages/pl.md", "translations/en-pl/en-pl-software.md")
-ENGLISH_RULES = ("languages/en.md",)
+CHECKS_FILE = "document-checks.json"
+GENERIC_ROOT_ENV = "DOCUMENT_CHECKS_ROOT"
+
+
+def load_checks(skill_root: Path | None = None) -> dict:
+    """Read this skill's scripts/document-checks.json - beside this script
+    first, then under the skill root. A missing or invalid file declares
+    nothing, so only the core battery runs."""
+    probes = [Path(__file__).resolve().parent / CHECKS_FILE]
+    if skill_root is not None:
+        probes += [skill_root / "scripts" / CHECKS_FILE, skill_root / CHECKS_FILE]
+    for probe in probes:
+        if probe.is_file():
+            try:
+                data = json.loads(probe.read_text(encoding="utf-8"))
+            except (json.JSONDecodeError, OSError):
+                return {}
+            return data if isinstance(data, dict) else {}
+    return {}
+
+
+def optional_check(checks: dict, key: str) -> dict | None:
+    """Return the declared optional check `key`, or None when undeclared."""
+    optional = checks.get("optional")
+    entry = optional.get(key) if isinstance(optional, dict) else None
+    if isinstance(entry, dict) and isinstance(entry.get("tool"), str):
+        return entry
+    return None
 
 
 def reconfigure_stdio():
@@ -87,9 +116,9 @@ def rule_path(relative: str, skill_root: Path | None) -> Path | None:
     return None
 
 
-def panther_config(target: Path, skill_root: Path | None) -> dict:
-    """Load the document's panther.json through validate-document's loader,
-    keeping the key format single-sourced."""
+def document_config(target: Path, skill_root: Path | None) -> dict:
+    """Load the document's configuration file through validate-document's
+    loader, keeping the key format single-sourced."""
     script = resolve("validate-document.py", skill_root)
     if script is None:
         return {}
@@ -155,15 +184,17 @@ def main(argv: list[str]) -> int:
     parser.add_argument("--split", action="store_true",
                         help="also run split-sentences --check")
     parser.add_argument("--polish", action="store_true",
-                        help="also run lint-polish.py with skill rule tables")
+                        help="also run the declared `polish` lint with its "
+                             "rule tables")
     parser.add_argument("--english", action="store_true",
-                        help="also run lint-english.py with the English "
+                        help="also run the declared `english` lint with its "
                              "rule tables")
     parser.add_argument("--consistency", action="store_true",
-                        help="also run check-consistency.py for internal "
-                             "references and terminology drift")
+                        help="also run the declared `consistency` check for "
+                             "internal references and terminology drift")
     parser.add_argument("--type", dest="type_arg", default=None,
-                        help="type slug or path for check-sections.py")
+                        help="type slug or path for the declared `sections` "
+                             "check")
     parser.add_argument("--language", default=None,
                         help="language code or path for localized sections")
     parser.add_argument("--baseline", type=Path, default=None,
@@ -171,35 +202,59 @@ def main(argv: list[str]) -> int:
     parser.add_argument("--normalize-chars", action="store_true",
                         help="pass --normalize-chars to diff-content.py")
     parser.add_argument("--parity", type=Path, default=None, metavar="SOURCE",
-                        help="source document for the check-parity.py "
+                        help="source document for the declared `parity` "
                              "structural diff")
     parser.add_argument("--terms", type=Path, action="append", default=[],
                         metavar="GLOSSARY",
-                        help="glossary file for check-parity concordance "
+                        help="glossary file for the parity check's concordance "
                              "hints and expected-translation seeding "
                              "(repeatable)")
     parser.add_argument("--expect-map", type=Path, action="append",
                         default=[], metavar="FILE",
                         help="declared SRC -> TGT translation map for "
-                             "check-parity (repeatable)")
+                             "the parity check (repeatable)")
     parser.add_argument("--eol", choices=("lf", "crlf"), default=None,
                         help="declared line-ending convention forwarded "
-                             "to check-parity")
+                             "to the parity check")
     parser.add_argument("--title-agreement", action="store_true",
-                        help="also run check-titles.py for "
+                        help="also run the declared `titles` check for "
                              "summary-table/heading title parity")
     parser.add_argument("--skill-root", type=Path, default=None)
+    parser.add_argument("--gated-only", action="store_true",
+                        help="skip checks that cannot gate - encoding report "
+                             "and the advisory reflow directions")
+    parser.add_argument("--exclude", action="append", default=[], metavar="NAME",
+                        help="directory mode: skip files whose path has a "
+                             "component with this name (repeatable)")
     args = parser.parse_args(argv)
 
-    skill_root = args.skill_root or (
-        Path(os.environ["PANTHER_SKILL_ROOT"]) if os.environ.get("PANTHER_SKILL_ROOT")
-        else None
-    )
+    skill_root = args.skill_root
+    if skill_root is None:
+        declared_env = load_checks().get("root_env")
+        for name in (declared_env, GENERIC_ROOT_ENV):
+            if isinstance(name, str) and os.environ.get(name):
+                skill_root = Path(os.environ[name])
+                break
+    checks = load_checks(skill_root)
+    # Tools run with the document's folder as cwd, so path arguments given
+    # relative to the caller resolve here, before any tool runs.
+    if skill_root is not None:
+        skill_root = skill_root.resolve()
+    if args.baseline is not None:
+        args.baseline = args.baseline.resolve()
+    args.terms = [p.resolve() for p in args.terms]
+    args.expect_map = [p.resolve() for p in args.expect_map]
+    for name in ("type_arg", "language"):
+        value = getattr(args, name)
+        if value and Path(value).exists():
+            setattr(args, name, str(Path(value).resolve()))
     if args.file.is_dir():
+        excluded = set(args.exclude)
         targets = sorted(
             p for p in args.file.rglob("*.md")
             if ".git" not in p.parts and "work" not in p.parts
-            and not p.name.startswith("."))
+            and not p.name.startswith(".")
+            and not excluded.intersection(p.relative_to(args.file).parts))
     elif args.file.is_file():
         targets = [args.file]
     else:
@@ -210,7 +265,7 @@ def main(argv: list[str]) -> int:
         return 1
     grand = 0
     for target in targets:
-        grand += check_one(target, args, skill_root)
+        grand += check_one(target, args, skill_root, checks)
     if len(targets) > 1:
         print(f"check-document: {len(targets)} file(s) - "
               f"{'PASS' if not grand else 'FAIL'} "
@@ -218,7 +273,30 @@ def main(argv: list[str]) -> int:
     return 1 if grand else 0
 
 
-def check_one(target: Path, args, skill_root) -> int:
+def run_optional(key: str, checks: dict, skill_root, cwd: Path,
+                 tool_args: list[str], label: str | None = None,
+                 rule_args: bool = False) -> int:
+    """Run the declared optional check `key`, labelled by its tool's stem.
+    SKIP when undeclared or absent."""
+    entry = optional_check(checks, key)
+    if entry is None:
+        print(f"SKIP {label or key} - not declared by this skill")
+        return 0
+    label = label or Path(entry["tool"]).stem
+    script = resolve(entry["tool"], skill_root)
+    if script is None:
+        print(f"SKIP {label} - tool not found")
+        return 0
+    extra = []
+    if rule_args:
+        rules = entry.get("rules") if isinstance(entry.get("rules"), list) else []
+        resolved = [rule_path(r, skill_root) for r in rules if isinstance(r, str)]
+        extra = [a for r in resolved if r for a in ("--rules", str(r))]
+    code, output = run(script, [*tool_args[:1], *extra, *tool_args[1:]], cwd)
+    return report(label, code, output, gated=True)
+
+
+def check_one(target: Path, args, skill_root, checks: dict) -> int:
     """Run the standard battery on one document; return its gated count."""
     cwd = target.resolve().parent
     payload = ["--payload-markdown"] if args.payload_markdown else []
@@ -228,7 +306,9 @@ def check_one(target: Path, args, skill_root) -> int:
     print(f"check-document: {target}")
 
     script = resolve("detect-encoding.py", skill_root)
-    if script is None:
+    if args.gated_only:
+        pass
+    elif script is None:
         print("SKIP detect-encoding - tool not found")
     else:
         code, output = run(script, [doc], cwd)
@@ -262,6 +342,8 @@ def check_one(target: Path, args, skill_root) -> int:
     else:
         for direction in ("wrap", "unwrap"):
             gated = args.layout == direction
+            if args.gated_only and not gated:
+                continue
             code, output = run(script, [doc, f"--{direction}", "--check",
                                         *width, *payload], cwd)
             failures += report(f"reflow-prose --{direction} --check",
@@ -272,7 +354,7 @@ def check_one(target: Path, args, skill_root) -> int:
         if script is None:
             print("SKIP split-sentences - tool not found")
         else:
-            layout = panther_config(target, skill_root).get("sentence_layout")
+            layout = document_config(target, skill_root).get("sentence_layout")
             mode = SENTENCE_LAYOUT_MODES.get(str(layout))
             split_args = [doc, "--check", *payload]
             if mode:
@@ -283,44 +365,23 @@ def check_one(target: Path, args, skill_root) -> int:
             failures += report(label, code, output, gated=True)
 
     if args.polish:
-        script = resolve("lint-polish.py", skill_root)
-        if script is None:
-            print("SKIP lint-polish - tool not found")
-        else:
-            rules = [rule_path(r, skill_root) for r in POLISH_RULES]
-            rule_args = [a for r in rules if r for a in ("--rules", str(r))]
-            code, output = run(script, [doc, *rule_args], cwd)
-            failures += report("lint-polish", code, output, gated=True)
+        failures += run_optional("polish", checks, skill_root, cwd, [doc],
+                                 rule_args=True)
 
     if args.english:
-        script = resolve("lint-english.py", skill_root)
-        if script is None:
-            print("SKIP lint-english - tool not found")
-        else:
-            rules = [rule_path(r, skill_root) for r in ENGLISH_RULES]
-            rule_args = [a for r in rules if r for a in ("--rules", str(r))]
-            code, output = run(script, [doc, *rule_args, *payload], cwd)
-            failures += report("lint-english", code, output, gated=True)
+        failures += run_optional("english", checks, skill_root, cwd,
+                                 [doc, *payload], rule_args=True)
 
     if args.consistency:
-        script = resolve("check-consistency.py", skill_root)
-        if script is None:
-            print("SKIP check-consistency - tool not found")
-        else:
-            code, output = run(script, [doc, *payload], cwd)
-            failures += report("check-consistency", code, output,
-                               gated=True)
+        failures += run_optional("consistency", checks, skill_root, cwd,
+                                 [doc, *payload])
 
     if args.type_arg:
-        script = resolve("check-sections.py", skill_root)
-        if script is None:
-            print("SKIP check-sections - tool not found")
-        else:
-            section_args = [doc, "--type", args.type_arg]
-            if args.language:
-                section_args += ["--language", args.language]
-            code, output = run(script, [*section_args, *payload], cwd)
-            failures += report("check-sections", code, output, gated=True)
+        section_args = [doc, "--type", args.type_arg]
+        if args.language:
+            section_args += ["--language", args.language]
+        failures += run_optional("sections", checks, skill_root, cwd,
+                                 [*section_args, *payload])
 
     if args.baseline:
         script = resolve("diff-content.py", skill_root)
@@ -334,33 +395,23 @@ def check_one(target: Path, args, skill_root) -> int:
             failures += report("diff-content", code, output, gated=True)
 
     if args.parity:
-        script = resolve("check-parity.py", skill_root)
-        if script is None:
-            print("SKIP check-parity - tool not found")
-        else:
-            parity_args = [str(args.parity.resolve()), doc]
-            for glossary in args.terms:
-                parity_args += ["--terms", str(glossary)]
-            for expect_map in args.expect_map:
-                parity_args += ["--expect-map", str(expect_map)]
-            if args.eol:
-                parity_args += ["--eol", args.eol]
-            code, output = run(script, parity_args, cwd)
-            failures += report("check-parity", code, output, gated=True)
+        parity_args = [str(args.parity.resolve()), doc]
+        for glossary in args.terms:
+            parity_args += ["--terms", str(glossary)]
+        for expect_map in args.expect_map:
+            parity_args += ["--expect-map", str(expect_map)]
+        if args.eol:
+            parity_args += ["--eol", args.eol]
+        failures += run_optional("parity", checks, skill_root, cwd, parity_args)
 
     if args.title_agreement:
-        script = resolve("check-titles.py", skill_root)
-        if script is None:
-            print("SKIP check-titles - tool not found")
-        else:
-            code, output = run(script, [doc], cwd)
-            failures += report("check-titles", code, output,
-                               gated=True)
+        failures += run_optional("titles", checks, skill_root, cwd, [doc])
 
     print(f"check-document: {'PASS' if not failures else 'FAIL'} "
           f"({failures} gated check(s) reporting)")
-    if failures:
-        print("note: fix-document.py repairs the mechanical finding classes")
+    fixer = checks.get("fixer")
+    if failures and isinstance(fixer, str) and resolve(fixer, skill_root):
+        print(f"note: {fixer} repairs the mechanical finding classes")
     return failures
 
 

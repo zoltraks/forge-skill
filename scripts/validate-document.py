@@ -25,8 +25,9 @@ under the H1 title reads as a subtitle and is not an empty heading, and a
 paragraph opening with a `**Label** - ` lead uses an established
 label-aside form rather than a bare emphasis start.
 
-An optional `panther.json` in the document's directory or an ancestor
-parametrizes the run: `width` supplies a line limit, `findings` lists
+An optional per-document configuration file - named by `document_config` in
+this skill's `scripts/document-checks.json` - in the document's directory or
+an ancestor parametrizes the run: `width` supplies a line limit, `findings` lists
 issue substrings suppressed from the report, and `lazy_continuation`
 declares the flush-left list dialect, switching the findings for missing
 blank lines around lists and tables off.
@@ -106,6 +107,34 @@ def code_spans(line):
 def code_span_pipe(line):
     return next(
         (line[s:e] for s, e in code_spans(line) if "|" in line[s:e]), None)
+
+
+def splits_code_span(line, following, closes_first=False):
+    """True when a backtick run on `line` opens a code span that only closes
+    on the next line. Legal Markdown, but a later rejoin of the two lines can
+    shift every backtick after it, so it is reported as a warning.
+
+    `closes_first` marks a line that continues a span opened on the line
+    above - its first backtick run closes that span and is skipped."""
+    if not following.strip() or FENCE.match(following):
+        return False
+    if closes_first:
+        first = re.search(r"`+", line)
+        if first is None:
+            return False
+        line = line[first.end():]
+    covered = set()
+    for s, e in code_spans(line):
+        covered.update(range(s, e))
+    i = 0
+    while i < len(line):
+        if line[i] == "`" and i not in covered:
+            j = i
+            while j < len(line) and line[j] == "`":
+                j += 1
+            return any(len(run) == j - i for run in re.findall(r"`+", following))
+        i += 1
+    return False
 
 
 def strip_code(line):
@@ -247,8 +276,21 @@ def check_tables(lines, issues):
         issues.append("document mixes spaced and compact table separators")
 
 
+def load_checks():
+    """Read scripts/document-checks.json beside this script - the skill's
+    declaration of its document configuration file and repair tool. A missing
+    or invalid file declares nothing."""
+    probe = Path(__file__).resolve().parent / "document-checks.json"
+    try:
+        data = json.loads(probe.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, OSError):
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
 def load_config(path):
-    """Find panther.json in the document's directory or an ancestor.
+    """Find the declared document configuration file in the document's
+    directory or an ancestor - none is searched when the skill declares none.
 
     Returns (config dict, config path or None). Keys are single English
     words; the format is draft: ``width`` overrides a missing --width,
@@ -257,9 +299,12 @@ def load_config(path):
     column-0 line may continue a list item - the findings for missing
     blank lines around lists and tables switch off.
     """
+    name = load_checks().get("document_config")
+    if not isinstance(name, str) or not name:
+        return {}, None
     directory = Path(path).resolve().parent
     for candidate in (directory, *directory.parents):
-        cfg = candidate / "panther.json"
+        cfg = candidate / name
         if cfg.is_file():
             try:
                 data = json.loads(cfg.read_text(encoding="utf-8"))
@@ -288,6 +333,7 @@ def main(path, width, payload_markdown):
     issues = []
     warnings = []
     foreign_letters = {}
+    split_carry = -1    # index of a line that closes a span opened on the line above
 
     h1 = 0
     h1_heads: list[str] = []
@@ -385,6 +431,13 @@ def main(path, width, payload_markdown):
 
             if re.search(r"(?<!\w);|;(?!\w)", prose) and not line.startswith("|"):
                 issues.append(f"line {n}: semicolon in prose")
+
+            split_open = splits_code_span(line, lines[i + 1] if i + 1 < len(lines) else "",
+                                          closes_first=split_carry == i)
+            if split_open:
+                split_carry = i + 1
+                warnings.append(f"line {n}: code span continues onto the next line - "
+                                "join the lines so a later rejoin cannot shift its backticks")
 
             if re.search(r"(?<![\w*])\*\* \S[^*]*\S \*\*(?!\w)", line):
                 issues.append(f"line {n}: spaced bold markers render literally")
@@ -573,8 +626,10 @@ def main(path, width, payload_markdown):
         print(f"{len(issues)} issue(s) found")
         mechanical = ("semicolon in prose", "spaced bold markers", "literal pipe inside code span",
                       "no blank line")
-        if any(k in m for m in issues for k in mechanical):
-            print(f"note: {path} - fix-document.py repairs the mechanical "
+        fixer = load_checks().get("fixer")
+        if (isinstance(fixer, str) and (Path(__file__).resolve().parent / fixer).is_file()
+                and any(k in m for m in issues for k in mechanical)):
+            print(f"note: {path} - {fixer} repairs the mechanical "
                   "finding classes")
         return 1
     print(f"PASS {path}")

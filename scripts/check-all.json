@@ -13,6 +13,11 @@
       "requires": ["{scripts}/format-table.py"]
     },
     {
+      "label": "document battery",
+      "command": ["{python}", "{scripts}/check-document.py", "{root}", "--exclude", "CHANGELOG.md", "--gated-only"],
+      "requires": ["{scripts}/check-document.py"]
+    },
+    {
       "label": "validate skill",
       "command": ["{python}", "{scripts}/validate-skill.py", "{root}"],
       "requires": ["{scripts}/validate-skill.py"]
