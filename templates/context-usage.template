@@ -21,7 +21,7 @@ It never loads `process/json-exchange.md`.
 | `timing`, `informational` | no           | no                    |
 | no mode named (default)   | no           | no                    |
 
-A mode named on a request without a task stays armed for the session and closes every later operation. A mode named on a task request applies to that request only.
+A mode named on a request without a task stays armed for the session and closes every later operation. A mode named on a task request applies to that task only, remaining active through any gate or parameter replies that complete it.
 A `yes` in the table arms evidence evaluation and any qualifying report elements. It never promises numeric output.
 Development mode per `process/skill-development.md` arms evidence-gated context reporting for every response it produces, from the readiness report on.
 The `context usage` mode alone prints no operations table. Naming `timing` as well adds the operations table beside any qualifying context elements.

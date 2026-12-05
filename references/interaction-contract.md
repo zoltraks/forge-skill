@@ -24,7 +24,7 @@ A required approval stays pending until the user expressly answers it or an elig
 
 **Delivery channel**
 
-A question in interactive mode is delivered through the host's own question mechanism whenever available, including questions also shown in JSON or verbose output.
+A question in interactive mode is delivered through the host's own question mechanism whenever available, including questions also shown in a prose plan, summary report, JSON document, or verbose output.
 
 Ask directly when the host cannot deliver an interactive prompt.
 

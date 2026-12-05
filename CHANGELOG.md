@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.7.5] - 2026-12-05
+
+### Changed
+
+- `process/operation-timing.md`, `process/context-usage.md`, `process/decision-modes.md`, `references/interaction-contract.md`, and the matching `templates/` keep task-named modes active through any gate or parameter replies that complete the task, require the timing sentence on responses that pause on a pending question or approval gate, and ask interactive gates through the host's question mechanism even when a prose plan or summary report precedes them.
+
+### Fixed
+
+- `scripts/validate-document.py` warns when a blank line splits a wrapped spaced-hyphen aside into a lowercase list item, and `scripts/validate-document.py` plus `scripts/reflow-prose.py` fix a duplicated word in their usage docstrings.
+
 ## [0.7.4] - 2026-12-05
 
 ### Changed

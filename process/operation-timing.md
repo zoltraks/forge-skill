@@ -24,12 +24,12 @@ The `context usage` mode, and the evidence-gated context evaluation that `verbos
 
 The `timing`, `context usage`, and `verbose` modes never load `process/json-exchange.md` - only `json` or `diagnostic` mode or an explicit JSON request emit the parameter document, which that file owns.
 
-A mode named on a request without a task stays armed for the session and closes every later operation. A mode named on a task request applies to that request only.
+A mode named on a request without a task stays armed for the session and closes every later operation. A mode named on a task request applies to that task only, remaining active through any gate or parameter replies that complete it.
 Modes are named in the request text, never resolved from environment variables.
 
 ## Timing
 
-The default timing sentence is mandatory even when no reporting mode is named. The `timing`, `verbose`, and `diagnostic` modes add report elements, but they do not arm the sentence itself.
+The default timing sentence is mandatory on every response - including one that pauses on a pending question or approval gate - even when no reporting mode is named. The `timing`, `verbose`, and `diagnostic` modes add report elements, but they do not arm the sentence itself.
 Before closing, verify that the timing sentence is the final sentence after every table and code block. When no start clock was captured, close with `<description> operation timing was not measured` as the final sentence instead of inventing or reconstructing elapsed time.
 
 The agent notes the system clock before starting the operation's work.

@@ -34,7 +34,7 @@ the run.
 | `autonomous`      | Resolve each decision point to the recommended option | Each resolution reported inline, never commits                 |
 | `verbose`         | As the resolved mode requires                         | Every offered option plus the rationale for the recommendation |
 
-In interactive mode, ask pending questions through the host's question mechanism when available, including questions shown in JSON or verbose output.
+In interactive mode, ask pending questions through the host's question mechanism when available, including questions shown in a prose plan, summary report, JSON document, or verbose output.
 
 Ask directly when the host cannot deliver a prompt.
 

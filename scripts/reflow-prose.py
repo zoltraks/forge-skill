@@ -42,7 +42,7 @@ would rewrap and lines whose unbreakable spans exceed the width.
 Run this file in place from the skill repository -
 `python <skill-root>/scripts/reflow-prose.py` - and run it on the
 document file. Copy it under a `.tmp.` name into the working
-repository's the designated workspace directory (or the repository root when no the designated workspace
+repository's designated workspace directory (or the repository root when no designated workspace
 exists) only when the skill root cannot be invoked, and remove the copy
 afterward.
 

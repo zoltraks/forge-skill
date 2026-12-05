@@ -35,7 +35,7 @@ Classify the operation first, then select the interaction mode once at intake an
 
 A material checkpoint is a point where the run changes what it produces - the gathering plan, the architecture design, the generation write - not every routine sub-step.
 
-Deliver each interactive question through the host's own question mechanism when available, including questions also shown in JSON or verbose output.
+Deliver each interactive question through the host's own question mechanism when available, including questions also shown in a prose plan, summary report, JSON document, or verbose output.
 
 Ask directly in the reply when the host cannot deliver a prompt, with the options and recommendation.
 
