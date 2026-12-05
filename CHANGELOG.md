@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.7.2] - 2026-12-05
+
+### Fixed
+
+- Restore the missing `0.7.1` release entry so the changelog remains release-anchored to `metadata.version`.
+
+## [0.7.1] - 2026-12-04
+
+### Changed
+
+- `scripts/check-all.py` becomes the canonical maintenance validation entry, with its coverage documented in the maintenance procedure.
+- Document optimization strengthens its boundaries: instruction-source reporting, Git baseline checks, authorization handling for pre-existing changes, and utility-only correction and reapplication.
+- Eval criteria and JSON wording receive matching corrections.
+
 ## [0.7.0] - 2026-12-03
 
 ### Added
@@ -151,7 +165,7 @@
 
 ### Changed
 
-- `scripts/validate-document.py` - synced to the canonical shared battery: adds the sentence-opens-with-code-span, spaced-bold-marker, and dead-link-target checks, and the spaced-bold check matches `** text **` literals only, so correctly closed `**Label:**` headers no longer flag.
+- `scripts/validate-document.py` - synced to the canonical shared battery: adds the sentence-opens-with-code-span, spaced-bold-marker, and dead-link-target checks, and the spaced-bold check matches space-padded double-asterisk literals only, so correctly closed `**Label:**` headers no longer flag.
 - `AGENTS.md` - the validation suite gains `check-references.py` and `check-contents.py`.
 - `scripts/README.md` - tool, exit-status, footnote, and boundary lines for the new tools.
 
