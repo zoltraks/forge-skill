@@ -4,7 +4,7 @@
 
 > **Scope:** The question-surface contract a skill teaches its agent - detection signals for audits and per-layout repair shapes for healing
 
-> **Key items:** delivery channel, menu shape, paging, cancel class, multi-answer exclusivity, proceed variant, resume, JSON parity
+> **Key items:** delivery channel, proposal follow-up, menu shape, paging, cancel class, multi-answer exclusivity, proceed variant, resume, JSON parity
 
 This file is the canonical definition of how a skill instructs its agent to ask the user for confirmation or selection.
 
@@ -29,6 +29,8 @@ A question in interactive mode is delivered through the host's own question mech
 Ask directly when the host cannot deliver an interactive prompt.
 
 In non-interactive mode, present each pending decision and its choices in prose or JSON and wait for an explicit reply.
+
+A report that ends on unapplied proposals closes by asking whether to proceed and with which part - through the host's question mechanism in interactive mode when available, directly when no prompt is available, or in prose or JSON in non-interactive mode - never with a passive offer.
 
 Every appended question names its recommendation.
 
@@ -77,7 +79,7 @@ A skill whose intake runs a JSON parameter exchange carries the same rules in bo
 
 Classify the target's corpus for question-surface coverage.
 
-- **Present** - a recorded contract names the delivery channel, the menu shape, the cancel class, multi-answer exclusivity, and resume - astra-layout members normally carry it inside their interaction-mode and JSON-exchange surfaces.
+- **Present** - a recorded contract names the delivery channel, proposal follow-up, the menu shape, the cancel class, multi-answer exclusivity, and resume - astra-layout members normally carry it inside their interaction-mode and JSON-exchange surfaces.
 - **Partial** - questions are asked but one or more rules are unrecorded - the gap names each missing rule, never the whole contract.
 - **Absent** - no question-surface instruction exists anywhere in the corpus.
 

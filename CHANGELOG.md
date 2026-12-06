@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.7.6] - 2026-12-05
+
+### Fixed
+
+- `process/decision-modes.md`, `references/interaction-contract.md`, `templates/decision-modes.template`, and `evals/evals.json` treat a report ending on unapplied proposals as a pending proceed decision, require the interactive host question mechanism when available, and cover the behavior with a regression prompt. `scripts/audit-skill.py` treats host-consumed `agents/openai.yaml` metadata as consumed rather than orphaned, with regression coverage in `tests/test_audit_skill.py`.
+
 ## [0.7.5] - 2026-12-05
 
 ### Changed

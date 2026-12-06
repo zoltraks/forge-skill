@@ -965,6 +965,18 @@
         "No application code is produced, drafted, or partially started.",
         "The reply names no other skill and leaves the next step to the user."
       ]
+    },
+    {
+      "id": 404,
+      "prompt": "Audit this skill package and propose repairs, without applying them.",
+      "expected_output": "Produces the read-only result and closes by asking whether to proceed and with which proposal.",
+      "files": [],
+      "expectations": [
+        "The evaluation or audit edits no file and leaves every proposal unapplied.",
+        "The response treats the unapplied proposals as a pending decision.",
+        "In default interactive mode it asks through the host's question mechanism, or directly only when the host cannot deliver a prompt, rather than ending with a passive offer.",
+        "The closing question asks whether to proceed and with which proposal or part."
+      ]
     }
   ]
 }

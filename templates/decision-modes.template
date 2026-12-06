@@ -40,6 +40,12 @@ Ask directly when the host cannot deliver a prompt.
 
 In non-interactive mode, present each pending decision, choices, and recommendation in prose or JSON, keep the host prompt closed, and wait for an explicit reply.
 
+A response that ends on unapplied proposals, such as evaluation, audit, or review findings with recommended changes, is a pending decision.
+
+In interactive mode, close it through the host's question mechanism when available, or directly otherwise, by asking whether to proceed and with which part, never with a passive offer.
+
+In non-interactive mode, present the same proceed decision and choices in prose or JSON and wait for the reply.
+
 Reissue a pending question when the user asks to see it again, including on `repeat`, using the current mode.
 
 ## Resolution Precedence

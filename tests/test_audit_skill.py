@@ -61,6 +61,17 @@ class AuditSkillTests(unittest.TestCase):
             self.assertIn("orphan=references/unused.md", result.stdout)
             self.assertNotIn("orphan=process/notes.md", result.stdout)
 
+    def test_openai_agent_metadata_is_not_orphan(self) -> None:
+        with tempfile.TemporaryDirectory() as scratch:
+            skill = make_skill(Path(scratch))
+            (skill / "agents").mkdir()
+            (skill / "agents" / "openai.yaml").write_text(
+                "name: sample-skill\n", encoding="utf-8",
+            )
+            result = run_audit(str(skill))
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertNotIn("orphan=agents/openai.yaml", result.stdout)
+
     def test_workspace_and_external_refs_become_notes(self) -> None:
         with tempfile.TemporaryDirectory() as scratch:
             skill = make_skill(Path(scratch))

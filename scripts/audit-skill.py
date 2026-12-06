@@ -339,6 +339,8 @@ def audit_skill(root: Path, with_profile: bool = False) -> dict:
         relative = path.relative_to(root)
         if relative.parts[0] not in RESOURCE_DIRS or relative.name == "README.md":
             continue
+        if relative.as_posix() == "agents/openai.yaml":
+            continue
         if relative.as_posix() not in corpus and path.stem not in corpus:
             convention = re.match(r"([a-z]+-\d+)\b", path.stem)
             if convention and re.search(

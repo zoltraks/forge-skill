@@ -41,6 +41,12 @@ Ask directly in the reply when the host cannot deliver a prompt, with the option
 
 In non-interactive mode, present each pending decision, choices, and recommendation in prose or JSON, keep the host prompt closed, and await an explicit reply.
 
+A response that ends on unapplied proposals, such as evaluation, audit, or review findings with recommended changes, is a pending decision.
+
+In interactive mode, close it through the host's question mechanism when available, or directly otherwise, by asking whether to proceed and with which part, never with a passive offer.
+
+In non-interactive mode, present the same proceed decision and choices in prose or JSON and wait for the reply.
+
 Under `verbose`, also state what the question decides and the consequences of each answer.
 
 An interactive question lists at most four entries and ends with a cancel-class entry - `Cancel`, `Pause`, `Skip`, `None`, `Break`, or `Stop` - which means no answer and pauses the operation for the next user prompt.
