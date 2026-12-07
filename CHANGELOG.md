@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.7.8] - 2026-12-07
+
+### Added
+
+- Intake-analysis output-location discovery resolves target-owned report directories, versioned or dated grouping, revision and language naming, sibling artifact conventions, explicit user paths, and ambiguity questions before rendering.
+- `scripts/trace-intake.py` gains `--target-name` for logical target labeling across the model and report.
+- `scripts/audit-skill.py` reports hidden Unicode channels in audited package files, and housekeeping guidance covers multi-package skill repositories plus the offline external-evidence fallback.
+
+### Fixed
+
+- `scripts/trace-intake.py` no longer expands a `+name` read bundle when the local instruction negates it, and intake review guidance distinguishes missing host coverage from zero-cost efficiency and deliberate adapter duplication from automatic defects.
+- `scripts/audit-skill.py --load-profile` ignores headings inside fenced Markdown blocks when measuring `SKILL.md` sections.
+
 ## [0.7.7] - 2026-12-07
 
 ### Added

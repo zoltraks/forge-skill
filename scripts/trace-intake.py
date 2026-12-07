@@ -4,7 +4,7 @@
 Usage:
   python3 scripts/trace-intake.py <target> [--host all|claude|codex|cursor|copilot|gemini|skills]
                                    [--format text|json|md|html] [--out FILE] [--depth N]
-                                   [--top N] [--title TEXT] [--template FILE]
+                                   [--top N] [--title TEXT] [--target-name TEXT] [--template FILE]
 
 The tool is read-only. It discovers the instruction surfaces agent hosts load at session
 start (ambient files, imports, skill and agent metadata), extracts the operations the
@@ -274,7 +274,7 @@ class Project:
                 found.append(ref)
         for match in CODE.finditer(text):
             token = match.group(1).strip()
-            if token in macros:
+            if token in macros and not negated_macro_context(text, match.start()):
                 found.extend(macros[token])
                 continue
             section = DOC_SECTION.fullmatch(token)
@@ -537,6 +537,15 @@ def table_blocks(text: str):
 def split_row(line: str) -> list[str]:
     cells = re.split(r"(?<!\\)\|", line.strip().strip("|"))
     return [cell.strip() for cell in cells]
+
+
+def negated_macro_context(text: str, start: int) -> bool:
+    """Whether a macro token sits in the negative part of its local clause."""
+    window = text[max(0, start - 120):start].lower()
+    boundary = max(window.rfind("."), window.rfind("\n"), window.rfind(";"), window.rfind("("),
+                   window.rfind(","))
+    clause = window[boundary + 1:]
+    return re.search(r"\b(?:without|excluding|except|minus)\b", clause) is not None
 
 
 def plain(cell: str) -> str:
@@ -1856,6 +1865,7 @@ def main() -> int:
     parser.add_argument("--window", type=int, default=200000,
                         help="context window size the shares assume (default 200000)")
     parser.add_argument("--title", help="project name shown in the report title")
+    parser.add_argument("--target-name", help="logical target name used across the model and report")
     parser.add_argument("--draw", default="",
                         help="also draw operation kinds: routing includes skill-route rows; "
                              "expanded, activation, skill-route draw exact kinds (comma list)")
@@ -1881,6 +1891,10 @@ def main() -> int:
         "command": "trace-intake.py <target> " + public_args(sys.argv[2:]),
         "host_scope": args.host,
     }
+    if args.target_name:
+        model["target"] = args.target_name
+        if len(model["projects"]) == 1:
+            model["projects"][0]["name"] = args.target_name
     if args.title:
         model["title"] = args.title
     if not model["projects"]:

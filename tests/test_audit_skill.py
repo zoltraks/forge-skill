@@ -290,6 +290,64 @@ class AuditSkillTests(unittest.TestCase):
                             if f"section_map process/{stem}-rules.md" in row)
                 self.assertIn("map=contents", line)
 
+    def test_load_profile_ignores_fenced_headings(self) -> None:
+        with tempfile.TemporaryDirectory() as scratch:
+            skill = make_skill(Path(scratch))
+            skill.joinpath("SKILL.md").write_text(
+                chr(10).join([
+                    "---",
+                    "name: sample-skill",
+                    "description: >-",
+                    "  A sample skill.",
+                    "license: MIT",
+                    "metadata:",
+                    '  version: "0.1.0"',
+                    "---",
+                    "",
+                    "# Sample",
+                    "",
+                    "## Operations",
+                    "",
+                    "Do the thing.",
+                    "",
+                    "```markdown",
+                    "## Template heading",
+                    "```",
+                ]) + chr(10),
+                encoding="utf-8",
+            )
+            result = run_audit(str(skill), "--load-profile")
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertIn('section "Operations"', result.stdout)
+            self.assertNotIn('section "Template heading"', result.stdout)
+
+    def test_reports_hidden_unicode_findings(self) -> None:
+        with tempfile.TemporaryDirectory() as scratch:
+            skill = make_skill(Path(scratch))
+            (skill / "process" / "notes.md").write_text(
+                chr(10).join([
+                    "# Notes",
+                    "clean",
+                    "zero" + chr(0x200B) + "width",
+                    "tag" + chr(0xE0001) + "text",
+                    "bidi" + chr(0x202E) + "text",
+                ]) + chr(10),
+                encoding="utf-8",
+            )
+            result = run_audit(str(skill))
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertIn("hidden_unicode=3", result.stdout)
+            self.assertIn("hidden_unicode=process/notes.md:3 zero-width", result.stdout)
+            self.assertIn("hidden_unicode=process/notes.md:4 unicode-tag", result.stdout)
+            self.assertIn("hidden_unicode=process/notes.md:5 bidi-control", result.stdout)
+
+    def test_clean_skill_reports_no_hidden_unicode(self) -> None:
+        with tempfile.TemporaryDirectory() as scratch:
+            skill = make_skill(Path(scratch))
+            result = run_audit(str(skill))
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertIn("hidden_unicode=0", result.stdout)
+
     def test_load_profile_absent_without_flag(self) -> None:
         with tempfile.TemporaryDirectory() as scratch:
             skill = make_skill(Path(scratch))

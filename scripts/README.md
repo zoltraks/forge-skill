@@ -78,7 +78,8 @@ Eval issues name the list position and add the eval `id` when the two differ.
 - The `validate-skill.py` tool reads target scripts but never executes them.
 - The `audit-skill.py` tool is read-only end to end - `--discover` scans the platform roots table in the `references/platform-paths.md` registry and writes nothing.
   The `--load-profile` flag adds per-surface metrics for explicit targets:
-  the `description_chars`, `skill_md_bytes` / `skill_md_lines` entries, a `section` line per `## ` heading, the `dir_bytes` totals, `indexes` naming directories with a `README.md` index, and `section_map` lines reporting each long Markdown file's Contents-or-load-note state.
+  the `description_chars`, `skill_md_bytes` / `skill_md_lines` entries, a `section` line per real `## ` heading outside fenced blocks, the `dir_bytes` totals, `indexes` naming directories with a `README.md` index, and `section_map` lines reporting each long Markdown file's Contents-or-load-note state.
+- Every audit scans UTF-8-decodable package files for zero-width characters, Unicode tag-range characters, and bidirectional controls, reporting `hidden_unicode` findings with file, line, and character class while skipping undecodable binary files.
 - The `archive-skill.py` tool never deletes - restores preserve conflicting files under a `<name>.conflict-<timestamp>` suffix instead of overwriting them.
 - The `compact-evals.py` tool is read-only end to end - it parses `evals/evals.json` under a skill directory or a direct JSON path and reports findings, it never rewrites the suite.
 - The `convert-source.py` tool treats document content as untrusted data - the only subprocess argument is the resolved file path.

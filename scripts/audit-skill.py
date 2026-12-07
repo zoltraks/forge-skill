@@ -108,6 +108,36 @@ def package_hash(root: Path, files: list[Path]) -> str:
     return digest.hexdigest()
 
 
+ZERO_WIDTH_CODEPOINTS = {0x200B, 0x200C, 0x200D, 0x2060, 0xFEFF}
+
+
+def hidden_unicode_class(char: str) -> str | None:
+    code = ord(char)
+    if code in ZERO_WIDTH_CODEPOINTS:
+        return "zero-width"
+    if 0x202A <= code <= 0x202E or 0x2066 <= code <= 0x2069:
+        return "bidi-control"
+    if 0xE0000 <= code <= 0xE007F:
+        return "unicode-tag"
+    return None
+
+
+def hidden_unicode_findings(root: Path, files: list[Path]) -> list[str]:
+    findings: list[str] = []
+    for path in files:
+        try:
+            text = path.read_text(encoding="utf-8")
+        except (OSError, UnicodeDecodeError):
+            continue
+        relative = path.relative_to(root).as_posix()
+        for line_number, line in enumerate(text.splitlines(), 1):
+            classes = {hidden_unicode_class(char) for char in line}
+            classes.discard(None)
+            if classes:
+                findings.append(f"{relative}:{line_number} {','.join(sorted(classes))}")
+    return findings
+
+
 def parse_frontmatter(text: str) -> dict[str, str]:
     match = re.match(r"^---\r?\n(.*?)\r?\n---\r?\n", text, re.DOTALL)
     if not match:
@@ -231,7 +261,22 @@ def load_profile(root: Path, text: str, files: list[Path]) -> dict:
                      "section_maps": {}}
     current = "(prelude)"
     sizes: dict[str, int] = {}
+    fenced = False
+    fence_char = ""
+    fence_length = 0
     for line in text.splitlines(keepends=True):
+        match = FENCE_PATTERN.match(line)
+        if fenced:
+            sizes[current] = sizes.get(current, 0) + len(line.encode("utf-8"))
+            if match and match.group(1)[0] == fence_char and len(match.group(1)) >= fence_length:
+                fenced = False
+            continue
+        if match:
+            fenced = True
+            fence_char = match.group(1)[0]
+            fence_length = len(match.group(1))
+            sizes[current] = sizes.get(current, 0) + len(line.encode("utf-8"))
+            continue
         if line.startswith("## "):
             current = line[3:].strip()
         sizes[current] = sizes.get(current, 0) + len(line.encode("utf-8"))
@@ -277,6 +322,7 @@ def audit_skill(root: Path, with_profile: bool = False) -> dict:
         "note_refs": [],
         "orphans": [],
         "operations_surface": "unknown",
+        "hidden_unicode": [],
     }
     skill_file = root / "SKILL.md"
     if not root.is_dir() or not skill_file.is_file():
@@ -312,6 +358,7 @@ def audit_skill(root: Path, with_profile: bool = False) -> dict:
     files = list_files(root, exclude_members=bool(members))
     record["files"] = len(files)
     record["package_hash"] = package_hash(root, files)
+    record["hidden_unicode"] = hidden_unicode_findings(root, files)
 
     for relative in sorted(referenced_paths(text)):
         candidate = Path(relative.replace("\\", "/"))
@@ -440,13 +487,16 @@ def print_record(record: dict) -> None:
           f"body_tokens~{record['body_tokens_estimate']} "
           f"package_tokens~{record['tokens_estimate']} "
           f"package_hash={record['package_hash'][:16]} "
-          f"broken_refs={len(record['broken_refs'])} orphans={len(record['orphans'])}")
+          f"broken_refs={len(record['broken_refs'])} orphans={len(record['orphans'])} "
+          f"hidden_unicode={len(record['hidden_unicode'])}")
     for ref in record["broken_refs"]:
         print(f"  broken_ref={ref}")
     for ref in record["note_refs"]:
         print(f"  note_ref={ref}")
     for orphan in record["orphans"]:
         print(f"  orphan={orphan}")
+    for finding in record["hidden_unicode"]:
+        print(f"  hidden_unicode={finding}")
     for name, state in record.get("members", {}).items():
         print(f"  member={name} state={state}")
     if record["operations_surface"] not in ("ok", "unknown"):

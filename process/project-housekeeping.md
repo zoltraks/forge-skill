@@ -63,6 +63,10 @@ Use host scratch storage if a persistent ledger is useful. The installed skill c
 
 Run `python3 <skill-root>/scripts/audit-skill.py <target>` - for multi-root discovery add `--discover` and load `references/platform-paths.md`.
 
+When the target root carries no `SKILL.md` but holds independent skill package directories, record the root as a maintenance repository and audit each package directory explicitly rather than treating the root's invalid skill layout as a package defect.
+
+Repository-level files enter the plan only when the approved scope includes repository maintenance.
+
 The inventory records the index and each available member separately, with package hash, file and line counts, and estimated tokens. Record missing and unregistered members as coverage gaps. Keep missing checkouts out of execution and record whether their routes remain usable.
 
 ### 3. Audit
@@ -74,6 +78,7 @@ Trace the affected routes, report any sampled scope, and include evidence for ea
 
 - Use the [Agent Skills specification](https://agentskills.io/specification) for format requirements and the [creator guidance](https://agentskills.io/skill-creation/best-practices) for recommendations.
 - Check the target host's primary documentation for discovery, invocation, path handling, and permissions. Consult [Claude Code](https://code.claude.com/docs/en/skills), [Codex](https://learn.chatgpt.com/docs/build-skills), or [DeepSeek Harness](https://deepseek-harness.github.io/deepseek-harness/reference/subsystems/skills) where applicable. Record the host and version examined when behavior is version-sensitive.
+  When network access is unavailable or unapproved, use the local contract references and record the external specification or host-document check as skipped instead of claiming it.
 - Trace a positive task, a near miss, and a bare activation from discovery through delivery.
   For a collection, add an explicit member request and a multi-operation request with a handoff.
   For each member, resolve the same task with that package alone and its target elsewhere.
@@ -85,7 +90,7 @@ Trace the affected routes, report any sampled scope, and include evidence for ea
 - Record portable conformance, Forge profile validation, and the owner's validator separately.
   Apply the collection checks below to collection indexes. Apply the resolved profile to members.
   Preserve raw diagnostics. Before proposing a repair, check whether the owner or collection records an exception. If the applicable contract is unclear, propose resolving ownership or documenting the variance instead of renaming files or migrating a schema on tool output alone.
-- Mechanical findings come from the audit script: broken references, orphans, drift verdicts, token overruns, operations-surface absence.
+- Mechanical findings come from the audit script: broken references, orphans, drift verdicts, token overruns, operations-surface absence, hidden Unicode channels.
   Known false-positive classes - workspace-direction references, external-root references, and convention-addressed records - surface as notes or advisories, not findings, per `references/skill-hygiene.md`.
 - Semantic findings are agent work: contradiction tiers, gap classes, integrity classes, ownership violations, semantic dedup candidates, description and progressive-disclosure weaknesses.
   Recorded variance resolves per `references/skill-hygiene.md` - recorded in the member's own docs or a resolved collection contract classifies `FALSE_POSITIVE`, unrecorded divergence is a finding.

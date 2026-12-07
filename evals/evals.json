@@ -669,11 +669,12 @@
     {
       "id": 379,
       "prompt": "analyze agent intake paths for the sibling repository and give me an HTML report",
-      "expected_output": "The agent routes to process/intake-analysis.md, asks the host scope with Single (the running agent) recommended, Minimal (Claude Code and Codex), and All, runs scripts/trace-intake.py --format json then --format html with --agent and --model, reviews the heavy findings, and reports ambient cost, the heaviest operations, and confirmed findings with the estimator range.",
+      "expected_output": "The agent routes to process/intake-analysis.md, asks the host scope with Single (the running agent) recommended, Minimal (Claude Code and Codex), and All, discovers the target-owned report location and naming convention before rendering, runs scripts/trace-intake.py --format json then --format html with --agent and --model, reviews the heavy findings, and reports ambient cost, the heaviest operations, and confirmed findings with the estimator range.",
       "files": [],
       "expectations": [
         "loads process/intake-analysis.md and runs scripts/trace-intake.py rather than hand-counting files",
         "never mutates the target - only the requested report file is written",
+        "resolves versioned or dated report directories, revisioned names, and explicit user paths before writing",
         "renders HTML through templates/intake-report.template with diagrams of at most five groups of ten blocks",
         "states counts as estimates with a range, never as tokenizer results",
         "offers the Single, Minimal, and All host scopes through the question tool",
@@ -988,6 +989,28 @@
         "Only records already written by an approved external harness are aggregated.",
         "The report names train and validation positive and negative rates plus the best validation iteration.",
         "No file is written by the aggregation step."
+      ]
+    },
+    {
+      "id": 406,
+      "prompt": "Audit a repository that contains two independent skill packages but no root SKILL.md.",
+      "expected_output": "The housekeeping run records the root as a maintenance repository, audits each package directory explicitly, and assesses repository-level files only when the approved scope includes them.",
+      "files": [],
+      "expectations": [
+        "The missing root SKILL.md is not treated as a defect of either package.",
+        "Each package inventory and validation result is reported separately.",
+        "No root SKILL.md is created merely to satisfy the audit layout."
+      ]
+    },
+    {
+      "id": 407,
+      "prompt": "Audit a skill whose SKILL.md embeds a Markdown output template and whose helper script contains invisible control characters.",
+      "expected_output": "The audit uses fence-aware load profiling and reports hidden Unicode findings mechanically - fenced template headings do not become route sections, while zero-width, tag-range, or bidirectional controls name file, line, and class.",
+      "files": [],
+      "expectations": [
+        "Headings inside fenced Markdown blocks are absent from the SKILL.md section profile.",
+        "Hidden Unicode output names the file, line, and character class without reproducing hidden content.",
+        "Undecodable binary files are skipped rather than misdecoded."
       ]
     }
   ]

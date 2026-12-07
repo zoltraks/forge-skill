@@ -76,6 +76,23 @@ class TraceIntakeTests(unittest.TestCase):
             self.assertIn("docs/DEEP.md", possible)
             self.assertGreaterEqual(op["max_tokens"], op["min_tokens"])
 
+    def test_negated_macro_is_not_expanded(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            project_path = make_project(Path(scratch))
+            project = TRACE.Project(project_path, project_path)
+            macros = {"+change": [TRACE.Ref("docs/GUIDE.md")]}
+            negated = project.refs_in("Read the row without the `+change` set.", "SKILL.md", macros)
+            positive = project.refs_in("Read the row with the `+change` set.", "SKILL.md", macros)
+            self.assertNotIn("docs/GUIDE.md", [r.rel for r in negated])
+            self.assertIn("docs/GUIDE.md", [r.rel for r in positive])
+
+    def test_target_name_labels_single_project_model(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            project = make_project(Path(scratch))
+            data = self.model(project, "--host", "claude", "--target-name", "logical-target")
+            self.assertEqual(data["target"], "logical-target")
+            self.assertEqual(data["projects"][0]["name"], "logical-target")
+
     def test_cold_docs_reported(self):
         with tempfile.TemporaryDirectory() as scratch:
             project = make_project(Path(scratch))

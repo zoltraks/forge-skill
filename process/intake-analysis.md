@@ -42,6 +42,7 @@ Resolve the target directory and the host scope:
 Offer the three scopes in that order, Single recommended.
 A named list such as `claude,cursor` is also accepted.
 Resolve the report format: inline summary, Markdown, HTML, or both files.
+Resolve the output location before rendering: inspect the target's documentation report and audit roots, versioned or dated subdirectories, existing report series, revision and language suffixes, and Markdown or HTML sibling conventions. An explicit user path wins exactly, an ambiguous target convention becomes an intake question, and the skill's scratch workspace holds drafts only.
 Resolve the style: `intake` (default) or `arc42`, the operations to draw, and the window size the shares assume.
 Ask through the host's question mechanism in interactive mode.
 
@@ -64,6 +65,8 @@ Read the model before reporting - the tool extracts, the agent judges.
 
 - Confirm the operation list against the target's own routing - add an operation the tables miss and name it in the report as agent-added.
 - Treat a conditional total as an upper bound, never as an expected cost.
+- Treat zero ambient cost for a host with no fallback instructions as missing coverage, not efficiency.
+- Treat duplicate skill metadata across discovery roots as a host-visible cost only after checking whether the duplication is deliberate adapter or configuration behavior.
 - Check each `high` finding by opening the file it names.
 
 ### 4. Report
