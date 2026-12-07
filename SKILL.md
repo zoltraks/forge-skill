@@ -11,7 +11,7 @@ compatibility: >-
   Remote sources and upstream checks require network access. Conversion may require a local
   converter.
 metadata:
-  version: "0.7.6"
+  version: "0.7.7"
   author: Filip Golewski
 ---
 
@@ -81,6 +81,7 @@ Naming `no timing` or an equivalent opt-out disarms it for that request only.
 | compact or deduplicate a named skill's evals                       | `process/skill-optimization.md` + `scripts/compact-evals.py`                                           |
 | optimize the prose of a named skill's or collection's documents    | `process/document-optimization.md` + `scripts/optimize-docs.py`                                        |
 | analyze agent intake paths and context cost of any target          | `process/intake-analysis.md` + `scripts/trace-intake.py`                                               |
+| review or tune a skill trigger description                         | `process/skill-optimization.md` or `process/skill-healing.md` + `scripts/trigger-rate.py`              |
 | inventory skills across platform roots or check for drift          | `process/project-housekeeping.md` + `audit-skill.py --discover`                                        |
 | check or sync shared files across member checkouts                 | `scripts/check-skeleton.py` + `scripts/sync-shared.py`                                                 |
 | repair, heal, fix, or improve a named external skill               | `process/skill-healing.md`                                                                             |

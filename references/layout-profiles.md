@@ -46,6 +46,26 @@ The `plugin` profile renders in two passes: the `spec` set into `<plugin-root>/s
 
 A marketplace request adds a third pass rendering the `marketplace` set into the marketplace root.
 
+## Plugin Verification
+
+The portable `spec` validation and the host-native plugin checks are separate evidence classes.
+`scripts/validate-skill.py --profile spec` proves the embedded skill package, not the Claude Code plugin or marketplace packaging around it.
+
+For a Claude Code plugin or marketplace, run `claude plugin validate <path>` and record its verdict as a separate host-validation result.
+The host validator checks plugin and marketplace manifests, component files, reserved marketplace names, path containment, and marketplace-relative sources, and `--strict` turns tolerated warnings into failures.
+A relative marketplace `source` resolves from the marketplace root and must not contain `..`.
+
+Directory fallback validation of bare `.claude/skills`, `.claude/agents`, and `.claude/commands` content appeared in Claude Code v2.1.233.
+The validator's MCP server checks require Claude Code v2.1.281 or later.
+
+`claude plugin eval` is behavioral evidence, not schema validation, and it requires Claude Code v2.1.269 or later.
+Its suite format is per-case files under the plugin's eval directory and is not interchangeable with the skill `evals/evals.json` contract.
+By default each case runs three times in each arm, a case passes when its mean score reaches `--threshold` (1.0 unless changed), and the run compares the with-plugin arm against a no-plugin baseline.
+A `tool_used: Skill` grader can measure whether the skill was selected, but it does not prove output quality on its own.
+Eval runs and judge graders are real model calls, so Forge proposes the command and obtains explicit approval instead of running it as part of generation.
+
+These facts were checked against [the plugin command reference](https://code.claude.com/docs/en/plugins/cli-reference.md), [the plugin manifest reference](https://code.claude.com/docs/en/plugins/manifest-reference.md), [the marketplace reference](https://code.claude.com/docs/en/plugins/marketplace-reference.md), [the plugin eval guide](https://code.claude.com/docs/en/plugin-evals.md), and [the Claude Code v2.1.233 changelog](https://raw.githubusercontent.com/anthropics/claude-code/v2.1.233/CHANGELOG.md) on 2026-12-07.
+
 ## Harness Discovery
 
 The spec package is the portable unit - hosts differ only in where they look for it:

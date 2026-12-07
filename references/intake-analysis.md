@@ -7,7 +7,7 @@
 > **Key items:** ambient surfaces per host, skill disclosure levels, token estimate, diagram limits, sources
 
 Load this file when a trace result needs explaining or a host rule needs checking.
-The facts were checked against the vendors' documentation on 2026-11-28 - recheck a fact before it decides a finding, because host behavior changes between releases.
+The facts were checked against the vendors' documentation on 2026-11-28 unless a row carries a later retrieval date - recheck a fact before it decides a finding, because host behavior changes between releases.
 
 ## Ambient Surfaces
 
@@ -52,17 +52,24 @@ Devin detection uses the documented shell marker `AI_AGENT=devin_<version>_agent
 
 ## Budgets
 
-| Surface            | Guidance                             | Source       |
-|--------------------|--------------------------------------|--------------|
-| Skill metadata     | about 100 tokens per skill           | Agent Skills |
-| `SKILL.md` body    | under 500 lines and 5,000 tokens     | Agent Skills |
-| `description`      | at most 1,024 characters             | Agent Skills |
-| Skill listing      | truncated at 1,536 characters        | Claude Code  |
-| `CLAUDE.md`        | under 200 lines                      | Claude Code  |
-| Cursor rule        | under 500 lines                      | Cursor       |
-| Codex project docs | 32 KiB combined                      | Codex        |
-| Ambient total      | 5,000 tokens - this skill's default  | Forge        |
-| Required path      | 20,000 tokens - this skill's default | Forge        |
+| Surface                  | Guidance                                                                                            | Source                                       |
+|--------------------------|-----------------------------------------------------------------------------------------------------|----------------------------------------------|
+| Skill metadata           | about 100 tokens per skill                                                                          | Agent Skills                                 |
+| `SKILL.md` body          | under 500 lines and 5,000 tokens                                                                    | Agent Skills                                 |
+| `description`            | at most 1,024 characters                                                                            | Agent Skills                                 |
+| Claude skill listing     | 1% of the context window, tunable through `skillListingBudgetFraction`                              | Claude Code v2.1.337, retrieved 2026-12-07   |
+| Claude description entry | `skillListingMaxDescChars`, default 1,536 characters                                                | Claude Code v2.1.337, retrieved 2026-12-07   |
+| Claude compacted skill   | first 5,000 tokens of each invoked skill, 25,000-token shared pool                                  | Claude Code v2.1.337, retrieved 2026-12-07   |
+| Codex skill listing      | 2% of the context window or 8,000 characters when unknown, `skills.max_context_tokens` up to 10,000 | Codex unversioned docs, retrieved 2026-12-07 |
+| `CLAUDE.md`              | under 200 lines                                                                                     | Claude Code                                  |
+| Cursor rule              | under 500 lines                                                                                     | Cursor                                       |
+| Codex project docs       | 32 KiB combined                                                                                     | Codex                                        |
+| Ambient total            | 5,000 tokens - this skill's default                                                                 | Forge                                        |
+| Required path            | 20,000 tokens - this skill's default                                                                | Forge                                        |
+
+The Claude Code figures come from the current skills and settings documentation read beside the v2.1.337 changelog on 2026-12-07, and the Codex figures come from the unversioned build-skills documentation retrieved the same day.
+
+Put critical rules near the top of `SKILL.md` and the key use case at the start of the description - Claude compaction preserves the beginning of an invoked skill first, and both hosts can shorten listing text under budget pressure.
 
 ## Token Estimate
 

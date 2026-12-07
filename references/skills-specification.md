@@ -43,6 +43,11 @@ The `name` field additionally must not start or end with a hyphen, must not cont
 
 The specification allows unicode lowercase alphanumerics in `name` - Forge generates ASCII-only slugs as a deliberate stricter convention.
 
+Anthropic's authoring guide reserves the words `anthropic` and `claude` inside a skill `name`.
+That restriction is host-specific advice, not part of the portable specification, so Forge records it as an advisory compatibility finding rather than a specification error.
+A validator warning for those names is the follow-up when the validator gains an advisory severity.
+This host fact was checked against [the Anthropic authoring guide](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices.md) on 2026-12-07.
+
 Forge additionally rejects angle brackets in `description`, a portability precaution the specification's ecosystem recommends against injection into the system prompt.
 
 Unrecognized top-level fields are rejected by strict validators.

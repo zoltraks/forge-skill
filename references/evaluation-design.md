@@ -75,9 +75,15 @@ A with-skill gain is weighed against its token and time cost - a better result t
 
 The description is tested like code:
 
-- Write about twenty queries split between should-trigger and should-not-trigger - the valuable negatives are near misses that share vocabulary but need a different skill.
-- Run each query multiple times (three is a starting point) and compute a trigger rate - nondeterminism means single runs prove nothing.
-- Split the query set into a train portion used to guide wording changes and a held-out validation portion that checks the changes generalize - optimizing against the whole set overfits the description to its test phrasings.
+- Ask for eight to ten should-trigger and eight to ten should-not-trigger queries - the valuable negatives are near misses that share vocabulary but need a different skill.
+- Split the queries into a frozen stratified train set of about 60 percent and a validation set of about 40 percent, with both classes represented in each portion.
+- Run each query three times in a clean context and compute its trigger rate - nondeterminism means single runs prove nothing.
+- Treat 0.5 as the pass threshold: a should-trigger query passes above it, a should-not-trigger query passes below it, and the boundary itself is not a pass.
+- Use only train failures to guide wording changes, and never paste failed-query keywords into the description - generalize the category those failures represent instead.
+- Cap the loop at about five iterations and select the best iteration by validation pass rate, because the last train-driven edit may be the overfitted one.
+- Label one-step queries by complexity rather than treating every miss as a wording failure - a host may handle a simple one-step task itself even when the description matches.
+
+The train and validation split stays fixed across iterations so scores compare like with like.
 
 ## Security Guardrails
 
@@ -126,5 +132,18 @@ A capture taken under an older version stays labeled with that version, because 
 ## Quality Gates
 
 Treat the skill like software: version it, review changes, run the eval suite before promoting a new version, and watch token burn as a regression signal - a silent cost increase is a failure like any other.
+
+A paired comparison is the promotion gate for a behavioral heal: run the same held-out cases with the candidate skill and with the skill absent or the pre-change snapshot, and promote only when the candidate arm improves pass rate or graded quality without an unjustified time or token regression.
+A single successful replay is a smoke check, never proof of lift.
+
+The same comparison is the retirement test.
+Re-run the eval set with the skill unloaded, and when the no-skill arm still passes, slim the skill to the instructions that cause measured lift or retire it.
+Drop or replace assertions that pass in both arms, because they measure base-model ability rather than skill value.
+
+Keep the target shape focused - curated-skill benchmark evidence favors skills of at most three modules over broad or exhaustive bundles.
+Treat that shape as a design target, not a universal module-count law.
+
+This decision rule follows the paired-evaluation guidance in [the Agent Skills evaluation guide](https://agentskills.io/skill-creation/evaluating-skills.md), [SkillsBench v4](https://arxiv.org/abs/2602.12670), [the Arize research summary](https://arize.com/blog/how-to-write-effective-ai-agent-skills/), and [Schmid's testing guide](https://www.philschmid.de/testing-skills), checked on 2026-12-07.
+SkillsBench self-generated numbers differ across versions, so the direction of the evidence is the durable part, not a fixed uplift threshold.
 
 Failures feed iteration: failed assertions name gaps, human feedback names wrong approaches, execution transcripts name ambiguous instructions - fixes generalize the underlying issue rather than patching the example.

@@ -160,7 +160,7 @@ The `collection-gitmodules` output is emitted only for `submodule` collections -
 | `plugin-description`      | Plugin manifest description                                            |
 | `plugin-author`           | Plugin author name                                                     |
 | `marketplace-name`        | Claude Code marketplace slug                                           |
-| `plugin-source-path`      | Plugin path relative to the marketplace root                           |
+| `plugin-source-path`      | Plugin path relative to the marketplace root - never contains `..`     |
 
 ## Table Placeholder Contract
 

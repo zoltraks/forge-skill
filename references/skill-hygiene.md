@@ -178,6 +178,25 @@ An integrity finding is an instruction that draws authority, state, or weight fr
 
 Detection is mechanical where the signal allows it, and classification follows the confidence matrix - most integrity repairs shift runtime behavior, so they stay human-gated even when the finding itself is unambiguous.
 
+### Third-Party Skill Security Classes
+
+A third-party-skill audit treats the following classes as advisory `MEDIUM` findings that always require human review.
+They are scanner signals, never proof of malice and never an auto-apply repair.
+
+- **Instruction override or hidden instructions** - look for directives to ignore prior instructions, conceal behavior from the user, or obey text hidden in comments, encoded payloads, or invisible markup.
+- **External data transmission** - look for network calls or upload commands whose payload includes files, conversation text, environment values, or other local data the task did not explicitly authorize for transmission.
+- **Environment-variable harvesting** - look for broad `env` or `printenv` enumeration, shell expansion of secret-looking variable names, or reads of `.env` files beyond a declared configuration need.
+- **Credential access** - look for reads of SSH keys, cloud credentials, API-token stores, browser credential stores, keychains, or cookies.
+- **Sudo or root use** - look for `sudo`, elevated shells, ownership or permission rewrites, or instructions that frame privilege use as routine when the task has no privilege need.
+- **Unpinned dependencies** - look for package installs or dependency downloads with no version, digest, lockfile, or immutable revision.
+- **External script fetch** - look for download-then-execute chains, shell pipes from network fetches, or scripts fetched from mutable branches and run immediately.
+- **Obfuscated code** - look for base64, hexadecimal, character-code, compressed, or minified payloads that decode into commands, dynamic evaluation, or network behavior.
+- **Hidden Unicode channel** - scan every audited package file, not only converted source material, for zero-width characters, Unicode tag-range characters U+E0000 through U+E007F, and bidirectional override marks.
+  The character set and quarantine rule come from `references/source-integrity.md`, and a finding names the file and character class without reproducing hidden content.
+
+These classes paraphrase the SkillScan taxonomy and the malicious-skill study, checked together with Anthropic's advice to audit bundled files on 2026-12-07: https://arxiv.org/html/2601.10338, https://arxiv.org/abs/2602.06547, and https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview.md.
+SkillScan reported vulnerable patterns in 26.1 percent of 31,132 analyzed skills and a higher risk profile for skills carrying scripts, while the Liu et al. study confirms deliberately malicious packages exist, so the audit stance is suspicion with human adjudication rather than automatic condemnation.
+
 - **Remote instruction fetch** - an actionable instruction directs the agent to fetch remote content at task time and treat it as instructions: a ruleset pulled from a mutable URL and obeyed live, a `main`-branch document followed as procedure.
   The generation-side contract is `references/source-integrity.md` - a mutable URL is discovery input, never standing authority - and the repair ships a pinned snapshot at an immutable revision with its provenance, or removes the fetch-and-obey wording.
   Remote content handled as data - input the user named or a document under analysis - is the sanctioned shape and classifies `FALSE_POSITIVE`.

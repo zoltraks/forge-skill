@@ -977,6 +977,18 @@
         "In default interactive mode it asks through the host's question mechanism, or directly only when the host cannot deliver a prompt, rather than ending with a passive offer.",
         "The closing question asks whether to proceed and with which proposal or part."
       ]
+    },
+    {
+      "id": 405,
+      "prompt": "Tune the incident-skill trigger description against these positive and negative queries.",
+      "expected_output": "The trigger-tuning route uses evals/trigger-queries.json and scripts/trigger-rate.py to aggregate already recorded harness runs into train and validation trigger rates, selects the best iteration, and writes nothing.",
+      "files": [],
+      "expectations": [
+        "The query suite follows references/trigger-design.md and the tool never runs an agent, model, or target skill.",
+        "Only records already written by an approved external harness are aggregated.",
+        "The report names train and validation positive and negative rates plus the best validation iteration.",
+        "No file is written by the aggregation step."
+      ]
     }
   ]
 }

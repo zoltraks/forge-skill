@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.7.7] - 2026-12-07
+
+### Added
+
+- `scripts/trigger-rate.py` aggregates externally recorded trigger-run logs into train and validation rates and the best iteration without running an agent or model, while `evals/trigger-queries.json` ships Forge's own labeled positive and negative query suite; routing, registration, tests, and evals cover the workflow.
+- `references/skill-hygiene.md` adds third-party-skill security finding classes for hidden instructions, exfiltration, credential access, privilege use, supply-chain fetches, obfuscation, and hidden Unicode channels.
+
+### Changed
+
+- Trigger, evaluation, healing, instruction, intake, and platform guidance now carries re-verified 2026-12-07 evidence: measured trigger-eval construction, paired external verification, concise multi-module skill sizing, front-loaded descriptions without workflow steps, hook-or-script enforcement for must-hold rules, host-specific reserved names, and current Claude Code and Codex discovery or listing budgets.
+- `process/context-usage.md`, `process/agent-common.md`, `references/astra-conventions.md`, and the context-usage, agent-common, and collection-contract templates strengthen occupancy reporting-only rules: context occupancy of any evidence class never drives simplification, scope narrowing, quality or verification reduction, pacing, or deferral, and a filling window is met by division into phases or scout delegation, never degradation.
+
 ## [0.7.6] - 2026-12-05
 
 ### Fixed

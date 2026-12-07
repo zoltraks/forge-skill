@@ -30,7 +30,9 @@ this skill's `scripts/document-checks.json` - in the document's directory or
 an ancestor parametrizes the run: `width` supplies a line limit, `findings` lists
 issue substrings suppressed from the report, and `lazy_continuation`
 declares the flush-left list dialect, switching the findings for missing
-blank lines around lists and tables off.
+blank lines around lists and tables off. `table_pipe_escape` selects the
+escape form written for a literal pipe inside a table code span -
+`backslash` by default, `entity` for a renderer that requires `&#124;`.
 
 Run this file in place from the skill repository -
 `python <skill-root>/scripts/validate-document.py` - and run it on the
@@ -104,9 +106,24 @@ def code_spans(line):
     return spans
 
 
+def escaped(text, index):
+    backslashes = 0
+    cursor = index - 1
+    while cursor >= 0 and text[cursor] == "\\":
+        backslashes += 1
+        cursor -= 1
+    return bool(backslashes % 2)
+
+
 def code_span_pipe(line):
-    return next(
-        (line[s:e] for s, e in code_spans(line) if "|" in line[s:e]), None)
+    for start, end in code_spans(line):
+        span = line[start:end]
+        if any(
+            span[i] == "|" and not escaped(span, i)
+            for i in range(len(span))
+        ):
+            return span
+    return None
 
 
 def splits_code_span(line, following, closes_first=False):
@@ -155,15 +172,28 @@ def sep_like(cells):
     )
 
 
+def split_table_row(line):
+    parts, cur = [], []
+    for i, ch in enumerate(line):
+        if ch == "|" and not escaped(line, i):
+            parts.append("".join(cur))
+            cur = []
+        else:
+            cur.append(ch)
+    parts.append("".join(cur))
+    if parts and parts[0] == "":
+        parts = parts[1:]
+    if parts and parts[-1].strip() == "":
+        parts = parts[:-1]
+    return parts
+
+
 def parse_row(line):
-    parts = line.split("|")
-    cells = parts[1:-1] if parts and parts[-1].strip() == "" else parts[1:]
-    return [c.strip() for c in cells]
+    return [c.strip() for c in split_table_row(line)]
 
 
 def raw_cells(line):
-    parts = line.split("|")
-    return parts[1:-1] if parts and parts[-1].strip() == "" else parts[1:]
+    return split_table_row(line)
 
 
 def in_payload(fences, payload_markdown):
@@ -172,7 +202,7 @@ def in_payload(fences, payload_markdown):
     )
 
 
-def check_tables(lines, issues):
+def check_tables(lines, issues, pipe_escape="backslash"):
     i = 0
     fences = []
     sep_styles = set()
@@ -205,14 +235,11 @@ def check_tables(lines, issues):
                 )
             piped = code_span_pipe(line)
             if piped is not None:
+                repair = "&#124;" if pipe_escape == "entity" else "\\|"
                 issues.append(
                     f"line {start + offset + 1}: literal pipe inside "
-                    f"code span {piped[:40]} inflates the column count "
-                    "- use `&#124;` or a different layout")
-            if "\\|" in line:
-                issues.append(
-                    f"line {start + offset + 1}: escaped pipe \\| still "
-                    "splits the row on `|` - use `&#124;`")
+                    f"code span {piped[:40]} splits the table cell "
+                    f"- escape it as `{repair}`")
 
         sep_idx = next((k for k, r in enumerate(rows) if sep_like(r)), None)
         if sep_idx is None:
@@ -610,7 +637,7 @@ def main(path, width, payload_markdown):
         else:
             warnings.append(f"document has {h1} H1 headings (verify numbered-chapter dialect)")
 
-    check_tables(lines, issues)
+    check_tables(lines, issues, config.get("table_pipe_escape", "backslash"))
 
     if suppress:
         kept = []

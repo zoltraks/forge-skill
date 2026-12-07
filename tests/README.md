@@ -22,6 +22,7 @@ Synthetic skill trees are built in temporary directories - no shipped fixtures a
 | `test_convert_source.py`   | `scripts/convert-source.py`   |
 | `test_render_templates.py` | `scripts/render-templates.py` |
 | `test_validate_skill.py`   | `scripts/validate-skill.py`   |
+| `test_trigger_rate.py`     | `scripts/trigger-rate.py`     |
 
 ## Invocation
 

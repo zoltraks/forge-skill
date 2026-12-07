@@ -29,12 +29,15 @@ The tools are self-contained single files, standard library only.
 | `check-references.py` | read-only    | Verifies relative file references in rule documents resolve                                                              |
 | `check-skeleton.py`   | read-only    | Verifies shared process files carry their required sections                                                              |
 | `sync-shared.py`      | read-only*   | Reports drift of one or more named shared files across member checkouts, `--sync` writes canonical copies                |
+| `trigger-rate.py`     | read-only    | Aggregates recorded trigger-run JSONL logs into split rates and the best validation iteration                            |
 
 The `check-update.py` footnote: it runs `git fetch`, which writes remote-tracking refs under `.git` but never touches the working tree.
 
 The `check-contents.py` footnote: `--fix` rewrites Line cells in place - opt-in only, and `format-table.py` restores column alignment afterwards.
 
 The `sync-shared.py` footnote: multiple relpaths run as one batch, and without `--canonical` the tool elects the copy differing from fewest others, breaking ties alphabetically - the election is printed on the `canonical=` line.
+
+The `trigger-rate.py` footnote: it aggregates JSON Lines records produced by an external harness and never executes the target skill, an agent, or a model.
 
 A table that declares no line column is a name-only map - it reports one NOTE and skips both verification and `--fix`, per the name-only-map convention.
 
@@ -67,6 +70,7 @@ Eval issues name the list position and add the eval `id` when the two differ.
 | `check-references.py` | pass           | issues found           | -                     |
 | `check-skeleton.py`   | inspected      | nothing inspectable    | usage error           |
 | `sync-shared.py`      | inspected/done | refused                | usage error           |
+| `trigger-rate.py`     | aggregated     | no matching records    | usage error           |
 
 ## Boundaries
 
@@ -81,6 +85,7 @@ Eval issues name the list position and add the eval `id` when the two differ.
 - The `optimize-docs.py` tool's `propose` command writes `proposal.md` and `proposal.json` into the stage - detected opportunities per document with line, technique, and an estimated phrase saving - and edits nothing.
 - The `optimize-docs.py` tool writes only its stage until `apply --write` or `restore --write` - it refuses a source changed since planning, restores the original encoding, line endings, and permissions, replaces files atomically, and calls no model or network service, only an explicitly configured local `--token-counter` command.
 - The `sync-shared.py` tool writes member copies only on the explicit `--sync` flag - an absent or unlisted `--canonical` member is a hard refusal and the tool never creates the canonical copy.
+- The `trigger-rate.py` tool is read-only end to end - it parses the labeled query suite and recorded run logs, warns on rows outside the suite, and writes nothing.
 
 ## Document-Formatting Tools
 

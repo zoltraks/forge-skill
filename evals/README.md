@@ -8,6 +8,9 @@
 
 `evals.json` holds prompts exercised after changes that alter skill behavior - routing, gates, interaction modes.
 
+`trigger-queries.json` holds the labeled positive and negative trigger-query suite for this skill's own description.
+It is input to harness-run trigger evals and `scripts/trigger-rate.py`, not a behavioral prompt suite.
+
 ## Schema
 
 ```json

@@ -63,17 +63,20 @@ When evidence supports no default, say so and give the selection criterion - nev
 
 Apply the patterns the domain's procedures need - not all of them:
 
-| Pattern               | Use when                                                                                                             |
-|-----------------------|----------------------------------------------------------------------------------------------------------------------|
-| Gotchas section       | Environment facts defy reasonable assumptions - keep them in `SKILL.md` where they are read before the mistake       |
-| Output template       | The skill produces a fixed-format artifact - a literal template beats prose description                              |
-| Checklist             | Multi-step workflows with dependencies or gates - progress is tracked explicitly                                     |
-| Validation loop       | A script or checklist can verify the work - do, validate, fix, repeat until clean                                    |
-| Plan-validate-execute | Batch or destructive operations - intermediate plan artifact validated against a source of truth before execution    |
-| Operations catalog    | Broad operation surfaces - a dedicated file answers list-all-operations requests with the canonical operations table |
-| Conditional branch    | The process forks on an evaluated condition - triage, classification                                                 |
-| Loop                  | A step repeats until a condition holds - research-until-confident                                                    |
-| Parallel              | Independent sub-tasks whose outputs combine - speed with a merge step                                                |
+| Pattern               | Use when                                                                                                                                                             |
+|-----------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Gotchas section       | Environment facts defy reasonable assumptions - keep them in `SKILL.md` where they are read before the mistake                                                       |
+| Output template       | The skill produces a fixed-format artifact - a literal template beats prose description                                                                              |
+| Checklist             | Multi-step workflows with dependencies or gates - progress is tracked explicitly                                                                                     |
+| Validation loop       | A script or checklist can verify the work - do, validate, fix, repeat until clean                                                                                    |
+| Plan-validate-execute | Batch or destructive operations - intermediate plan artifact validated against a source of truth before execution                                                    |
+| Operations catalog    | Broad operation surfaces - a dedicated file answers list-all-operations requests with the canonical operations table                                                 |
+| Conditional branch    | The process forks on an evaluated condition - triage, classification                                                                                                 |
+| Loop                  | A step repeats until a condition holds - research-until-confident                                                                                                    |
+| Parallel              | Independent sub-tasks whose outputs combine - speed with a merge step                                                                                                |
+| Mechanism choice      | A rule must hold every time its event occurs - use a hook or executable script rather than skill prose, while judgment guidance is worded to apply to the whole task |
+
+The mechanism-choice rule follows [the Claude Code skills lifecycle guidance](https://code.claude.com/docs/en/skills.md) and [the hooks-versus-skills design note](https://www.alphaxiv.org/abs/2607.25032.md), checked on 2026-12-07.
 
 ## Rule-Pack Indexing
 

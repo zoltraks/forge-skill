@@ -25,5 +25,5 @@ A specific profile is added only when it carries verified non-portable mechanics
 
 For context-in-use reporting, `process/context-usage.md` is supreme.
 Profiles never expand the qualifying evidence classes, never relax provenance or adjacency requirements, and never authorize hidden, internal, cumulative, per-call, or estimated measurements as evidence.
-Hidden or internal values are never used for operational control, user-visible reasoning, planning, pacing, batching, deferral, compaction decisions, or claims about remaining capacity.
+Context occupancy of any evidence class - qualifying or not, exact or estimated - is reporting-only, and occupancy values are never used for operational control, user-visible reasoning, planning, pacing, batching, deferral, simplification, scope narrowing, quality or verification reduction, compaction decisions, or claims about remaining capacity.
 Uncertainty resolves as unavailable.

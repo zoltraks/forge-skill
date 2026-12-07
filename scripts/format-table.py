@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Format Markdown tables with source-width alignment.
 
-The formatter preserves escaped literal pipes (``a\\|b``), pipes inside single
-or double backtick spans, and Markdown alignment markers. A pipe between two
-separate code spans remains a table delimiter. Ragged rows are diagnosed and
-padded only after the warning, never silently masked. Rows with an unclosed
-code span are left unchanged because their pipe structure cannot be trusted.
+The formatter preserves escaped literal pipes (``a\\|b``) and Markdown
+alignment markers. A table carrying an unescaped pipe inside a code span is
+left unchanged because GFM reads that pipe as a cell delimiter and the row's
+intended structure cannot be trusted. A pipe between two separate code spans
+remains a table delimiter. Ragged rows are diagnosed and padded only after
+the warning, never silently masked. Rows with an unclosed code span are left
+unchanged because their pipe structure cannot be trusted.
 
 Usage: python format-table.py <document.md> [--check] [--payload-markdown]
                                      [--drop-empty-columns]
@@ -77,9 +79,11 @@ def code_spans(line):
 
 
 def has_literal_pipe(line):
-    if "\\|" in line:
-        return True
-    return any("|" in line[start:end] for start, end in code_spans(line))
+    return any(
+        line[pos] == "|" and not escaped(line, pos)
+        for start, end in code_spans(line)
+        for pos in range(start, end)
+    )
 
 
 def parse_row(line):

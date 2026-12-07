@@ -12,16 +12,16 @@ Load it when a housekeeping run performs multi-root discovery, resolves a name c
 
 ## Platform Roots
 
-| Platform    | Skill or rule roots                                                      |
-|-------------|--------------------------------------------------------------------------|
-| Claude Code | `~/.claude/skills/<name>/`, project `.claude/skills/<name>/`             |
-| Codex       | `.agents/skills/<name>/`, `~/.agents/skills/<name>/`, `~/.codex/skills/` |
-| Cursor      | `.cursor/rules/` - `.mdc` rule files with frontmatter                    |
-| Antigravity | `~/.gemini/antigravity/skills/<name>/`, `~/.gemini/config`               |
-| Kilo Code   | `.kilocode/rules/` - Markdown rule files                                 |
-| Windsurf    | `.windsurf/skills/<name>/`                                               |
-| OpenCode    | `.opencode/skills/<name>/`                                               |
-| Pi          | Platform-specific - respect first-file-wins semantics                    |
+| Platform    | Skill or rule roots                                                                                             |
+|-------------|-----------------------------------------------------------------------------------------------------------------|
+| Claude Code | enterprise/personal/project/nested/added `.claude/skills/<name>/`, plugin `<plugin>/skills/<name>/`             |
+| Codex       | `.agents/skills/<name>/` upward to the repository root, `~/.agents/skills/<name>/`, `/etc/codex/skills/<name>/` |
+| Cursor      | `.cursor/rules/` - `.mdc` rule files with frontmatter                                                           |
+| Antigravity | `~/.gemini/antigravity/skills/<name>/`, `~/.gemini/config`                                                      |
+| Kilo Code   | `.kilocode/rules/` - Markdown rule files                                                                        |
+| Windsurf    | `.windsurf/skills/<name>/`                                                                                      |
+| OpenCode    | `.opencode/skills/<name>/`                                                                                      |
+| Pi          | Platform-specific - respect first-file-wins semantics                                                           |
 
 Project-local roots outrank user-level roots for the same skill name.
 
@@ -31,12 +31,20 @@ Project-local roots outrank user-level roots for the same skill name.
 
 Per-platform semantics that shape what an inventory may conclude:
 
-- Claude Code reads skill directories one level deep under its roots.
-- Codex scans nested skill trees up to several levels and skips a `SKILL.md` reached only through a filesystem link.
+- Claude Code reads project `.claude/skills/` directories in the start directory and its parents up to the repository root, while a nested `.claude/skills/` below the start directory loads when work enters that subtree or the directory is added with `/add-dir`.
+- Claude Code also reads `.claude/skills/` in a directory passed with `--add-dir`, in the enterprise managed-settings root, and plugin skills under `<plugin>/skills/`.
+- Codex scans `.agents/skills` in every directory from the working directory up to the repository root, `$HOME/.agents/skills`, and `/etc/codex/skills`, and follows symlinked skill folders to their targets.
+- `~/.codex/skills` is not a Codex skill-discovery root in the current documentation - the scanner must not treat a copy there as host-reachable.
 - Cursor and Kilo Code consume rule files, not skill packages - an `.mdc` or Markdown rule file inventories as a rule artifact, not a `SKILL.md` package.
 - Antigravity loads a rule only when its frontmatter marks it `always_on` or equivalent - a skill present but not marked does not count as active there.
 - OpenCode and Kilo Code prefer `~/.agents` before `~/.claude` when both exist.
 - Pi applies first-file-wins - the earliest copy in its search order wins, and later same-name copies are unreachable, not alternatives.
+
+The Codex facts were checked against https://learn.chatgpt.com/docs/build-skills.md on 2026-12-07, and the Claude Code facts were checked against https://code.claude.com/docs/en/skills.md on 2026-12-07.
+
+`audit-skill.py --discover` remains conservative: it scans configured filesystem roots without following symlinks, because a link target can escape the approved scan boundary.
+A skill hidden from that audit by a link is a blind spot, never proof that the host cannot load it.
+The scanner also does not reimplement ancestor, enterprise, plugin, added-directory, or admin-system resolution, because those scopes depend on host or platform state outside a read-only filesystem inventory.
 
 An inventory that ignores these rules misclassifies reachable copies and can break a platform's resolution even when the canonical skill is intact.
 

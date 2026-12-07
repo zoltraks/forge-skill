@@ -75,7 +75,8 @@ A patch with no measurable improvement is not promoted - report it as inconclusi
 
 ### 4. Promote
 
-Apply the winning patch.
+Apply the winning patch only after the paired-lift gate in `references/evaluation-design.md` Quality Gates passes on held-out cases.
+A structural-only repair with no behavioral eval surface records that boundary and relies on the verifier ladder below instead.
 
 Snapshot the target first via `scripts/archive-skill.py` - the snapshot is the rollback path.
 

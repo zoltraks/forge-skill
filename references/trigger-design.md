@@ -13,11 +13,13 @@ Trigger quality is routing quality.
 
 A good description carries, in order:
 
-1. What the skill is - one line.
-2. What it does - the operation families, concretely.
+1. The key use case - one line first, because hosts can truncate listing text.
+2. The capability boundary - the operation families as outcomes, concretely and without workflow steps.
 3. When to use it - the trigger conditions in the user's own words.
 4. When not to use it - one boundary naming the nearest requests the skill must not take.
 5. Maintenance scope - the "work on <name>" boundary.
+
+The first two items state capability, not workflow - an agent that reads a workflow summary in the description may follow the summary instead of loading the skill.
 
 This file owns the description shape - other references cite it rather than restate it.
 
@@ -30,8 +32,11 @@ A "Use when..." clause reads as a routing rule, while "This skill does..." alone
 Describe what the user is trying to achieve, not the skill's internals - the agent matches against the user's request.
 
 Err on the pushy side: name the contexts where the skill applies, including requests that need it without naming the domain.
+The pushy guidance means listing triggering contexts, not compressing procedure steps into the description.
 
 The when-not boundary is required, not optional - a skill sharing vocabulary with any neighbor over-triggers without it, and the boundary describes the excluded requests, never another skill by name.
+
+This shape was checked against [the Agent Skills description guide](https://agentskills.io/skill-creation/optimizing-descriptions.md), [the Codex build-skills documentation](https://learn.chatgpt.com/docs/build-skills.md), [the Claude Code skills documentation](https://code.claude.com/docs/en/skills.md), and [the superpowers writing-skills guidance](https://raw.githubusercontent.com/obra/superpowers/main/skills/writing-skills/SKILL.md) on 2026-12-07.
 
 ## Inclusion Criteria
 
@@ -60,6 +65,23 @@ Near-miss entries belong in `evals/evals.json` too - a regression prompt per bou
 
 Draw trigger vocabulary from the synthesis, not invention - the terminology the sources use is what users of that domain will type.
 When evidence is thin, mark trigger coverage as a gap rather than padding with guesses.
+
+## Trigger Query Suite
+
+A trigger-review run records its replay cases in a JSON query suite beside the run workspace:
+
+```json
+{
+  "positive": ["a request that should trigger the skill"],
+  "negative": ["a request that should not trigger the skill"]
+}
+```
+
+Write eight to ten positive and eight to ten negative queries in the user's own imperative phrasing, shuffle their order before recording them, and keep each query independent of the current description wording.
+`evals/trigger-queries.json` is Forge's own labeled suite, while a target skill's run suite lives in that run's workspace rather than inside the target package.
+`scripts/trigger-rate.py` aggregates records written by an approved external harness: iteration, train or validation split, polarity, query, and whether the skill triggered.
+It reports positive and negative rates per split and selects the best iteration by validation score.
+The script never runs an agent, model, or target skill, and its aggregate is evidence for review rather than proof by itself.
 
 ## Test Cases
 

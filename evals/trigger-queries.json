@@ -1,0 +1,24 @@
+{
+  "skill_name": "forge-skill",
+  "protocol": "60/40 frozen split, three runs per query, 0.5 trigger-rate threshold, at most five iterations",
+  "positive": [
+    "Forge a skill for incident triage from this runbook",
+    "Create a portable skill for release-note drafting",
+    "Analyze this PDF for a future skill",
+    "Generate a skill from the recorded analysis",
+    "Package this skill as a Claude Code plugin",
+    "Adopt this external skill into the astra layout",
+    "Housekeep the billing skill project",
+    "Repair the parser skill trigger misfire"
+  ],
+  "negative": [
+    "Summarize this PDF for me",
+    "Proofread this blog post and fix its grammar",
+    "Implement the login endpoint for this application",
+    "Audit this web service for SQL injection",
+    "Write a product requirements document",
+    "Translate this text into Polish",
+    "Refactor this Python module",
+    "Review this pull request"
+  ]
+}

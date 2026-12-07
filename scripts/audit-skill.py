@@ -47,7 +47,6 @@ PLATFORM_ROOTS = [
     ("claude-code", "user", "~/.claude/skills"),
     ("codex", "project", ".agents/skills"),
     ("codex", "user", "~/.agents/skills"),
-    ("codex", "user", "~/.codex/skills"),
     ("cursor", "project", ".cursor/rules"),
     ("antigravity", "user", "~/.gemini/antigravity/skills"),
     ("kilo-code", "project", ".kilocode/rules"),

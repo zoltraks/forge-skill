@@ -11,39 +11,41 @@ This skill is not built for one specific agent, it follows the open Agent Skills
 
 ## What It Does
 
-| Operation              | What it covers                                                   |
-|------------------------|------------------------------------------------------------------|
-| Create a skill         | Research a topic and generate a complete skill document set      |
-| Create a spec skill    | Generate a minimal spec-conformant package for any host          |
-| Package a plugin       | Wrap a skill in Claude Code plugin or marketplace packaging      |
-| Create a collection    | Generate an index plus independently owned member skills         |
-| Migrate a layout       | Adopt a foreign skill into astra or export a member to spec      |
-| Analyze a source       | Convert and survey a PDF/book/document into an evidence report   |
-| Generate from analysis | Render a skill from a recorded analysis or resumed run state     |
-| Update a skill         | Propose folding a new source into an existing skill              |
-| Transfer knowledge     | Verify and adopt external knowledge into Forge's owning files    |
-| Housekeep a skill      | Inventory, drift, dedup, cleanup, optimize a skill or collection |
-| Analyze agent intake   | Trace read paths and context cost for any project or skill       |
-| Repair a skill         | Evidence-gated patch, replay, and promote for a failing skill    |
-| Maintain Forge         | Changes and session reviews of this repository                   |
+| Operation              | What it covers                                                      |
+|------------------------|---------------------------------------------------------------------|
+| Create a skill         | Research a topic and generate a complete skill document set         |
+| Create a spec skill    | Generate a minimal spec-conformant package for any host             |
+| Package a plugin       | Wrap a skill in Claude Code plugin or marketplace packaging         |
+| Create a collection    | Generate an index plus independently owned member skills            |
+| Migrate a layout       | Adopt a foreign skill into astra or export a member to spec         |
+| Analyze a source       | Convert and survey a PDF/book/document into an evidence report      |
+| Generate from analysis | Render a skill from a recorded analysis or resumed run state        |
+| Update a skill         | Propose folding a new source into an existing skill                 |
+| Transfer knowledge     | Verify and adopt external knowledge into Forge's owning files       |
+| Housekeep a skill      | Inventory, drift, dedup, cleanup, optimize a skill or collection    |
+| Analyze agent intake   | Trace read paths and context cost for any project or skill          |
+| Tune a trigger         | Replay positive and negative queries against candidate descriptions |
+| Repair a skill         | Evidence-gated patch, replay, and promote for a failing skill       |
+| Maintain Forge         | Changes and session reviews of this repository                      |
 
 ## Use Cases
 
-| Situation                                          | Route                                      |
-|----------------------------------------------------|--------------------------------------------|
-| Generate a skill for a new topic                   | Forge workflow, `astra` layout             |
-| Emit a minimal spec-conformant skill               | Forge workflow, `spec` profile             |
-| Package a skill as a Claude Code plugin            | Forge workflow, `plugin` profile           |
-| Generate a skill collection with members           | Forge workflow, collection mode            |
-| Turn a PDF, book, or document into a skill         | Source conversion + forge phases 2-4       |
-| Adopt a foreign skill into the astra layout        | Layout migration                           |
-| Assess a skill's instructions, routing, or loading | Project housekeeping, read-only assessment |
-| Optimize a skill's context cost or compact evals   | Skill optimization                         |
-| Tighten the prose of a skill's documents           | Document optimization, staged and verified |
-| Price agent intake paths of a project or folder    | Intake analysis, arc42-shaped report       |
-| Repair a failing skill                             | Skill healing, evidence-gated              |
-| Improve Forge from a bounded external source       | Knowledge transfer                         |
-| Inventory skills for drift across platform roots   | Housekeeping + the discovery scan          |
+| Situation                                             | Route                                      |
+|-------------------------------------------------------|--------------------------------------------|
+| Generate a skill for a new topic                      | Forge workflow, `astra` layout             |
+| Emit a minimal spec-conformant skill                  | Forge workflow, `spec` profile             |
+| Package a skill as a Claude Code plugin               | Forge workflow, `plugin` profile           |
+| Generate a skill collection with members              | Forge workflow, collection mode            |
+| Turn a PDF, book, or document into a skill            | Source conversion + forge phases 2-4       |
+| Adopt a foreign skill into the astra layout           | Layout migration                           |
+| Assess a skill's instructions, routing, or loading    | Project housekeeping, read-only assessment |
+| Optimize a skill's context cost or compact evals      | Skill optimization                         |
+| Review whether a skill description triggers correctly | Trigger tuning, dry-run first              |
+| Tighten the prose of a skill's documents              | Document optimization, staged and verified |
+| Price agent intake paths of a project or folder       | Intake analysis, arc42-shaped report       |
+| Repair a failing skill                                | Skill healing, evidence-gated              |
+| Improve Forge from a bounded external source          | Knowledge transfer                         |
+| Inventory skills for drift across platform roots      | Housekeeping + the discovery scan          |
 
 ## How It Works
 
