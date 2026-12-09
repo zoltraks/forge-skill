@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.8.0] - 2026-12-09
+
+### Changed
+
+- `scripts/check-contents.py` syncs the shared contents checker with deeper heading recognition, nearest-anchor selection, and generalized section wording.
+
 ## [0.7.8] - 2026-12-07
 
 ### Added

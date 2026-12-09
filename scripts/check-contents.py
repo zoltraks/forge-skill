@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check Contents tables against actual `##` section positions.
+"""Check Contents tables against actual section positions.
 
 Line-numbered maps declare a numeric line column (`Line`, `Wiersz`, `Zeile`,
 `Ligne`, or `Línea`). A row whose name matches a heading - exact, normalized
@@ -33,7 +33,8 @@ from pathlib import Path
 
 TOLERANCE = 3
 CONTENTS_HEADING = re.compile(r"^##\s+Contents\s*$")
-HEADING = re.compile(r"^##\s+(.+?)\s*$")
+H2_HEADING = re.compile(r"^##\s+(.+?)\s*$")
+HEADING = re.compile(r"^#{2,6}\s+(.+?)\s*$")
 ROW = re.compile(r"^\|\s*(.+?)\s*\|\s*(\d+)\s*\|")
 TABLE_ROW = re.compile(r"^\|")
 BASE_CONTENTS = {"Contents", "Spis treści", "Inhaltsverzeichnis"}
@@ -98,10 +99,10 @@ def language_names(root: Path) -> tuple[set[str], set[str]]:
             continue
         flags = fenced_flags(lines)
         h2 = [line for index, line in enumerate(lines)
-              if not flags[index] and HEADING.match(line)]
+              if not flags[index] and H2_HEADING.match(line)]
         if len(h2) < 2:
             continue
-        headings.add(HEADING.match(h2[1]).group(1))
+        headings.add(H2_HEADING.match(h2[1]).group(1))
     return headings, line_columns
 
 
@@ -214,7 +215,7 @@ def inspect_file(path: Path, root: Path, fix: bool = False,
         (index for index, line in enumerate(lines)
          if not fences[index] and (
              CONTENTS_HEADING.match(line)
-             or (HEADING.match(line) and HEADING.match(line).group(1) in headings_names)
+             or (H2_HEADING.match(line) and H2_HEADING.match(line).group(1) in headings_names)
          )),
         None,
     )
@@ -262,10 +263,10 @@ def inspect_file(path: Path, root: Path, fix: bool = False,
             nearest = min(after_contents, key=lambda item: abs(item[0] + 1 - recorded), default=None)
             hint = f", nearest heading is '{nearest[1]}' at line {nearest[0] + 1}" if nearest else ""
             issues.append(
-                f"{relative}: Contents row '{name}' records line {recorded} but no ## section heading exists within {tolerance} lines{hint}"
+                f"{relative}: Contents row '{name}' records line {recorded} but no section heading exists within {tolerance} lines{hint}"
             )
             continue
-        anchor = min(nearby)
+        anchor = min(nearby, key=lambda position: (abs(position + 1 - recorded), position))
         if strict_order and anchor <= previous_heading_line:
             issues.append(
                 f"{relative}: Contents row '{name}' line {recorded} points at a section that precedes the previous row's section"
