@@ -716,6 +716,29 @@ def trace(project: Project, op: dict, ambient_files: set[str], depth: int,
             "possible_tokens": sum(p["tokens"] for p in possible)}
 
 
+
+def control_plane(root: Path) -> dict:
+    """Record verification-control presence evidence without judging correctness."""
+    def rel(paths: list[Path]) -> list[str]:
+        return [p.relative_to(root).as_posix() for p in paths]
+    runners = [p for name in ("tools/verify.py", "scripts/verify.py", "verify.py")
+               if (p := root / name).is_file()]
+    ci = sorted((root / ".github" / "workflows").glob("*.y*ml")) if (root / ".github" / "workflows").is_dir() else []
+    hooks = [p for name in (".devin/hooks.v1.json", ".claude/settings.json") if (p := root / name).is_file()]
+    permissions = [p for name in (".devin/config.json", ".devin/config.local.json", ".claude/settings.json")
+                   if (p := root / name).is_file()]
+    evals = sorted(p for p in (root / "evals").rglob("*") if p.is_file()) if (root / "evals").is_dir() else []
+    text = "\n".join(p.read_text(encoding="utf-8", errors="replace") for p in runners)
+    lanes = [lane for lane in ("quick", "standard", "full") if lane in text]
+    return {
+        "verification_runner": rel(runners),
+        "lanes": lanes,
+        "lock": bool(re.search(r"flock|lockfile|\.lock\b", text)),
+        "process_cleanup": bool(re.search(r"killpg|start_new_session|process group", text)),
+        "ci": rel(ci), "hooks": rel(hooks), "permissions": rel(permissions), "evals": rel(evals),
+        "note": "presence evidence only - not proof of correct use",
+    }
+
 # -- analysis -------------------------------------------------------------------------------
 
 def analyze(target: Path, hosts: list[str], depth: int) -> dict:
@@ -788,6 +811,7 @@ def analyze(target: Path, hosts: list[str], depth: int) -> dict:
             "markdown_files": len(all_md),
             "routing_tables": getattr(project, "tables_seen", 0),
             "routers": routers,
+            "control_plane": control_plane(project.root),
             "markdown_tokens": sum((project.doc(m).tokens if project.doc(m) else 0)
                                    for m in all_md),
         })
@@ -814,6 +838,7 @@ ADVICE = {
     "broken-ref": "Fix or remove the reference.",
     "cold-docs": "Index, archive, or retire documents no route reaches.",
     "hot-doc": "Keep this document lean - every listed operation pays for it.",
+    "verification-lanes": "Split verification into a fast iteration lane and heavier completion lanes.",
 }
 SEVERITY_ORDER = {"high": 0, "medium": 1, "low": 2, "info": 3}
 SEVERITY_ICON = {"high": "\u25b2", "medium": "\u25c6", "low": "\u25cf", "info": "\u25cb"}
@@ -868,6 +893,10 @@ def raw_findings(p: dict) -> list[dict]:
     if p["unreached_docs"]:
         out.append({"severity": "low", "kind": "cold-docs",
                     "text": f"{len(p['unreached_docs'])} docs/ file(s) no traced path reaches"})
+    control = p.get("control_plane", {})
+    if control.get("verification_runner") and len(control.get("lanes", [])) < 2:
+        out.append({"severity": "medium", "kind": "verification-lanes", "saving": None,
+                    "text": "verification runner lacks a measured quick/standard/full lane split"})
     hot = [(rel, n) for rel, n in p["usage"].items() if n >= 5]
     for rel, n in hot[:3]:
         out.append({"severity": "info", "kind": "hot-doc",

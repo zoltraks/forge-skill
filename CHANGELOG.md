@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.8.1] - 2026-12-09
+
+### Added
+
+- `scripts/trace-intake.py` models verification-control presence evidence - runner, lane names, lock and cleanup markers, CI, hooks, permissions, and evals - and reports a missing quick/standard/full split as a readiness finding.
+
 ## [0.8.0] - 2026-12-09
 
 ### Changed

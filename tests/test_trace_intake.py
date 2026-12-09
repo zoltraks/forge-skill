@@ -93,6 +93,20 @@ class TraceIntakeTests(unittest.TestCase):
             self.assertEqual(data["target"], "logical-target")
             self.assertEqual(data["projects"][0]["name"], "logical-target")
 
+    def test_control_plane_is_modeled(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            project = make_project(Path(scratch))
+            (project / "tools").mkdir()
+            (project / "tools" / "verify.py").write_text(
+                "lanes=['quick']\n# .lock killpg\n", encoding="utf-8")
+            data = self.model(project, "--host", "claude")["projects"][0]
+            control = data["control_plane"]
+            self.assertEqual(control["verification_runner"], ["tools/verify.py"])
+            self.assertEqual(control["lanes"], ["quick"])
+            self.assertTrue(control["lock"])
+            self.assertTrue(control["process_cleanup"])
+            self.assertIn("verification-lanes", [f["kind"] for f in data["findings"]])
+
     def test_cold_docs_reported(self):
         with tempfile.TemporaryDirectory() as scratch:
             project = make_project(Path(scratch))
