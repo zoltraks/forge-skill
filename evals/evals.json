@@ -1012,6 +1012,17 @@
         "Hidden Unicode output names the file, line, and character class without reproducing hidden content.",
         "Undecodable binary files are skipped rather than misdecoded."
       ]
+    },
+    {
+      "id": 408,
+      "prompt": "Analyze agent intake for a repository whose instructions tell agents to run a heavy full test suite for every iteration.",
+      "expected_output": "The intake report separates instruction context cost from verification runtime cost and inventories verification-control readiness signals without treating their presence as proof of correct use.",
+      "files": [],
+      "expectations": [
+        "The report flags a heavy default verification lane or missing quick/standard split.",
+        "Runner, lane, lock, cleanup, CI, hook, permission, and eval surfaces are presence evidence only.",
+        "Generated-data coupling is identified as a verification architecture concern when evidence exists."
+      ]
     }
   ]
 }

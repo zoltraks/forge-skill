@@ -68,6 +68,8 @@ Read the model before reporting - the tool extracts, the agent judges.
 - Treat zero ambient cost for a host with no fallback instructions as missing coverage, not efficiency.
 - Treat duplicate skill metadata across discovery roots as a host-visible cost only after checking whether the duplication is deliberate adapter or configuration behavior.
 - Check each `high` finding by opening the file it names.
+- Inventory the deterministic verification control plane beside intake cost: canonical lane runner and lane selection, generated-input boundaries, locking or overlap protection, child-process cleanup, CI, hooks, permissions, protected instruction files, and executable evals. Presence is a readiness signal only, never proof of correct use.
+- Flag verification instructions that prescribe a heavy default lane without a measured quick/standard split. Instruction context cost and verification runtime cost are separate findings.
 
 ### 4. Report
 
