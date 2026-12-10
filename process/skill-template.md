@@ -19,7 +19,7 @@ Read the sections the task needs - grep the `## ` heading for `Fill Rules` or `R
 | `AGENTS.md`                     | yes          | `skill-agents`               |
 | `README.md`                     | yes          | `skill-readme`               |
 | `CHANGELOG.md`                  | yes          | `skill-changelog`            |
-| `LICENSE`                       | yes          | `skill-license`              |
+| `LICENSE.md`                    | yes          | `skill-license`              |
 | `.gitignore`                    | yes          | `skill-gitignore`            |
 | `process/skill-activation.md`   | yes          | `skill-activation`           |
 | `process/json-exchange.md`      | yes          | `exchange-procedure`         |
@@ -49,7 +49,7 @@ Read the sections the task needs - grep the `## ` heading for `Fill Rules` or `R
 |--------------------|------------------------------|----------------------------|
 | `SKILL.md`         | yes                          | `specification-router`     |
 | `README.md`        | recommended                  | `specification-readme`     |
-| `LICENSE`          | recommended                  | `skill-license`            |
+| `LICENSE.md`       | recommended                  | `skill-license`            |
 | `evals/evals.json` | when assertions are designed | `specification-evaluation` |
 | domain directories | as evidenced                 | written by the agent       |
 

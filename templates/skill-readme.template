@@ -17,7 +17,7 @@
 ├── AGENTS.md         # Agent entry point for maintaining this repository
 ├── README.md         # This file
 ├── CHANGELOG.md      # Release history
-├── LICENSE           # MIT
+├── LICENSE.md        # MIT
 ├── process/          # Procedures and shared contracts
 ├── scripts/          # Mechanical tools
 ├── docs/             # Governance documents
@@ -32,4 +32,4 @@ see `process/decision-modes.md`.
 
 ## License
 
-MIT - see `LICENSE`.
+MIT - see `LICENSE.md`.

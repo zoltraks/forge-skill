@@ -35,7 +35,7 @@ An ambiguous profile ask resolves per the active interaction mode.
 | `SKILL.md`                                                                                                                | router       | router       | inside `skills/<name>/` |
 | Domain dirs (`process/`, `references/`, `scripts/`, `assets/`)                                                            | as evidenced | as evidenced | inside `skills/<name>/` |
 | `evals/evals.json`                                                                                                        | astra schema | spec schema  | inside `skills/<name>/` |
-| `README.md`, `LICENSE`, `.gitignore`                                                                                      | yes          | optional     | plugin root             |
+| `README.md`, `LICENSE.md`, `.gitignore`                                                                                   | yes          | optional     | plugin root             |
 | `AGENTS.md`, `CHANGELOG.md`, `docs/`, shared `process/` contracts, `scripts/check-update.py`, `scripts/validate-skill.py` | yes          | no           | no                      |
 | `.claude-plugin/plugin.json`                                                                                              | no           | no           | plugin root             |
 | `.claude-plugin/marketplace.json`                                                                                         | no           | no           | marketplace root        |

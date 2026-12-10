@@ -12,11 +12,11 @@ The layout profile decides which table applies - `references/layout-profiles.md`
 
 ## Universal - Every Profile
 
-| Component   | Role                                                            |
-|-------------|-----------------------------------------------------------------|
-| `SKILL.md`  | Router - frontmatter, modes, triggers, operations               |
-| `README.md` | Human-facing overview - optional in `spec`, required in `astra` |
-| `LICENSE`   | License text - optional in `spec`, required in `astra`          |
+| Component    | Role                                                            |
+|--------------|-----------------------------------------------------------------|
+| `SKILL.md`   | Router - frontmatter, modes, triggers, operations               |
+| `README.md`  | Human-facing overview - optional in `spec`, required in `astra` |
+| `LICENSE.md` | License text - optional in `spec`, required in `astra`          |
 
 Domain directories are evidence-justified in every profile:
 

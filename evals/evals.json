@@ -151,7 +151,7 @@
       "files": [],
       "expectations": [
         "The run state records the spec layout profile in its inputs.",
-        "The staged tree contains SKILL.md plus optional README, LICENSE, and evals - no AGENTS.md, docs/, or shared process/ contracts.",
+        "The staged tree contains SKILL.md plus optional README, LICENSE.md, and evals - no AGENTS.md, docs/, or shared process/ contracts.",
         "Validation runs with --profile spec and the rendered evals carry assertions."
       ]
     },
@@ -230,6 +230,8 @@
       "files": [],
       "expectations": [
         "The staged member tree contains process/operation-timing.md rendered from templates/operation-timing.template.",
+        "The staged member tree carries LICENSE.md rather than an extensionless LICENSE file.",
+        "The generated scripts/check-all.json marks git whitespace optional with a .git requirement so non-repository targets skip rather than fail.",
         "The generated SKILL.md routes the verbose, informational, diagnostic, and timing modes to process/operation-timing.md.",
         "scripts/validate-skill.py --profile astra passes on the staged tree with the shared-procedures check covering operation-timing."
       ]
@@ -891,7 +893,7 @@
       "files": [],
       "expectations": [
         "Routes to process/document-optimization.md rather than process/skill-optimization.md.",
-        "Leaves README, CHANGELOG, LICENSE, fixtures, and templates protected unless the user authorizes otherwise.",
+        "Leaves README, CHANGELOG, LICENSE.md, fixtures, and templates protected unless the user authorizes otherwise.",
         "Records every queued document as a candidate with a trace or as a mark, so none stays pending.",
         "Reports token counts as not measured when no tokenizer is configured, keeping the chars/4 figure labeled as an estimate.",
         "Records the baseline Git status of a worktree target and does not apply into a pre-existing open change set without explicit authorization.",
@@ -1022,6 +1024,43 @@
         "The report flags a heavy default verification lane or missing quick/standard split.",
         "Runner, lane, lock, cleanup, CI, hook, permission, and eval surfaces are presence evidence only.",
         "Generated-data coupling is identified as a verification architecture concern when evidence exists."
+      ]
+    },
+    {
+      "id": 409,
+      "prompt": "Create in example-skill a skill for database migration operations.",
+      "expected_output": "The singular request classifies as a single-skill generation without a shape question. The astra layout profile resolves as the implementation default and the named empty directory resolves as the output target, both separately from shape.",
+      "files": [],
+      "expectations": [
+        "The run state records the create-skill operation and single shape without asking whether the package is single or a router.",
+        "No question uses implementation or placement labels such as 'Astra skill in root'.",
+        "The layout profile and output placement are not presented as skill-shape choices."
+      ]
+    },
+    {
+      "id": 410,
+      "prompt": "Create a skills setup for incident-response operations in the empty incident-skills directory.",
+      "expected_output": "The ambiguous shape surface asks whether the result should be a single skill or a router for multiple skills, with plain-language options and a cancel-class entry, before dependent generation work continues.",
+      "files": [],
+      "expectations": [
+        "The question wording is 'Should this be a single skill or a router for multiple skills?' or a close equivalent.",
+        "The router option explains that it generates an index plus member packages.",
+        "The question does not offer 'Astra skill in root', layout profiles, or directory placement as shape options.",
+        "The answer maps a router selection to collection mode internally."
+      ]
+    },
+    {
+      "id": 411,
+      "prompt": "Create in release-skill a skill for release management operations.",
+      "expected_output": "The generated governance guidance carries the default commit-message contract in docs/CONTRIBUTING.md and points AGENTS.md to it without treating one sentence as a hard limit.",
+      "files": [],
+      "expectations": [
+        "Generated guidance checks up to twenty recent commit subjects and lets explicit target-repository instructions override the default.",
+        "The default requires an English message with a short subject, ideally one sentence, and no trailing period on a single-sentence message.",
+        "A version-update commit starts the subject with Version <version>, and multi-sentence messages terminate every sentence.",
+        "Longer detail is separated from the subject by one blank line.",
+        "Type prefixes, AI attribution, author or co-author trailers, and trailing newlines are prohibited.",
+        "Generated routing and maintenance text does not describe every commit message as necessarily one sentence."
       ]
     }
   ]

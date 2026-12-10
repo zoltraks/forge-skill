@@ -18,16 +18,31 @@ A request whose target is this repository is maintenance - follow `process/skill
 
 Classify the request into one primary operation:
 
-| Operation              | Trigger example                                          | Phases                        |
-|------------------------|----------------------------------------------------------|-------------------------------|
-| Create skill           | "create a skill for X", "forge a skill from book.pdf"    | 0-4                           |
-| Create collection      | "forge a collection for X", "a set of skills like astra" | 0-4 (collection mode)         |
-| Analyze source         | "analyze this PDF for a new skill"                       | 0-1                           |
-| Generate from analysis | "generate the skill from the analysis"                   | 0, 2-4                        |
-| Update skill           | "update <skill> with this new source"                    | 0-1 + proposal                |
-| Migrate layout         | "adopt this skill into astra", "export <skill> to spec"  | `process/layout-migration.md` |
+| Operation              | Trigger example                                         | Phases                        |
+|------------------------|---------------------------------------------------------|-------------------------------|
+| Create skill           | "create a skill for X", "forge a skill from book.pdf"   | 0-4                           |
+| Create collection      | "forge a collection for X", "create a router for X"     | 0-4 (collection mode)         |
+| Analyze source         | "analyze this PDF for a new skill"                      | 0-1                           |
+| Generate from analysis | "generate the skill from the analysis"                  | 0, 2-4                        |
+| Update skill           | "update <skill> with this new source"                   | 0-1 + proposal                |
+| Migrate layout         | "adopt this skill into astra", "export <skill> to spec" | `process/layout-migration.md` |
 
 Select the interaction mode per `process/decision-modes.md` and record it in the run state before the first phase.
+
+### Shape, Profile, And Placement
+
+Resolve the user-visible shape, the implementation layout profile, and the output placement as three independent decisions.
+
+Shape is the product shape: `single` means one standalone skill package, while `router` means a collection index that routes to member skills.
+Singular wording such as "a skill" already selects `single`, so the run never asks that shape question again.
+Plural members, an index, or routing wording selects `router`, which the run records internally as collection mode.
+
+Ask about shape only when the request remains ambiguous.
+Phrase that question in user terms - "Should this be a single skill or a router for multiple skills?" - with options such as "Single skill" and "Router for multiple skills", and explain that a router generates an index plus member packages.
+
+The layout profile is the implementation contract and the output placement is only the directory decision.
+Neither one is the shape decision, and neither belongs in a shape question.
+Never present implementation or placement labels such as "Astra skill in root" to a user who asked for a skill.
 
 Resolve the layout profile per `references/layout-profiles.md` and record it in the run state's `inputs`: `astra` is the default, `spec` serves portable or minimal requests and non-astra hosts, `plugin` wraps a spec skill in Claude Code packaging.
 A collection target implies the `astra` profile - member skills are astra-shaped - and also resolves the membership model, `submodule` or `tracked`, per `process/skill-template.md`.
@@ -43,7 +58,7 @@ Each run keeps a JSON ledger at `work/<date>/forge-run-<id>/state.json` inside t
 - `schema` - the ledger schema version.
 - `run_id` - a unique run identifier.
 - The `operation` and `mode` - the classified operation and interaction mode.
-- `inputs` - the explicit user inputs: topic, source paths, target directory, and the resolved layout profile.
+- `inputs` - the explicit user inputs: topic, source paths, target directory, the resolved shape, and the resolved layout profile.
 - `sources` - inventoried sources with fingerprints per `process/research-gathering.md`.
 - `phases` - per-phase status: `pending`, `in_progress`, `complete`, `skipped`, `blocked`.
 - `artifacts` - produced file paths.

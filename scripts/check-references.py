@@ -53,7 +53,7 @@ DEFAULT_REPO_PREFIXES = (
     "diff-", "normalize-", "reflow-", "renumber-", "split-", "wrap-",
 )
 DEFAULT_ROOT_DOCS = {
-    "SKILL.md", "README.md", "AGENTS.md", "CHANGELOG.md", "LICENSE",
+    "SKILL.md", "README.md", "AGENTS.md", "CHANGELOG.md", "LICENSE.md",
     "MAINTENANCE.md", "STYLE.md", "VERSIONING.md", "SECURITY.md",
     "CONTRIBUTING.md", "COPYRIGHTS.md", "evals.json",
 }

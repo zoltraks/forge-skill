@@ -19,7 +19,9 @@
     },
     {
       "label": "git whitespace",
-      "command": ["git", "diff", "--check"]
+      "command": ["git", "diff", "--check"],
+      "requires": [".git"],
+      "optional": true
     }
   ]
 }

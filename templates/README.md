@@ -28,7 +28,7 @@ A `{{placeholder}}` is a named value, never logic - the renderer is a substituti
 | `skill-agents.template`           | `AGENTS.md`                     |
 | `skill-readme.template`           | `README.md`                     |
 | `skill-changelog.template`        | `CHANGELOG.md`                  |
-| `skill-license.template`          | `LICENSE`                       |
+| `skill-license.template`          | `LICENSE.md`                    |
 | `skill-gitignore.template`        | `.gitignore`                    |
 | `skill-activation.template`       | `process/skill-activation.md`   |
 | `exchange-procedure.template`     | `process/json-exchange.md`      |
@@ -69,7 +69,7 @@ The agent-written files beside them - `process/README.md`, `scripts/README.md`, 
 |-------------------------------------|--------------------|
 | `specification-router.template`     | `SKILL.md`         |
 | `specification-readme.template`     | `README.md`        |
-| `skill-license.template`            | `LICENSE`          |
+| `skill-license.template`            | `LICENSE.md`       |
 | `specification-evaluation.template` | `evals/evals.json` |
 
 The `spec` set emits the minimal spec-conformant package - no member-contract files.

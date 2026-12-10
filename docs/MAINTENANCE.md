@@ -21,7 +21,7 @@ Document-production rules live in `process/` and `references/`, prose style live
 | `evals/`      | Behavioral regression prompts                             |
 | `tests/`      | Deterministic unit tests and synthetic fixtures           |
 
-Root files govern the repository: `SKILL.md`, `AGENTS.md`, `README.md`, `CHANGELOG.md`, `LICENSE`, `.gitignore`.
+Root files govern the repository: `SKILL.md`, `AGENTS.md`, `README.md`, `CHANGELOG.md`, `LICENSE.md`, `.gitignore`.
 
 `work/` is gitignored run scratch - run state, converted text, staged output.
 Its content never promotes into tracked files without provenance review.
@@ -33,7 +33,7 @@ A directory that must hold subdirectories keeps only directories at that level -
 ## File Naming
 
 Authored filenames are lowercase kebab-case.
-Conventional uppercase names stay exempt - `README.md`, `AGENTS.md`, `LICENSE`, and the governance documents under `docs/` - `STYLE.md`, `VERSIONING.md`, `MAINTENANCE.md`, `SECURITY.md`, `CONTRIBUTING.md`.
+Conventional uppercase names stay exempt - `README.md`, `AGENTS.md`, `LICENSE.md`, and the governance documents under `docs/` - `STYLE.md`, `VERSIONING.md`, `MAINTENANCE.md`, `SECURITY.md`, `CONTRIBUTING.md`.
 
 Procedure and rule documents carry at least two words in `<domain>-<role>` or `<verb>-<object>` form, keeping three or more words where meaningful - `process/` and `references/` follow it:
 `skill-development.md`, `project-housekeeping.md`, `source-conversion.md`.

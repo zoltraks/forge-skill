@@ -94,7 +94,7 @@ bulk-read a directory.
 {{resource-rows}}
 
 Repository files: `AGENTS.md` (maintenance entry point), `README.md` (human
-overview and directory tree), `CHANGELOG.md` (release history), `LICENSE` (MIT).
+overview and directory tree), `CHANGELOG.md` (release history), `LICENSE.md` (MIT).
 
 ## Boundaries
 
@@ -106,5 +106,5 @@ overview and directory tree), `CHANGELOG.md` (release history), `LICENSE` (MIT).
 - Examples and findings stay anonymized.
 - Bump `metadata.version` by one patch with every change set, per
   `docs/VERSIONING.md`.
-- Never commit automatically - propose a one-sentence commit message.
+- Never commit automatically - propose a commit message per `docs/CONTRIBUTING.md`.
 - Do not claim validation that did not run.

@@ -113,6 +113,7 @@ Every pending question surface emits with a stable kebab-case `id`:
 | `skill-selection`         | `choice`    | Generic activation phrase with several candidate skills              |
 | `mode-selection`          | `choice`    | Request mixes conflicting enable, operation, and maintenance signals |
 | `operation-selection`     | `choice`    | Target-scoped activation pending the operation to run on the target  |
+| `skill-shape`             | `choice`    | Single skill versus router for multiple skills when shape is unclear |
 | `skill-name`              | `text`      | The generated skill's slug when no safe default exists               |
 | `skill-purpose`           | `text`      | One-line purpose and scope for the generated skill                   |
 | `target-location`         | `text`      | Output directory for the generated skill or collection               |

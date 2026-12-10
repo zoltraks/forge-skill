@@ -69,7 +69,7 @@ forge-skill/
 ├── AGENTS.md         # Agent entry point for maintaining this repository
 ├── README.md         # This file
 ├── CHANGELOG.md      # Release history
-├── LICENSE           # MIT
+├── LICENSE.md        # MIT
 ├── process/          # Pipeline, conversion, research, and shared contracts
 ├── references/       # Specifications, conventions, and methodology evidence
 ├── templates/        # Generation skeletons and the output-path map
@@ -157,7 +157,7 @@ Running `improve forge-skill` starts the session review - it gathers the session
 
 ## License
 
-MIT - see `LICENSE`.
+MIT - see `LICENSE.md`.
 
 ## Credits
 

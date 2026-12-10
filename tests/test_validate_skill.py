@@ -32,7 +32,7 @@ def make_skill(root: Path, name: str = "sample-skill", **overrides: str) -> Path
         f'metadata:\n  version: "0.1.0"\n---\n\n# Sample\n',
     )
     (skill / "SKILL.md").write_text(frontmatter, encoding="utf-8")
-    for filename in ("AGENTS.md", "README.md", "LICENSE"):
+    for filename in ("AGENTS.md", "README.md", "LICENSE.md"):
         (skill / filename).write_text(f"# {filename}\n", encoding="utf-8")
     for directory in ("process", "scripts", "docs", "evals"):
         (skill / directory).mkdir()

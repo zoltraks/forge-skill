@@ -22,7 +22,7 @@ domain directories, prose style lives in `docs/STYLE.md`, the intake procedure i
 | `evals/`   | Behavioral regression prompts                        |
 
 Root files govern the repository: `SKILL.md`, `AGENTS.md`, `README.md`,
-`CHANGELOG.md`, `LICENSE`, `.gitignore`.
+`CHANGELOG.md`, `LICENSE.md`, `.gitignore`.
 
 `work/` is gitignored scratch. Its content never promotes into tracked files.
 
@@ -33,7 +33,7 @@ exception - and files and child directories do not mix without a recorded reason
 ## File Naming
 
 Authored filenames are lowercase kebab-case. Conventional uppercase names stay
-exempt - `README.md`, `LICENSE`, `SKILL.md`, `AGENTS.md`, `CHANGELOG.md`, and the
+exempt - `README.md`, `LICENSE.md`, `SKILL.md`, `AGENTS.md`, `CHANGELOG.md`, and the
 governance documents under `docs/`.
 
 Procedure and rule documents carry at least two words in `<domain>-<role>` or

@@ -81,4 +81,4 @@ Do not claim validation that did not run.
 
 Report what passed and what was skipped.
 
-Never commit automatically - propose a one-sentence commit message per `AGENTS.md`.
+Never commit automatically - propose a commit message per `AGENTS.md`.

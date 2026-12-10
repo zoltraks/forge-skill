@@ -76,5 +76,14 @@ Shipped files never reference `work/` content.
 - In prose, prefer a comma or a period between clauses - a spaced hyphen (` - `) marks
   an aside or a definitional separator, never a clause join.
 - Do not claim validation that did not run.
-- Never commit automatically - propose a one-sentence commit message and let the user
-  commit.
+- Never commit automatically - propose a commit message and let the user commit.
+  Follow explicit instructions for the target repository, project, or skill first,
+  then inherit style from up to twenty recent subjects (`git log -20 --format=%s`).
+  Where neither overrides the default, write the message in English and keep the
+  subject short, ideally one sentence.
+  A single-sentence message has no trailing period.
+  When the commit includes a version update, start the subject with `Version <version>`.
+  When the message has more than one sentence, end every sentence with a period.
+  Put longer detail in a body separated from the subject by one blank line.
+  Use no type prefixes (`feat:`, `fix:`, `docs:`, `chore:`), no AI attribution or
+  co-author trailers, and no trailing newline.

@@ -11,7 +11,7 @@ compatibility: >-
   Remote sources and upstream checks require network access. Conversion may require a local
   converter.
 metadata:
-  version: "0.8.1"
+  version: "0.8.2"
   author: Filip Golewski
 ---
 
@@ -115,7 +115,7 @@ Each resource directory carries a `README.md` index naming every file with its l
 | `tests/`      | `tests/README.md`      | Unit tests and fixtures for the scripts       |
 | `work/`       | -                      | Gitignored run state, never shipped           |
 
-Repository files: `AGENTS.md` (maintenance entry point), `README.md` (human overview and directory tree), `CHANGELOG.md` (release history), `LICENSE` (MIT).
+Repository files: `AGENTS.md` (maintenance entry point), `README.md` (human overview and directory tree), `CHANGELOG.md` (release history), `LICENSE.md` (MIT).
 
 ## Boundaries
 

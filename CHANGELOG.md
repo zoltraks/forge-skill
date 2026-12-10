@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.8.2] - 2026-12-10
+
+### Changed
+
+- Forge intake separates user-visible skill shape - single skill or router for multiple skills - from the implementation layout profile and output placement, treats singular create-a-skill wording as already shape-decided, and uses plain-language shape questions only when the requested shape remains ambiguous.
+- Generated single and spec skills now use `LICENSE.md` as the standard license filename, with the template map, anatomy, validation contract, and regression expectations aligned.
+- Generated check suites now skip the git-whitespace step outside a git repository instead of reporting a false failure.
+- Commit-message guidance and generated skill templates now record the history-aware default contract: up to twenty recent subjects, `Version <version>` first for version updates, sentence punctuation rules, body separation, and no type prefixes or attribution trailers.
+
 ## [0.8.1] - 2026-12-09
 
 ### Added

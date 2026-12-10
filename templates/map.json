@@ -4,7 +4,7 @@
     "skill-agents.template": "AGENTS.md",
     "skill-readme.template": "README.md",
     "skill-changelog.template": "CHANGELOG.md",
-    "skill-license.template": "LICENSE",
+    "skill-license.template": "LICENSE.md",
     "skill-gitignore.template": ".gitignore",
     "skill-activation.template": "process/skill-activation.md",
     "exchange-procedure.template": "process/json-exchange.md",
@@ -40,7 +40,7 @@
   "spec": {
     "specification-router.template": "SKILL.md",
     "specification-readme.template": "README.md",
-    "skill-license.template": "LICENSE",
+    "skill-license.template": "LICENSE.md",
     "specification-evaluation.template": "evals/evals.json",
     "parallel-execution.template": "process/parallel-execution.md",
     "skill-housekeeping.template": "process/skill-housekeeping.md",

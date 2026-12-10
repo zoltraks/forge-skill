@@ -93,8 +93,8 @@ reporting - and the collection forwards that flag unchanged.
 - A gitignored `work/` directory holds local artifacts. Shipped files never reference it.
 - A change set bumps the member's version at most once between commits. The cadence and
   numbering format follow the member's own versioning document.
-- The agent never commits automatically - it proposes a one-sentence commit message and
-  leaves the commit to the user.
+- The agent never commits automatically - it proposes a commit message per the member's
+  `docs/CONTRIBUTING.md` and leaves the commit to the user.
 - Prose prefers a comma or period between clauses. A spaced hyphen marks an aside or a
   definitional separator, never a clause join.
 - Findings and shipped examples stay anonymized - no real names, paths, or project

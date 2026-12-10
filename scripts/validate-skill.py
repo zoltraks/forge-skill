@@ -102,7 +102,7 @@ REQUIRED_FILES = [
     "SKILL.md",
     "AGENTS.md",
     "README.md",
-    "LICENSE",
+    "LICENSE.md",
     "scripts/check-update.py",
     "scripts/check-all.py",
     "scripts/check-all.json",
@@ -142,7 +142,7 @@ WORKSPACE_REFERENCES = (
 
 # Conventional names exempt from the two-word advisory.
 NAMING_EXEMPTIONS = {
-    "SKILL.md", "AGENTS.md", "README.md", "CHANGELOG.md", "LICENSE",
+    "SKILL.md", "AGENTS.md", "README.md", "CHANGELOG.md", "LICENSE.md",
     "STYLE.md", "VERSIONING.md", "MAINTENANCE.md", "CONTRIBUTING.md",
     "SECURITY.md", "COPYRIGHTS.md",
 }

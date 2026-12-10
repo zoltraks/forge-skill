@@ -67,7 +67,7 @@ A compatible member carries:
 - `scripts/validate-skill.py` - the member's own validator.
 - `evals/evals.json` - `{ "skill_name": "<name>", "evals": [...] }` with integer ids, prompts, and expectations.
 - Governance set under `docs/`: `STYLE.md`, `VERSIONING.md`, `MAINTENANCE.md`, `CONTRIBUTING.md`, `SECURITY.md`, `README.md`.
-- `README.md`, `CHANGELOG.md`, `LICENSE`, `.gitignore` with `/work` excluded.
+- `README.md`, `CHANGELOG.md`, `LICENSE.md`, `.gitignore` with `/work` excluded.
 
 ## Review And Interaction Modes
 
