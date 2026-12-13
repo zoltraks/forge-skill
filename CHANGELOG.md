@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.8.3] - 2026-12-13
+
+### Changed
+
+- The skill hygiene reference gains a host adapter and delegated agent check class covering adapter metadata, agent pair contracts, boundary conflicts between a route and a read-only agent, sibling description overlap, phantom flags, and restated owners.
+
 ## [0.8.2] - 2026-12-10
 
 ### Changed

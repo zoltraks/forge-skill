@@ -99,6 +99,19 @@ The signal fires only on unguarded hand synchronization between authoritative co
 
 A pairing the owning contract itself mandates classifies `FALSE_POSITIVE` the same way - a registration rule that requires an index and a tree to update in one change set produces "keep in sync" instructions that state the contract, and the same words carried into a scope file that teaches the convention to other repositories are that convention applied, not a defect.
 
+### Host Adapters And Delegated Agents
+
+A repository that serves several hosts keeps one canonical skill set and thin per-host adapters, plus agent definitions that pair across hosts.
+
+Check these pairs mechanically before judging prose:
+
+- **Adapter metadata** - each adapter carries the canonical `name` and `description` verbatim and only a pointer body.
+- **Agent pairs** - the per-host definitions of one logical agent carry the same behavioral contract, the same scope, and equal permission boundaries, and a host that cannot enforce a boundary says so instead of implying it.
+- **Boundary against the route** - a skill route that asks a delegated read-only agent to run a command that writes (a log, a git config entry, a fetch) is a hard contradiction, so the parent supplies that evidence instead.
+- **Sibling descriptions** - skills that claim the same trigger word, such as `ready`, name which one wins and carry a near-miss exclusion.
+- **Phantom flags** - every command, flag, path, and numbered rule a skill names exists today, verified by running the tool's help or opening the file, because a promised route to a missing flag is a behavioral defect.
+- **Restated owners** - a skill step list that restates a project document is a single-ownership finding, so one side becomes the pointer and the claims it makes about a tool's side effects are checked against the tool.
+
 ### Workspace References
 
 A `work/` path inside a shipped file divides by direction.
