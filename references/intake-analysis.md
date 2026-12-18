@@ -9,6 +9,19 @@
 Load this file when a trace result needs explaining or a host rule needs checking.
 The facts were checked against the vendors' documentation on 2026-11-28 unless a row carries a later retrieval date - recheck a fact before it decides a finding, because host behavior changes between releases.
 
+## Contents
+
+| Section                  | Line |
+|--------------------------|------|
+| Ambient Surfaces         | 25   |
+| Rule Activation Evidence | 42   |
+| Budgets                  | 66   |
+| Token Estimate           | 87   |
+| Diagram Limits           | 96   |
+| Sources                  | 106  |
+
+Read only the sections relevant to the task.
+
 ## Ambient Surfaces
 
 | Host        | Loaded at session start                                                                                                                                                                     | Loaded on demand                                                 |

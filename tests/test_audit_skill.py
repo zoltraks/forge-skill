@@ -268,12 +268,43 @@ class AuditSkillTests(unittest.TestCase):
                 "# Mapped\n\n## Contents\n\n| Section | Line |\n|---|---|\n| S0 | 10 |\n"
                 + "".join(f"## S{i}\n" + "body\n" * 30 for i in range(4)),
                 encoding="utf-8")
+            (skill / "process" / "sectioned.md").write_text(
+                "# Sectioned\n\nThis file is a sectioned reference - read the named section instead of loading it whole.\n"
+                + "".join(f"## S{i}\n" + "body\n" * 30 for i in range(4)),
+                encoding="utf-8")
             result = run_audit(str(skill), "--load-profile")
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
             self.assertIn("section_map process/long.md", result.stdout)
             self.assertIn("map=none", result.stdout)
             self.assertIn("map=load-note", result.stdout)
             self.assertIn("map=contents", result.stdout)
+            sectioned = next(row for row in result.stdout.splitlines()
+                             if "section_map process/sectioned.md" in row)
+            self.assertIn("map=load-note", sectioned)
+
+    def test_load_profile_marks_exemptions_and_largest_blocks(self) -> None:
+        with tempfile.TemporaryDirectory() as scratch:
+            skill = make_skill(Path(scratch))
+            (skill / "examples").mkdir()
+            artifact = "# Example\n" + "".join(
+                f"## S{i}\n" + "body\n" * 30 for i in range(4))
+            (skill / "examples" / "example.md").write_text(artifact, encoding="utf-8")
+            (skill / "references" / "template").mkdir(parents=True)
+            (skill / "references" / "template" / "layout.md").write_text(artifact, encoding="utf-8")
+            measured = "# Measured\n\n## S0\n" + "body\n" * 40 + "".join(
+                f"## S{i}\nbody\n" for i in range(1, 4)) + "## S4\n" + "body\n" * 60
+            (skill / "process" / "measured.md").write_text(measured, encoding="utf-8")
+            result = run_audit(str(skill), "--load-profile")
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            example = next(row for row in result.stdout.splitlines()
+                           if "section_map examples/example.md" in row)
+            self.assertIn("exempt=artifact-directory", example)
+            template = next(row for row in result.stdout.splitlines()
+                            if "section_map references/template/layout.md" in row)
+            self.assertIn("exempt=artifact-directory", template)
+            process = next(row for row in result.stdout.splitlines()
+                           if "section_map process/measured.md" in row)
+            self.assertIn('largest_block="S4" 61l/', process)
 
     def test_load_profile_recognizes_localized_contents_headings(self) -> None:
         with tempfile.TemporaryDirectory() as scratch:

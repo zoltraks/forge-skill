@@ -10,7 +10,16 @@ This file is the canonical definition of how a skill instructs its agent to ask 
 
 The housekeeping and healing procedures load it when an audit or repair reaches a question-surface finding.
 
-Read the sections the task needs - grep the `## ` heading for `Detection` or `Repair Shapes`.
+## Contents
+
+| Section              | Line |
+|----------------------|------|
+| The Contract         | 24   |
+| Detection            | 87   |
+| Repair Shapes        | 101  |
+| Confidence And Gates | 114  |
+
+Read only the sections relevant to the task.
 
 ## The Contract
 

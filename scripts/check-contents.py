@@ -37,7 +37,8 @@ H2_HEADING = re.compile(r"^##\s+(.+?)\s*$")
 HEADING = re.compile(r"^#{2,6}\s+(.+?)\s*$")
 ROW = re.compile(r"^\|\s*(.+?)\s*\|\s*(\d+)\s*\|")
 TABLE_ROW = re.compile(r"^\|")
-BASE_CONTENTS = {"Contents", "Spis treści", "Inhaltsverzeichnis"}
+FENCE = re.compile(r"^[ ]{0,3}(`{3,}|~{3,})")
+BASE_CONTENTS = {"Contents", "Spis treści", "Inhaltsverzeichnis", "Sommaire", "Tabla de contenidos"}
 BASE_LINE_COLUMNS = {"line", "wiersz", "zeile", "ligne", "línea", "linea"}
 BASE_EXCLUDED = {"work", ".git", "node_modules", "__pycache__"}
 
@@ -45,18 +46,22 @@ BASE_EXCLUDED = {"work", ".git", "node_modules", "__pycache__"}
 def fenced_flags(lines: list[str]) -> list[bool]:
     flags: list[bool] = []
     inside = False
-    marker = ""
+    fence_char = ""
+    fence_length = 0
     for line in lines:
-        stripped = line.lstrip()
-        if stripped.startswith("```") or stripped.startswith("~~~"):
-            token = stripped[:3]
-            if not inside:
-                inside = True
-                marker = token
-                flags.append(True)
-                continue
-            if token == marker:
-                inside = False
+        match = FENCE.match(line)
+        if match and not inside:
+            inside = True
+            fence_char = match.group(1)[0]
+            fence_length = len(match.group(1))
+            flags.append(True)
+            continue
+        if (match and inside and match.group(1)[0] == fence_char
+                and len(match.group(1)) >= fence_length
+                and not line[match.end():].strip()):
+            inside = False
+            fence_char = ""
+            fence_length = 0
             flags.append(True)
             continue
         flags.append(inside)
@@ -316,7 +321,13 @@ def main(argv=None) -> int:
         print(f"FAIL path does not exist: {root}")
         return 1
     targets = [root] if root.is_file() else markdown_files(root)
-    label_root = root if root.is_dir() else root.parent
+    label_root = root
+    if root.is_file():
+        label_root = root.parent
+        for candidate in (root.parent, *root.parents):
+            if (candidate / "SKILL.md").is_file() and (candidate / "scripts").is_dir():
+                label_root = candidate
+                break
     issues: list[str] = []
     notes: list[str] = []
     checked = 0

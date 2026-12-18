@@ -10,7 +10,22 @@ This file defines the required pipeline for every generation task.
 
 Follow it for "create a skill", "forge a skill from <source>", "create a skill collection", "generate from the analysis", and "resume the forge run".
 
-Read the sections the task needs - grep the `## ` heading for `Intake` or `Collection Mode`.
+## Contents
+
+| Section                      | Line |
+|------------------------------|------|
+| Intake                       | 30   |
+| Run State                    | 69   |
+| Phase 0: Initialization      | 86   |
+| Phase 1: Research Foundation | 94   |
+| Phase 2: Architecture Design | 108  |
+| Phase 3: Generation          | 129  |
+| Phase 4: Finalization        | 145  |
+| Collection Mode              | 151  |
+| Checkpoints                  | 161  |
+| Partial Runs                 | 172  |
+
+Read only the sections relevant to the task.
 
 ## Intake
 

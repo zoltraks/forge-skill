@@ -9,7 +9,19 @@
 This file defines the artifact Forge produces per layout profile - the profiles and selection rules live in `references/layout-profiles.md`.
 The templates themselves live in `templates/`, the canonical template-to-path map is `templates/README.md`.
 
-Read the sections the task needs - grep the `## ` heading for `Fill Rules` or `Render Discipline`.
+## Contents
+
+| Section                                | Line |
+|----------------------------------------|------|
+| Astra Profile - The Member Contract    | 26   |
+| Spec Profile - The Minimal Contract    | 58   |
+| Plugin Profile - Claude Code Packaging | 71   |
+| Collection Mode                        | 84   |
+| Fill Rules                             | 97   |
+| Compatibility Matrices                 | 110  |
+| Render Discipline                      | 148  |
+
+Read only the sections relevant to the task.
 
 ## Astra Profile - The Member Contract
 

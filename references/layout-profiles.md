@@ -10,7 +10,19 @@ A layout profile is the combination of a template set, a file contract, and a va
 
 Phase 0 resolves and records the profile, phase 2 designs against its file contract, phase 3 renders its template set, and phase 4 validates with the matching `--profile` of `scripts/validate-skill.py`.
 
-Read the sections the task needs - grep the `## ` heading for `Profiles` or `Harness Discovery`.
+## Contents
+
+| Section             | Line |
+|---------------------|------|
+| Profiles            | 27   |
+| Profile Contents    | 43   |
+| Plugin Verification | 61   |
+| Harness Discovery   | 81   |
+| Install Methods     | 103  |
+| Special Files       | 113  |
+| Portability Rule    | 124  |
+
+Read only the sections relevant to the task.
 
 ## Profiles
 

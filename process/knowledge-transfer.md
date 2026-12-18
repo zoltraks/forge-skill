@@ -12,6 +12,24 @@ Use it to improve Forge's knowledge about Agent Skill anatomy, generation, packa
 The operation changes Forge rule files only after extraction, verification, reconciliation, and approval.
 It does not create a new skill and does not use the source as input to a target project's skill.
 
+## Contents
+
+| Section                           | Line |
+|-----------------------------------|------|
+| When This Applies                 | 33   |
+| Inputs                            | 55   |
+| Source Capture And Trust Boundary | 72   |
+| Extraction                        | 96   |
+| Verification And Reconciliation   | 130  |
+| Adoption Plan                     | 163  |
+| Approval                          | 192  |
+| Apply                             | 207  |
+| Validate                          | 220  |
+| Report                            | 240  |
+| What Does Not Apply               | 256  |
+
+Read only the sections relevant to the task.
+
 ## When This Applies
 
 Use this procedure when a request asks to transfer, extract, feed, learn, or adopt knowledge from a named source into `forge-skill` or into the capabilities Forge uses to create, package, govern, or repair Agent Skills.

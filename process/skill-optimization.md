@@ -12,7 +12,17 @@ Follow it for requests like "optimize <skill>", "slim <skill>", "reduce
 <skill>'s context cost", "make <skill> lazy-load",
 or a scoped request like "compact <skill>'s evals" or "optimize <skill>'s evals.json".
 
-Read the sections the task needs - grep the `## ` heading for `Procedure` or `Collection Targets`.
+## Contents
+
+| Section             | Line |
+|---------------------|------|
+| When This Applies   | 27   |
+| Modes               | 45   |
+| Procedure           | 58   |
+| Collection Targets  | 150  |
+| What Does Not Apply | 160  |
+
+Read only the sections relevant to the task.
 
 ## When This Applies
 
@@ -69,7 +79,7 @@ When the evals surface is in scope, run `python3 <skill-root>/scripts/compact-ev
 
 When the run covers resource documents, also run `python3 <skill-root>/scripts/check-contents.py <target>` - its FAIL lines evidence stale or wrongly shaped Contents anchors, and its NOTE lines mark name-only maps the convention legitimately carries.
 
-The load profile's `section_maps` report marks each long resource file's map state - `none` entries surface in diagnosis as `missing-section-map` findings.
+The load profile's `section_maps` report marks each long resource file's map state - `none` entries without an `exempt` reason surface in diagnosis as `missing-section-map` findings, and the largest-block measurements evidence `oversize-section` findings.
 
 Record the baseline surfaces the profile reports: `description_chars`, router bytes and lines, per- `## ` section bytes, per-directory totals, and index presence, plus the baseline validation verdict.
 

@@ -10,7 +10,19 @@ Load this file in phase 2 when designing the generated skill's `evals/` set, and
 
 Evaluation is what grounds every later improvement - a generated skill ships a starter dataset, never an empty `evals/` shell.
 
-Read the sections the task needs - grep the `## ` heading for `Trigger Evals` or `Quality Gates`.
+## Contents
+
+| Section                       | Line |
+|-------------------------------|------|
+| Test-Case Anatomy             | 27   |
+| Schemas                       | 39   |
+| Running Evals                 | 62   |
+| Trigger Evals                 | 86   |
+| Security Guardrails           | 100  |
+| Generated-Output Verification | 113  |
+| Quality Gates                 | 144  |
+
+Read only the sections relevant to the task.
 
 ## Test-Case Anatomy
 

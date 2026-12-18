@@ -13,18 +13,20 @@ Load it whenever a housekeeping or healing run reaches the audit, plan, or apply
 
 ## Contents
 
-| Section                 | What it covers                                            |
-|-------------------------|-----------------------------------------------------------|
-| Behavioral Preservation | The prime rule - instruction, never behavior              |
-| Lifecycle States        | The five states an inventoried skill carries              |
-| Drift Classes           | Duplicate, stale, collision, and divergence kinds         |
-| Consistency Classes     | Contradictions, ownership, false-positive classes         |
-| Gap Classes             | Missing content, shared-surface drift, variance           |
-| Integrity Classes       | Remote fetches, corpora, tool claims, probes, test weight |
-| Deduplication Passes    | Exact, ownership, and semantic passes                     |
-| Token Budgets           | Per-layer budgets and description guidance                |
-| Confidence Matrix       | Confidence tiers and the apply-gate table                 |
-| Safety Rules            | Dry-run, archive, verify, and audit-log rules             |
+| Section                 | Line | What it covers                                            |
+|-------------------------|------|-----------------------------------------------------------|
+| Behavioral Preservation | 31   | The prime rule - instruction, never behavior              |
+| Lifecycle States        | 40   | The five states an inventoried skill carries              |
+| Drift Classes           | 54   | Duplicate, stale, collision, and divergence kinds         |
+| Consistency Classes     | 68   | Contradictions, ownership, false-positive classes         |
+| Gap Classes             | 149  | Missing content, shared-surface drift, variance           |
+| Integrity Classes       | 190  | Remote fetches, corpora, tool claims, probes, test weight |
+| Deduplication Passes    | 230  | Exact, ownership, and semantic passes                     |
+| Token Budgets           | 246  | Per-layer budgets and description guidance                |
+| Confidence Matrix       | 269  | Confidence tiers and the apply-gate table                 |
+| Safety Rules            | 298  | Dry-run, archive, verify, and audit-log rules             |
+
+Use the map to read the sections relevant to the task, unless the active procedure requires the whole file.
 
 ## Behavioral Preservation
 

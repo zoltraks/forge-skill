@@ -12,7 +12,18 @@ Follow it for assessment, cleanup, or combined improvement requests against an e
 
 A request to optimize a named skill's context cost - "optimize <skill>", "slim <skill>", "reduce <skill>'s token cost" - routes to `process/skill-optimization.md` instead.
 
-Read the sections the task needs - grep the `## ` heading for `Procedure` or `Collection Targets`.
+## Contents
+
+| Section             | Line |
+|---------------------|------|
+| When This Applies   | 28   |
+| Modes               | 51   |
+| Procedure           | 63   |
+| Collection Targets  | 156  |
+| Multi-Root          | 169  |
+| What Does Not Apply | 177  |
+
+Read only the sections relevant to the task.
 
 ## When This Applies
 

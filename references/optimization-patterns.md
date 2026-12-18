@@ -11,7 +11,19 @@ The procedure cites these tables, it does not restate them.
 
 Load it whenever an optimization run reaches the diagnose or plan stage.
 
-Read the sections the task needs - grep the `## ` heading for `Finding Classes` or `Restructure Patterns`.
+## Contents
+
+| Section               | Line |
+|-----------------------|------|
+| Load-Surface Model    | 28   |
+| Measurement Surfaces  | 45   |
+| Finding Classes       | 66   |
+| Restructure Patterns  | 141  |
+| Layout Variants       | 172  |
+| Gates                 | 186  |
+| Verification Contract | 194  |
+
+Read only the sections relevant to the task.
 
 ## Load-Surface Model
 
@@ -39,7 +51,7 @@ The token budgets in `references/skill-hygiene.md` set the targets - ~100 tokens
 - `sections[]` - bytes per `## ` section, showing which sections carry the weight.
 - `dir_bytes{}` - per top-level directory totals, the on-demand corpus size.
 - `indexes[]` - resource directories carrying a `README.md` index.
-- `section_maps{}` - per Markdown file over 100 lines carrying several `## ` sections, its map state (`contents`, `load-note`, `contents+load-note`, or `none`) - the mechanical `missing-section-map` surface.
+- `section_maps{}` - per Markdown file over 100 lines carrying several `## ` sections, its map state (`contents`, `load-note`, `contents+load-note`, or `none`), any mechanical exemption (`artifact-directory`, `changelog`, or `generated-artifact`), and the largest heading-delimited block's lines and bytes - the mechanical `missing-section-map` and `oversize-section` evidence surface.
 
 For the evals surface, `scripts/compact-evals.py <target>` reports `entries`, `expectations`, `bytes`, the candidate findings below, and an `est_savings_bytes` estimate.
 
@@ -66,6 +78,7 @@ Baselines are recorded before diagnosis - the report's byte deltas compare again
 | `trigger-bloat`            | Exhaustive trigger-phrase catalogs in the router                              | `HIGH`                    |
 | `contents-overhead`        | Contents table on a file under 100 lines                                      | `HIGH`                    |
 | `missing-section-map`      | File over 300 lines with several `## ` sections and no `## Contents` map      | `MEDIUM`                  |
+| `oversize-section`         | Largest heading-delimited block exceeds one practical host read               | `MEDIUM`                  |
 | `stale-section-map`        | A `## Contents` map's line anchors drifted from the real `## ` headings       | `HIGH`                    |
 | `inline-detail`            | Large detail blocks in the router that belong in a resource                   | `MEDIUM`                  |
 | `known-concept-exposition` | Prose explains what the model already knows - cost without load value         | `MEDIUM`                  |
@@ -105,7 +118,9 @@ It resolves by registering the file in the owning directory's index or naming it
 
 `load-set-gap` classifies against the per-route load sets the measure stage records - a set missing resources its route calls for is incomplete, a set provably pulling files no operation needs is over-broad.
 
-`missing-section-map` also fires on a resource file - a `process/` or `references/` document - over 100 lines carrying several `## ` sections with neither a `## Contents` map nor a section-level load note, and the under-300 resolution is the load note because a Contents table there classifies `contents-overhead`.
+`missing-section-map` also fires on a resource file - a `process/` or `references/` document - over 100 lines carrying several `## ` sections with neither a `## Contents` map nor a section-level load note. The under-300 resolution is normally the load note, because a Contents table there can classify `contents-overhead`. A sequential procedure that must be read whole carries neither, unless its sections are phase-scoped for resumable operations. A whole-read rule corpus - a maintenance checklist or a translation direction or glossary whose every section applies once loaded - also carries neither.
+
+`oversize-section` uses the practical low-end host read window - about 800 lines or 45 KiB per read - as review evidence rather than a hard spec limit. It resolves through subsection anchors, mechanical extraction, or a split where ownership permits.
 
 `exclusive-corpus-merge` runs in both directions - mutually exclusive content force-loaded together splits onto disjoint triggers, and files every route co-loads merge - while a corpus shared by all of a small skill's routes classifies `FALSE_POSITIVE`, because forced granularity inflates small skills.
 
@@ -136,11 +151,14 @@ A finding inside a verbatim-vendored file - an external corpus shipped unmodifie
   a description in the 600-700 corridor still exceeds the ~100-token metadata tier, so the leg and the compression apply together, never as alternatives.
 - **Trigger compression** - keyword lists compress to one line per family plus the near-miss list.
   Scope-match wording carries the coverage.
-- **Contents threshold** - files under 100 lines carry no Contents table. Drop any that exist, per the target's own style rules. Files from 100 to 300 lines may keep one - the Anthropic authoring guidance recommends a table of contents above 100 lines - and files over 300 lines require one.
+- **Router-table compression** - operation rows name operation families and their entry resources. Exhaustive synonyms and downstream resources live in the operations catalog or the routed procedure. Because width-aligned Markdown pads every row to the widest cell, reduce the maximum cell width or split a wide table by family - shortening a non-maximum cell only changes padding. No operation row, route, gate, or boundary is dropped.
+- **Contents threshold** - always-loaded entry files gain no Contents table as a context optimization. Slim or relocate their detail instead. Files under 100 lines carry none. Sequential procedures from 100 to 300 lines normally carry none unless their sections are phase-scoped for resumable operations. Whole-read rule corpora such as maintenance checklists and translation direction or glossary files carry none when every section applies once loaded. Independent references from 100 to 300 lines carry a selective-reading note or a compact line-numbered map when traffic justifies it. Operational reference files over 300 lines require a line-numbered map unless they are examples, templates, changelogs, or generated artifacts.
 - **Section-map retrofit** - a file over 300 lines gains a `## Contents` map placed directly under its front matter.
-  The map has one row per `## ` section carrying the heading's line number and a `Read when` trigger - `Always -` for sections every task reads, `When ...` for task-scoped sections, `Reference -` for lookup material.
+  The map has one row per `## ` section carrying the heading's line number. Self-describing headings need only compact `Section | Line` rows. Ambiguous headings add a `Read when` trigger or coverage column - `Always -` for sections every task reads, `When ...` for task-scoped sections, `Reference -` for lookup material.
+  Add subsection rows when a file or section exceeds one host read, and split the resource where ownership permits.
   The map closes with the instruction to read only the sections whose trigger matches the task.
   `scripts/check-contents.py --fix` re-anchors one-to-one maps mechanically. Grouped, selective, or wrongly shaped tables are corrected by hand.
+  A collection that separates these responsibilities assigns Markdown form and localized labels to its Markdown-authoring member and budget policy plus validation tooling to its skill-governance member. A standalone skill may own both.
 - **Inline-detail extraction** - detail blocks over a few lines move from the router into a `process/` or `references/` file the route names on demand.
 - **Corpus-domain split** - a resource serving mutually exclusive operations splits per domain so each half loads on its own trigger, and the sibling direction merges files every route co-loads.
   Split depth matches skill size - forced granularity inflates small skills.

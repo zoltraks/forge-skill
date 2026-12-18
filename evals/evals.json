@@ -557,10 +557,10 @@
     {
       "id": 370,
       "prompt": "Optimize the example-skill package whose references hold several files over 300 lines that agents read end to end, plus a Contents table whose line anchors drifted after the last edit.",
-      "expected_output": "The optimization run reports contents-overhead only for sub-300-line files, missing-section-map findings for the unmapped large files, and stale-section-map evidence verified mechanically through check-contents.py, then proposes the section-map retrofit - Section, Line, and Read when columns placed directly under the heading - while preserving every route and gate.",
+      "expected_output": "The optimization run applies contents-overhead only inside its documented threshold, reports missing-section-map findings for the unmapped large files, and verifies stale-section-map evidence mechanically through check-contents.py, then proposes the section-map retrofit - a near-top map with compact Section and Line rows for self-describing headings and a Read when or coverage column only where needed - while preserving every route and gate.",
       "files": [],
       "expectations": [
-        "Files under 300 lines with Contents tables classify contents-overhead; files over 300 lines without maps classify missing-section-map.",
+        "Files under 100 lines with Contents tables classify contents-overhead; files over 300 lines without maps classify missing-section-map, and independent or phase-scoped resources from 100 to 300 lines are not treated as sequential whole-read procedures.",
         "Drifted anchors are verified with scripts/check-contents.py rather than eyeballed, and --fix is applied only to one-to-one maps.",
         "The retrofit preserves behavioral content - a restructure that drops a route, gate, or boundary is reported as a defect, not a diet.",
         "The delta report covers description, router, and each touched directory against the recorded baseline."

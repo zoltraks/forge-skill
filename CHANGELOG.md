@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.8.4] - 2026-12-17
+
+### Changed
+
+- Skill optimization guidance adopts the tiered agent-navigation policy: compact line-numbered maps for independently read operational references, selective notes for smaller independent resources, and deliberate no-map treatment for always-loaded, sequential, whole-read, and exempt artifact files.
+- The shared contents checker recognizes localized Contents headings, resolves the owning skill root for single-file checks, and ignores nested fenced-code examples, while optimization regression expectations match the compact map policy.
+- Hidden Unicode detector tables now record invisible characters as escape sequences rather than literal control characters.
+
 ## [0.8.3] - 2026-12-13
 
 ### Changed
@@ -44,7 +52,7 @@
 
 ### Added
 
-- `scripts/trigger-rate.py` aggregates externally recorded trigger-run logs into train and validation rates and the best iteration without running an agent or model, while `evals/trigger-queries.json` ships Forge's own labeled positive and negative query suite; routing, registration, tests, and evals cover the workflow.
+- `scripts/trigger-rate.py` aggregates externally recorded trigger-run logs into train and validation rates and the best iteration without running an agent or model, while `evals/trigger-queries.json` ships Forge's own labeled positive and negative query suite. Routing, registration, tests, and evals cover the workflow.
 - `references/skill-hygiene.md` adds third-party-skill security finding classes for hidden instructions, exfiltration, credential access, privilege use, supply-chain fetches, obfuscation, and hidden Unicode channels.
 
 ### Changed

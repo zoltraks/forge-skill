@@ -8,7 +8,20 @@
 
 This file defines how Forge exposes its intake questions as JSON and how it consumes JSON answers.
 
-Read the sections the task needs - grep the `## ` heading for `When To Emit` or `Returned Document`.
+## Contents
+
+| Section             | Line |
+|---------------------|------|
+| When To Emit        | 26   |
+| JSON Mode Output    | 35   |
+| Emitted Document    | 57   |
+| Parameter Catalog   | 120  |
+| Returned Document   | 143  |
+| Autonomous Surfaces | 168  |
+| Authority           | 178  |
+| What Does Not Apply | 185  |
+
+Read only the sections relevant to the task.
 
 ## When To Emit
 

@@ -10,6 +10,20 @@ This file owns how Forge reports exact current context occupancy and evidence-ba
 Elapsed time, the operations table, the breakdown table, and the timing sentence stay in `process/operation-timing.md`.
 It never loads `process/json-exchange.md`.
 
+## Contents
+
+| Section               | Line |
+|-----------------------|------|
+| Trigger               | 27   |
+| Qualifying Evidence   | 46   |
+| Context Line          | 65   |
+| Context Summary Table | 74   |
+| Counters              | 95   |
+| Placement             | 104  |
+| What Does Not Apply   | 114  |
+
+Read only the sections relevant to the task.
+
 ## Trigger
 
 | Mode                      | Context line | Context summary table |

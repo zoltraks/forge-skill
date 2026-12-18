@@ -16,6 +16,24 @@ The agent owns the semantic half - each candidate rewrite and its requirement tr
 
 No script establishes semantic equivalence of natural-language instructions on its own, and regular-expression compression never substitutes for semantic editing.
 
+## Contents
+
+| Section                  | Line |
+|--------------------------|------|
+| When This Applies        | 37   |
+| Inputs                   | 51   |
+| Scope And Classification | 58   |
+| Semantic Rules           | 79   |
+| Structural Rules         | 107  |
+| Ambiguity And Conflicts  | 121  |
+| Formatting Contract      | 131  |
+| Procedure                | 145  |
+| Measurements             | 248  |
+| Report                   | 258  |
+| What Does Not Apply      | 270  |
+
+Read only the sections relevant to the task.
+
 ## When This Applies
 
 The request asks to optimize, tighten, condense, or clarify the prose of a named skill's or collection's documents, or to run the document optimizer on a named directory.

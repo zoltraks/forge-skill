@@ -10,7 +10,20 @@ A generated skill teaches the agent how to approach a class of problems, not wha
 
 Use the review below when designing a new skill, auditing an existing one, or verifying a patch.
 
-Read the sections the task needs - grep the `## ` heading for `Pattern Catalog` or `Context Economy`.
+## Contents
+
+| Section                      | Line |
+|------------------------------|------|
+| Operation Review             | 28   |
+| Procedures Over Declarations | 52   |
+| Specificity To Fragility     | 60   |
+| Defaults Not Menus           | 69   |
+| Pattern Catalog              | 75   |
+| Rule-Pack Indexing           | 94   |
+| Skill Granularity            | 102  |
+| Context Economy              | 113  |
+
+Read only the sections relevant to the task.
 
 ## Operation Review
 

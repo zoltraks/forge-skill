@@ -12,7 +12,18 @@ Follow it for requests like "repair <skill>", "heal <skill>", "fix the triggerin
 
 A request to improve forge-skill itself stays in maintenance mode - the session-review path in `process/session-review.md` owns it.
 
-Read the sections the task needs - grep the `## ` heading for `Safety Taxonomy` or `The Healing Loop`.
+## Contents
+
+| Section                | Line |
+|------------------------|------|
+| Safety Taxonomy        | 28   |
+| Healing Directives     | 43   |
+| The Healing Loop       | 51   |
+| External Verifiers     | 98   |
+| Continuous Improvement | 109  |
+| What Does Not Apply    | 123  |
+
+Read only the sections relevant to the task.
 
 ## Safety Taxonomy
 

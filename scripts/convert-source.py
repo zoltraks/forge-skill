@@ -28,7 +28,7 @@ from pathlib import Path
 
 DIRECT_FORMATS = {".md", ".markdown", ".txt", ".text"}
 CONVERTIBLE_FORMATS = {".pdf", ".epub", ".docx", ".pptx", ".html", ".htm", ".xlsx"}
-INVISIBLE_PATTERN = re.compile(r"[​-‏‪-‮\U000E0000-\U000E007F]")
+INVISIBLE_PATTERN = re.compile("[\u200b-\u200f\u202a-\u202e\U000e0000-\U000e007f]")
 SIZE_LIMIT_BYTES = 200 * 1024 * 1024
 
 

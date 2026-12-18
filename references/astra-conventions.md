@@ -10,7 +10,17 @@ This file defines the managed-member profile shipped with Forge.
 It is the authority for phase 2's compatibility matrix when the run's layout profile is `astra`.
 The profile set is defined in `references/layout-profiles.md`, and the minimal contract for the `spec` profile lives in `references/skills-specification.md`.
 
-Read the sections the task needs - grep the `## ` heading for `Repository Conventions` or `Collection Membership`.
+## Contents
+
+| Section                      | Line |
+|------------------------------|------|
+| Required Shared Surface      | 25   |
+| Review And Interaction Modes | 82   |
+| Repository Conventions       | 87   |
+| Collection Membership        | 104  |
+| Target Collections           | 119  |
+
+Read only the sections relevant to the task.
 
 ## Required Shared Surface
 

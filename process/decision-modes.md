@@ -11,7 +11,19 @@ Every operation-mode procedure resolves its question surfaces through this matri
 
 The session review uses this delivery contract and its own gate resolution in `process/session-review.md`.
 
-Read the sections the task needs - grep the `## ` heading for `The Matrix` or `Worked Examples`.
+## Contents
+
+| Section               | Line |
+|-----------------------|------|
+| Mode Selection        | 28   |
+| The Matrix            | 39   |
+| Resolution Precedence | 70   |
+| Autonomous Recording  | 82   |
+| Reporting Flags       | 95   |
+| Permission Boundary   | 105  |
+| Worked Examples       | 114  |
+
+Read only the sections relevant to the task.
 
 ## Mode Selection
 
