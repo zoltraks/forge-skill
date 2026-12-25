@@ -1062,6 +1062,29 @@
         "Type prefixes, AI attribution, author or co-author trailers, and trailing newlines are prohibited.",
         "Generated routing and maintenance text does not describe every commit message as necessarily one sentence."
       ]
+    },
+    {
+      "id": 412,
+      "prompt": "Create an astra-style skill for document translation management.",
+      "expected_output": "The generated member tree carries instructions/README.md rendered from instructions-index.template, and the generated SKILL.md routes both the instruction-list and instruction-application operations to it.",
+      "files": [],
+      "expectations": [
+        "instructions/README.md exists in the generated member and carries the inventory, application contract, and artifact conventions sections.",
+        "The generated router's operations table lists both the list and apply instruction-set rows.",
+        "The generated operations catalog carries the instruction-list row.",
+        "The generated resource map indexes the instructions/ directory."
+      ]
+    },
+    {
+      "id": 413,
+      "prompt": "In a generated astra skill, which instruction sets are available right after generation?",
+      "expected_output": "The generated instructions/README.md inventory starts empty, and the index explains that instruction documents register into it as the skill accretes them.",
+      "files": [],
+      "expectations": [
+        "The inventory table renders with no document rows at generation time.",
+        "The index explains the on-demand application contract: instruction documents never load during other operations.",
+        "Registration of new instruction documents points at the index table and the README.md tree mirror."
+      ]
     }
   ]
 }

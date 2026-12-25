@@ -14,12 +14,12 @@ The templates themselves live in `templates/`, the canonical template-to-path ma
 | Section                                | Line |
 |----------------------------------------|------|
 | Astra Profile - The Member Contract    | 26   |
-| Spec Profile - The Minimal Contract    | 58   |
-| Plugin Profile - Claude Code Packaging | 71   |
-| Collection Mode                        | 84   |
-| Fill Rules                             | 97   |
-| Compatibility Matrices                 | 110  |
-| Render Discipline                      | 148  |
+| Spec Profile - The Minimal Contract    | 59   |
+| Plugin Profile - Claude Code Packaging | 72   |
+| Collection Mode                        | 85   |
+| Fill Rules                             | 98   |
+| Compatibility Matrices                 | 111  |
+| Render Discipline                      | 149  |
 
 Read only the sections relevant to the task.
 
@@ -33,6 +33,7 @@ Read only the sections relevant to the task.
 | `CHANGELOG.md`                  | yes          | `skill-changelog`            |
 | `LICENSE.md`                    | yes          | `skill-license`              |
 | `.gitignore`                    | yes          | `skill-gitignore`            |
+| `instructions/README.md`        | yes          | `instructions-index`         |
 | `process/skill-activation.md`   | yes          | `skill-activation`           |
 | `process/json-exchange.md`      | yes          | `exchange-procedure`         |
 | `process/operation-timing.md`   | yes          | `operation-timing`           |

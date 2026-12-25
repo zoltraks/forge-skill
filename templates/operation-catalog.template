@@ -34,6 +34,7 @@ source width when the request's language changes the cell text.
 
 {{operation-catalog-table}}
 | knowledge transfer | Maintain | verified external-source knowledge adopted into this skill's rules |
+| instruction list   | Enable   | on-demand inventory of the ready-to-use agent instruction sets     |
 
 ## Response
 

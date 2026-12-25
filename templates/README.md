@@ -30,6 +30,7 @@ A `{{placeholder}}` is a named value, never logic - the renderer is a substituti
 | `skill-changelog.template`        | `CHANGELOG.md`                  |
 | `skill-license.template`          | `LICENSE.md`                    |
 | `skill-gitignore.template`        | `.gitignore`                    |
+| `instructions-index.template`     | `instructions/README.md`        |
 | `skill-activation.template`       | `process/skill-activation.md`   |
 | `exchange-procedure.template`     | `process/json-exchange.md`      |
 | `operation-timing.template`       | `process/operation-timing.md`   |

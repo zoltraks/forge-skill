@@ -18,19 +18,19 @@ metadata:
 
 ## Task Entry
 
-| Request | First step |
-|---------|------------|
-| Bare activation | Follow [activation](process/skill-activation.md) and wait for a task. |
-| List capabilities | Read the [operations catalog](process/operation-catalog.md). |
-| Perform a task | Choose the operation under [Operations](#operations). |
-| Develop this skill | Follow [development](process/skill-development.md) and the [repository instructions](AGENTS.md). |
-| Improvement mode | Apply lessons from the work through this skill's maintenance rules. |
-| Training mode | Apply adjustments in place, in this skill's instruction documents, as the need surfaces - never deferred to a later review. |
-| Review a session | Follow [session review](process/session-review.md). |
-| Timing or verbose | Follow [timing](process/operation-timing.md), plus [context usage](process/context-usage.md) for verbose - no JSON exchange. |
-| Context usage or its summary | Follow [context usage](process/context-usage.md) - no JSON exchange. |
-| JSON or diagnostic | Follow [JSON exchange](process/json-exchange.md) for pending questions, plus [timing](process/operation-timing.md) and [context usage](process/context-usage.md) for diagnostic. |
-| Working mode or update request | Run the [update check](process/skill-update.md) once per session. |
+| Request                        | First step                                                                                                                                                                       |
+|--------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Bare activation                | Follow [activation](process/skill-activation.md) and wait for a task.                                                                                                            |
+| List capabilities              | Read the [operations catalog](process/operation-catalog.md).                                                                                                                     |
+| Perform a task                 | Choose the operation under [Operations](#operations).                                                                                                                            |
+| Develop this skill             | Follow [development](process/skill-development.md) and the [repository instructions](AGENTS.md).                                                                                 |
+| Improvement mode               | Apply lessons from the work through this skill's maintenance rules.                                                                                                              |
+| Training mode                  | Apply adjustments in place, in this skill's instruction documents, as the need surfaces - never deferred to a later review.                                                      |
+| Review a session               | Follow [session review](process/session-review.md).                                                                                                                              |
+| Timing or verbose              | Follow [timing](process/operation-timing.md), plus [context usage](process/context-usage.md) for verbose - no JSON exchange.                                                     |
+| Context usage or its summary   | Follow [context usage](process/context-usage.md) - no JSON exchange.                                                                                                             |
+| JSON or diagnostic             | Follow [JSON exchange](process/json-exchange.md) for pending questions, plus [timing](process/operation-timing.md) and [context usage](process/context-usage.md) for diagnostic. |
+| Working mode or update request | Run the [update check](process/skill-update.md) once per session.                                                                                                                |
 
 Resolve the operation and target first.
 Read the selected procedure and its required resources as each phase begins.
@@ -70,13 +70,15 @@ approval or is skipped per the mode rules.
 | Request | Route |
 |---------|-------|
 {{operations-table}}
-| transfer or feed knowledge from a named source into this skill            | `process/knowledge-transfer.md`                   |
-| ask for parameters "as JSON" or name a `json` or diagnostic mode          | `process/json-exchange.md`                        |
-| name a timing, verbose, or informational mode                             | `process/operation-timing.md`                     |
-| name a context-usage mode or ask for the context usage summary            | `process/context-usage.md`                        |
-| check upstream for this skill                                             | Follow `process/skill-update.md`.                 |
-| list all operations or show all capabilities                              | `process/operation-catalog.md`                   |
-| change, extend, fix, or review this skill repository                      | `process/skill-maintenance.md` - maintenance mode |
+| transfer or feed knowledge from a named source into this skill   | `process/knowledge-transfer.md`                   |
+| ask for parameters "as JSON" or name a `json` or diagnostic mode | `process/json-exchange.md`                        |
+| list available agent instruction sets                            | `instructions/README.md`                          |
+| apply a named agent instruction set                              | `instructions/README.md`, then the named document |
+| name a timing, verbose, or informational mode                    | `process/operation-timing.md`                     |
+| name a context-usage mode or ask for the context usage summary   | `process/context-usage.md`                        |
+| check upstream for this skill                                    | Follow `process/skill-update.md`.                 |
+| list all operations or show all capabilities                     | `process/operation-catalog.md`                    |
+| change, extend, fix, or review this skill repository             | `process/skill-maintenance.md` - maintenance mode |
 
 ## Resource Map
 
@@ -84,13 +86,14 @@ Each resource directory carries a `README.md` index naming every file with its
 load trigger - consult the index when a route or procedure needs a name, never
 bulk-read a directory.
 
-| Path       | Index               | Contents                                      |
-|------------|---------------------|-----------------------------------------------|
-| `process/` | `process/README.md` | Procedures and shared contracts               |
-| `scripts/` | `scripts/README.md` | Mechanical tools - run them, do not read them |
-| `docs/`    | `docs/README.md`    | Repository governance                         |
-| `evals/`   | -                   | Behavioral regression prompts                 |
-| `work/`    | -                   | Gitignored run state, never shipped           |
+| Path            | Index                    | Contents                                                 |
+|-----------------|--------------------------|----------------------------------------------------------|
+| `process/`      | `process/README.md`      | Procedures and shared contracts                          |
+| `scripts/`      | `scripts/README.md`      | Mechanical tools - run them, do not read them            |
+| `docs/`         | `docs/README.md`         | Repository governance                                    |
+| `instructions/` | `instructions/README.md` | Ready-to-use agent instruction documents, on demand only |
+| `evals/`        | -                        | Behavioral regression prompts                            |
+| `work/`         | -                        | Gitignored run state, never shipped                      |
 {{resource-rows}}
 
 Repository files: `AGENTS.md` (maintenance entry point), `README.md` (human

@@ -15,10 +15,10 @@ The profile set is defined in `references/layout-profiles.md`, and the minimal c
 | Section                      | Line |
 |------------------------------|------|
 | Required Shared Surface      | 25   |
-| Review And Interaction Modes | 82   |
-| Repository Conventions       | 87   |
-| Collection Membership        | 104  |
-| Target Collections           | 119  |
+| Review And Interaction Modes | 85   |
+| Repository Conventions       | 90   |
+| Collection Membership        | 107  |
+| Target Collections           | 122  |
 
 Read only the sections relevant to the task.
 
@@ -76,6 +76,9 @@ A compatible member carries:
   `STATUS <verdict>` plus `key=value` lines, `tip_sha` / `tip_date` after upstream resolution, always exit 0, merge path via `git merge --ff-only <tip_sha>` gated on `ahead=0` and `dirty=no`.
 - `scripts/validate-skill.py` - the member's own validator.
 - `evals/evals.json` - `{ "skill_name": "<name>", "evals": [...] }` with integer ids, prompts, and expectations.
+- `instructions/README.md` - the instructions-repository index shipped by generation default: standalone ready-to-use agent instruction documents, applied only when the user names one, inventoried through the member's instruction-list operation.
+  Generated members carry the index with an empty inventory, and instruction documents register into it as the skill accretes them.
+  Members generated before this surface existed adopt it electively - the compatibility matrix does not gate on it.
 - Governance set under `docs/`: `STYLE.md`, `VERSIONING.md`, `MAINTENANCE.md`, `CONTRIBUTING.md`, `SECURITY.md`, `README.md`.
 - `README.md`, `CHANGELOG.md`, `LICENSE.md`, `.gitignore` with `/work` excluded.
 
