@@ -1,5 +1,25 @@
 # Changelog
 
+## [0.8.6] - 2026-12-25
+
+### Added
+
+- `docs/MAINTENANCE.md` gains the Change Coverage section: a requested change, adjustment, improvement, or extension first checks for existing full or partial coverage and extends the owning rule rather than duplicating it.
+
+### Fixed
+
+- `CHANGELOG.md` again carries an entry for every shipped version - the missing `[0.8.5]` section is restored and this repair is recorded under `[0.8.6]`.
+
+## [0.8.5] - 2026-12-25
+
+### Added
+
+- `templates/instructions-index.template` generates `instructions/README.md`, the member instructions-repository index for standalone agent instruction documents applied on demand; generation ships it with an empty inventory, members register documents into it as they accrete, and pre-existing members adopt it electively.
+
+### Changed
+
+- Skill routing directs instruction-list and named instruction-application requests to the instructions index, documents inventory, on-demand application, and artifact conventions across the template map, operation catalog, and member contract, and adds generation evals for the route.
+
 ## [0.8.4] - 2026-12-17
 
 ### Changed
