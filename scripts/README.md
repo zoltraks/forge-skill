@@ -28,6 +28,7 @@ The tools are self-contained single files, standard library only.
 | `check-contents.py`   | read-only*   | Verifies numeric `## Contents` line anchors, notes name-only maps, `--fix` re-anchors eligible tables                    |
 | `check-references.py` | read-only    | Verifies relative file references in rule documents resolve                                                              |
 | `check-skeleton.py`   | read-only    | Verifies shared process files carry their required sections                                                              |
+| `check-canonical.py`  | read-only    | Reports missing load-bearing contract markers in member copies of the canonical shared procedures                        |
 | `sync-shared.py`      | read-only*   | Reports drift of one or more named shared files across member checkouts, `--sync` writes canonical copies                |
 | `trigger-rate.py`     | read-only    | Aggregates recorded trigger-run JSONL logs into split rates and the best validation iteration                            |
 
@@ -69,6 +70,7 @@ Eval issues name the list position and add the eval `id` when the two differ.
 | `check-contents.py`   | pass           | issues found           | -                     |
 | `check-references.py` | pass           | issues found           | -                     |
 | `check-skeleton.py`   | inspected      | nothing inspectable    | usage error           |
+| `check-canonical.py`  | inspected      | nothing inspectable    | usage error           |
 | `sync-shared.py`      | inspected/done | refused                | usage error           |
 | `trigger-rate.py`     | aggregated     | no matching records    | usage error           |
 

@@ -39,7 +39,7 @@ A compatible member carries:
   Emission triggers are `json` or `diagnostic` mode or an explicit JSON request, never `verbose` alone.
   Context fields are `target`, `task`, `date`, `time`.
   Keys follow a fixed order (`id`, `question`, `answer`, `description`, optional `when`, `type`, `menu`, `open`, `default`), and types are `choice` / `selection` / `text`.
-  `Cancel` is always last and never default, both return forms are accepted (answer-filled document and `response` wrapper), and authority is presentation-only.
+  A decisive gate's menu ends with a cancel-class entry - last and never default - while a parameter-collection question whose empty answer applies meaningful defaults may omit it - both return forms are accepted (answer-filled document and `response` wrapper), and authority is presentation-only.
 - `process/operation-timing.md` - elapsed-time report armed by default on every operation with a `no timing` per-request opt-out: the member `SKILL.md` states the default directly, the response closes with `<description> operation took <m:ss>` as the final sentence, and a missing start clock closes with `<description> operation timing was not measured` instead.
   Operations past three minutes add a stage breakdown table, backgrounded commands get a ~60-second output heartbeat, and verbose reports carry an agent/model identity block resolved through the marker ladder.
   The operations table carries `Operation` and `Time` columns only.

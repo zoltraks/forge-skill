@@ -25,7 +25,7 @@
 
 ### Added
 
-- `templates/instructions-index.template` generates `instructions/README.md`, the member instructions-repository index for standalone agent instruction documents applied on demand; generation ships it with an empty inventory. Members register documents into it as they accrete, and pre-existing members adopt it electively.
+- `templates/instructions-index.template` generates `instructions/README.md`, the member instructions-repository index for standalone agent instruction documents applied on demand - generation ships it with an empty inventory. Members register documents into it as they accrete, and pre-existing members adopt it electively.
 
 ### Changed
 

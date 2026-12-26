@@ -18,7 +18,8 @@ A request to housekeep an external skill or collection routes to `process/projec
 4. Verify `metadata.version` moved for shipped changes since the last commit.
 5. Clean `work/` entries older than the session, and confirm no shipped file references `work/` or names another skill package.
 6. Validate: `scripts/validate-skill.py .`, `scripts/render-templates.py --self-test`, the tests under `tests/`, and `git diff --check`, plus an editorial Markdown battery on edited documents where the host provides one.
-7. Report findings as a proposal - housekeeping never commits.
+7. When a shared `process/` procedure was edited, run `scripts/check-canonical.py .` - the generation templates are canonical for the shared procedures, and every copy must keep their load-bearing contract markers.
+8. Report findings as a proposal - housekeeping never commits.
 
 ## What Does Not Apply
 
