@@ -84,9 +84,9 @@ Every member's session review accepts the shared decision modes and reporting fl
 
 The collection's own session review passes the selected decision mode and reporting flag down to every delegated member review.
 
-Members generated through Forge additionally document `fully autonomous` in
-`process/decision-modes.md` - zero question surfaces with safe skipping and partial
-reporting - and the collection forwards that flag unchanged.
+Members generated through Forge keep a single autonomous tier - `fully autonomous`
+wording resolves to `autonomous` in each member's `process/decision-modes.md` - and the
+collection forwards that flag unchanged.
 
 ## Repository Conventions
 

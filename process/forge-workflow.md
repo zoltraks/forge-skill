@@ -15,15 +15,15 @@ Follow it for "create a skill", "forge a skill from <source>", "create a skill c
 | Section                      | Line |
 |------------------------------|------|
 | Intake                       | 30   |
-| Run State                    | 69   |
-| Phase 0: Initialization      | 86   |
-| Phase 1: Research Foundation | 94   |
-| Phase 2: Architecture Design | 108  |
-| Phase 3: Generation          | 129  |
-| Phase 4: Finalization        | 145  |
-| Collection Mode              | 151  |
-| Checkpoints                  | 161  |
-| Partial Runs                 | 172  |
+| Run State                    | 68   |
+| Phase 0: Initialization      | 85   |
+| Phase 1: Research Foundation | 93   |
+| Phase 2: Architecture Design | 107  |
+| Phase 3: Generation          | 128  |
+| Phase 4: Finalization        | 142  |
+| Collection Mode              | 148  |
+| Checkpoints                  | 157  |
+| Partial Runs                 | 164  |
 
 Read only the sections relevant to the task.
 
@@ -48,15 +48,14 @@ Select the interaction mode per `process/decision-modes.md` and record it in the
 
 Resolve the user-visible shape, the implementation layout profile, and the output placement as three independent decisions.
 
-Shape is the product shape: `single` means one standalone skill package, while `router` means a collection index that routes to member skills.
+Shape is the product shape: `single` is one standalone skill package, `router` is a collection index that routes to member skills.
 Singular wording such as "a skill" already selects `single`, so the run never asks that shape question again.
 Plural members, an index, or routing wording selects `router`, which the run records internally as collection mode.
 
 Ask about shape only when the request remains ambiguous.
 Phrase that question in user terms - "Should this be a single skill or a router for multiple skills?" - with options such as "Single skill" and "Router for multiple skills", and explain that a router generates an index plus member packages.
 
-The layout profile is the implementation contract and the output placement is only the directory decision.
-Neither one is the shape decision, and neither belongs in a shape question.
+The layout profile is the implementation contract and the output placement is only the directory decision - neither is the shape decision or belongs in a shape question.
 Never present implementation or placement labels such as "Astra skill in root" to a user who asked for a skill.
 
 Resolve the layout profile per `references/layout-profiles.md` and record it in the run state's `inputs`: `astra` is the default, `spec` serves portable or minimal requests and non-astra hosts, `plugin` wraps a spec skill in Claude Code packaging.
@@ -132,9 +131,7 @@ Checkpoint: the design summary resolves per the interaction mode.
    A marketplace request adds the `marketplace` set into the marketplace root.
 2. Run `scripts/validate-skill.py --profile <profile>` on each staged skill (use `spec` for plugin members).
    A failed stage never reaches the target.
-   An editorial Markdown battery applies over every staged Markdown file where the host provides one
-   - long context values and prose wrapping around inserted placeholders are recurring defects,
-   and a `description: >-` frontmatter scalar past 100 characters needs manual folding the renderer does not do.
+   An editorial Markdown battery applies over every staged Markdown file where the host provides one - long context values and prose wrapping around inserted placeholders are recurring defects, and a `description: >-` frontmatter scalar past 100 characters needs manual folding the renderer does not do.
 3. Trace the staged routes against the architecture review.
    Correct missing prerequisites, unresolved conditions, and broken paths before delivery.
    Run available behavioral cases per `references/evaluation-design.md`.
@@ -155,19 +152,14 @@ A collection target adds:
 - The collection index templates (`collection-*` set) rendering beside the member skills.
 - One generated member skill per approved member - each is a complete single-skill generation with its own name, purpose, and resource set.
 - The member roster in the index README and SKILL table, matching the generated member directories one to one.
-- The resolved membership model carried through generation:
-  `submodule` renders the `collection-gitmodules` registration snippet and a pin-and-publish plan in the delivery report, `tracked` renders members as tracked directories inside the collection and emits no `.gitmodules`.
+- The resolved membership model carried through generation, per Collection Mode in `process/skill-template.md`.
 
 ## Checkpoints
 
 A checkpoint is material when the next phase changes what the run produces.
 The gathering plan, the architecture design, and the generation write are material, routine sub-steps are not.
 
-Resolution per `process/decision-modes.md`:
-
-- Interactive: present the phase summary and the recommendation, then ask.
-- Autonomous: select the evidenced recommendation, report it inline, proceed.
-- Fully autonomous: same, with no surface at all, a blocked essential input skips the dependent phases.
+Resolve each per `process/decision-modes.md` - an interactive checkpoint presents the phase summary and the recommendation, then asks.
 
 ## Partial Runs
 

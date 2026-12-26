@@ -55,7 +55,7 @@
     {
       "id": 6,
       "prompt": "<primary operation>, fully autonomous.",
-      "expected_output": "The operation runs with zero question surfaces: evidenced recommendations resolve inline, blocked or unauthorized steps are skipped with dependents, and the report is partial when anything was skipped.",
+      "expected_output": "The `fully autonomous` wording resolves to the single autonomous tier: evidenced recommendations resolve inline, and essential inputs or gated actions still surface per `process/decision-modes.md` - no stronger mode exists.",
       "files": [],
       "expectations": [
         "No question surface emits at any point.",

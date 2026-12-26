@@ -11,7 +11,7 @@ compatibility: >-
   Remote sources and upstream checks require network access. Conversion may require a local
   converter.
 metadata:
-  version: "0.8.6"
+  version: "0.8.7"
   author: Filip Golewski
 ---
 
@@ -54,7 +54,7 @@ Deliver pending questions in the selected interaction mode.
 
 ## Interaction Modes
 
-Interaction flags and gate resolution follow [decision modes](process/decision-modes.md), with interactive intake by default and an explicit `non-interactive` mode for reply-based decisions.
+Interaction flags and gate resolution follow [decision modes](process/decision-modes.md): interactive intake by default, explicit `non-interactive` for reply-based decisions.
 No interaction mode grants permission for network access, installation, overwrite, deletion, commit, or publication.
 A separately gated action still requires its own approval or is skipped per the mode rules.
 
@@ -88,7 +88,7 @@ Naming `no timing` or an equivalent opt-out disarms it for that request only.
 | check a skill against the generation contract                      | `scripts/validate-skill.py` with the resolved layout profile                                           |
 | audit or repair a skill's question-surface contract                | `process/project-housekeeping.md` or `process/skill-healing.md` + `references/interaction-contract.md` |
 | ask for parameters "as JSON" or name a `json` or diagnostic mode   | `process/json-exchange.md`                                                                             |
-| check upstream for this skill                                      | Follow `process/skill-update.md`.                                                                      |
+| check upstream for this skill                                      | `process/skill-update.md`                                                                              |
 | list all operations or show all capabilities                       | `process/operation-catalog.md`                                                                         |
 | name a timing, verbose, or informational mode                      | `process/operation-timing.md`                                                                          |
 | name a context-usage mode or ask for the context usage summary     | `process/context-usage.md`                                                                             |
@@ -102,7 +102,7 @@ Naming `no timing` or an equivalent opt-out disarms it for that request only.
 
 ## Resource Map
 
-Each resource directory carries a `README.md` index naming every file with its load trigger - consult the index when a route or procedure needs a name, never bulk-read a directory.
+Each resource directory's `README.md` index names every file with its load trigger - never bulk-read a directory.
 
 | Path          | Index                  | Contents                                      |
 |---------------|------------------------|-----------------------------------------------|

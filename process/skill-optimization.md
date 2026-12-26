@@ -19,8 +19,8 @@ or a scoped request like "compact <skill>'s evals" or "optimize <skill>'s evals.
 | When This Applies   | 27   |
 | Modes               | 45   |
 | Procedure           | 58   |
-| Collection Targets  | 150  |
-| What Does Not Apply | 160  |
+| Collection Targets  | 154  |
+| What Does Not Apply | 164  |
 
 Read only the sections relevant to the task.
 
@@ -101,6 +101,10 @@ Load `references/optimization-patterns.md` - it defines the load-surface model, 
 
 Classify every surfaced issue by finding class, and assign each a confidence per the matrix in `references/skill-hygiene.md`.
 
+Rank findings by the bytes a route actually loads, not by corpus size.
+Removing a duplicate between files that never load together saves maintenance effort, not context - report it as such.
+On a large target, read-only scouts may inventory separate areas. Verify each surprising or convention-breaking scout claim against the target's rules before planning on it.
+
 The evals finding classes apply when the evals surface is in scope - entry merges and suite compaction always take human approval per the apply-gate table.
 
 Structure that the target's own contract mandates is not a finding - recorded variance resolves `FALSE_POSITIVE` the same way it does in housekeeping.
@@ -122,7 +126,7 @@ A bare "audit" or "check" phrasing ends here - no mutation is proposed or applie
 On approval, apply only the approved items, and only through this order:
 
 1. Snapshot every file to be rewritten via `scripts/archive-skill.py snapshot <target> --archive-dir <dir> --apply` - the archive dir resolves per the target's own conventions.
-2. Apply the edit, then re-read the changed file to confirm the change landed.
+2. Apply the edit, then re-read the changed file to confirm the change landed. Update any generation template and test fixture that mirrors the file in the same change.
 3. Re-validate before the next mutation - the file may have changed since the diagnosis.
 
 Removals are archived, never deleted.

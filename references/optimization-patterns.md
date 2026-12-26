@@ -15,13 +15,14 @@ Load it whenever an optimization run reaches the diagnose or plan stage.
 
 | Section               | Line |
 |-----------------------|------|
-| Load-Surface Model    | 28   |
-| Measurement Surfaces  | 45   |
-| Finding Classes       | 66   |
-| Restructure Patterns  | 141  |
-| Layout Variants       | 172  |
-| Gates                 | 186  |
-| Verification Contract | 194  |
+| Load-Surface Model    | 29   |
+| Measurement Surfaces  | 46   |
+| Finding Classes       | 67   |
+| Restructure Patterns  | 142  |
+| Layout Variants       | 174  |
+| Gates                 | 188  |
+| Verification Contract | 196  |
+| Fleet Lessons         | 208  |
 
 Read only the sections relevant to the task.
 
@@ -159,6 +160,7 @@ A finding inside a verbatim-vendored file - an external corpus shipped unmodifie
   The map closes with the instruction to read only the sections whose trigger matches the task.
   `scripts/check-contents.py --fix` re-anchors one-to-one maps mechanically. Grouped, selective, or wrongly shaped tables are corrected by hand.
   A collection that separates these responsibilities assigns Markdown form and localized labels to its Markdown-authoring member and budget policy plus validation tooling to its skill-governance member. A standalone skill may own both.
+- **Shared-copy slimming** - when several packages carry copies of one procedure, compare the copies first. For copies that differ only in names, rewrite one canonical text with name placeholders, keep required headings and validator marker strings, substitute it mechanically into every copy, template, and test mirror, and run each package's validators. Reconcile copies that diverged further by hand, never by overwrite. Each package keeps its own copy - never extract a file that standalone packages would have to share.
 - **Inline-detail extraction** - detail blocks over a few lines move from the router into a `process/` or `references/` file the route names on demand.
 - **Corpus-domain split** - a resource serving mutually exclusive operations splits per domain so each half loads on its own trigger, and the sibling direction merges files every route co-loads.
   Split depth matches skill size - forced granularity inflates small skills.
@@ -202,3 +204,16 @@ A run is verified when:
   <detected>` pass as before, or better.
 - The byte delta per surface is reported against the recorded baseline - description, `SKILL.md`, and each touched directory.
 - An evals compaction verifies its coverage set - the behavioral surfaces each entry covered before the rewrite are enumerated, the compacted suite still covers all of them, and a compaction that drops coverage is a defect, not a diet.
+
+## Fleet Lessons
+
+Lessons recorded from the first full-collection optimization pass - they apply whenever several members or a whole collection is refactored in one operation.
+
+- Formatting-only drift masquerades as semantic drift. Hard-wrapped copies of the same text differ byte-wise from unwrapped ones, so strip wrapping and punctuation before measuring copy drift - byte or line similarity alone invents divergences that do not exist.
+- Exact validator markers are API contracts. When a checker matches literal phrases, table shapes, or section names, every condensation must keep those strings verbatim - treat them as load-bearing and test the checker before and after, not just the prose.
+- Templates and shipped copies need one canonical owner. When a procedure exists both as a generation template and as per-member files, one side drifts. Pick the template as canonical, regenerate or drift-check the copies, and never condense one side without the other.
+- Corpus reduction is not context reduction. Most duplication sits in files never loaded together, or in copies each skill needs to stand alone. Measure savings per route's load set, not per repository - a large corpus cut can save nothing at runtime, and a small one on a hot file can save a lot.
+- Self-containment trades duplication against lazy loads. Extracting shared text into a common file saves bytes only when the loading routes overlap. For hermetic files that copy alone into foreign projects, extraction is impossible by design.
+- Contents maps cost twice. Line-numbered contents tables cost tokens in every load and maintenance effort in every edit - keep them only where they steer partial reading, and re-anchor them mechanically after every edit.
+- Parallel member passes need atomic tasks and verification. Bounded per-member agents writing in parallel can die mid-write with valid-looking partial output. Snapshot dirty trees first, give each writer one atomic surface, read validator output rather than exit codes, and review semantics before the next wave.
+- Pre-existing and user edits are inputs, not noise. Classify uncommitted work before batch rewriting, and treat user edits made during the operation as authoritative - merge missing semantics into them instead of overwriting.

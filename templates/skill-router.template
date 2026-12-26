@@ -49,11 +49,10 @@ authoritative matrix is `process/decision-modes.md`.
 
 - **Interactive** (default) - recommendations are shown and material checkpoints ask.
 - **Non-interactive** - `non-interactive` presents each pending decision in prose or JSON and waits for an explicit reply without a host prompt.
-- **Autonomous** - `autonomous`, `automatic`, or `unattended` -
+- **Autonomous** - `autonomous`, `automatic`, `unattended`, or `fully autonomous` -
   evidenced recommendations apply without asking, essential inputs and gated
-  actions still surface.
-- **Fully autonomous** - `fully autonomous`, `no questions`, or `without asking` -
-  no question surfaces, blocked steps skip, and the result reports partial.
+  actions still surface. The skill keeps a single autonomous tier - `fully autonomous`,
+  `no questions`, and `without asking` resolve to it, no stronger mode exists.
 - **Verbose** - `verbose` adds options, evidence, trade-offs, and rejected
   alternatives to every decision report without changing selections or gates.
 

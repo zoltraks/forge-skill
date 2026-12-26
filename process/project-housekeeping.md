@@ -18,10 +18,10 @@ A request to optimize a named skill's context cost - "optimize <skill>", "slim <
 |---------------------|------|
 | When This Applies   | 28   |
 | Modes               | 51   |
-| Procedure           | 63   |
-| Collection Targets  | 156  |
-| Multi-Root          | 169  |
-| What Does Not Apply | 177  |
+| Procedure           | 57   |
+| Collection Targets  | 150  |
+| Multi-Root          | 163  |
+| What Does Not Apply | 171  |
 
 Read only the sections relevant to the task.
 
@@ -50,15 +50,9 @@ The target's own rules govern its files - this procedure governs how the houseke
 
 ## Modes
 
-The run resolves its question surfaces through `process/decision-modes.md`:
-
-- Interactive (default) - the audit report and every apply gate ask.
-- Autonomous - evidenced recommendations resolve inline, and each resolution is reported in the decisions list.
-- Fully autonomous - no question surface, every gate that cannot resolve is skipped with its dependents and the run is reported partial.
-- Verbose - every finding additionally reports evidence, alternatives, and rationale.
-
-No mode grants permission to delete, overwrite, commit, or publish.
-Mutations are separately gated actions, and in fully autonomous mode an unapproved mutation is skipped and reported, never performed.
+The run resolves its question surfaces, the audit report and every apply gate, through `process/decision-modes.md`.
+Under `verbose`, every finding additionally reports evidence, alternatives, and rationale.
+Mutations are separately gated actions.
 
 ## Procedure
 

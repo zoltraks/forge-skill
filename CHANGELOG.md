@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.8.7] - 2026-12-25
+
+### Changed
+
+- Instruction documents are condensed for agent context efficiency: the timing and context-usage procedures and their templates, `references/astra-conventions.md` section lists and context-evidence restatement, per-procedure mode and membership-model recaps, and router and hygiene prose.
+- `process/skill-optimization.md` and `references/optimization-patterns.md` add per-route ranking of findings, verification of scout claims, mirrored template and fixture updates, and the shared-copy slimming pattern.
+
+### Fixed
+
+- `README.md` no longer repeats `evidence-gated` in the Verbose mode row.
+
 ## [0.8.6] - 2026-12-25
 
 ### Added
@@ -14,7 +25,7 @@
 
 ### Added
 
-- `templates/instructions-index.template` generates `instructions/README.md`, the member instructions-repository index for standalone agent instruction documents applied on demand; generation ships it with an empty inventory, members register documents into it as they accrete, and pre-existing members adopt it electively.
+- `templates/instructions-index.template` generates `instructions/README.md`, the member instructions-repository index for standalone agent instruction documents applied on demand; generation ships it with an empty inventory. Members register documents into it as they accrete, and pre-existing members adopt it electively.
 
 ### Changed
 

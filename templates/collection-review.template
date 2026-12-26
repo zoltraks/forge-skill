@@ -14,9 +14,8 @@ lessons" aimed at the index.
 ## Modes
 
 `non-interactive`, `autonomous`, and `verbose` flags on the request apply to the root gates and are
-passed down to every delegated member review. A `fully autonomous` request resolves
-root gates with no question surfaces and skips - never grants - member actions that
-need permission.
+passed down to every delegated member review. `fully autonomous` wording resolves to
+the same autonomous tier - member actions that need permission are never granted.
 
 ## Procedure
 
@@ -48,7 +47,7 @@ Interactive mode uses the host's question mechanism when available, including wi
 
 Non-interactive mode presents the gate and choices in prose or JSON and awaits an explicit reply with the host prompt closed. Defaults, blank or omitted answers, and `Proceed` leave approval pending in both modes.
 
-Under autonomous mode, resolve to Apply with a recorded decision. Under fully autonomous mode, apply only when no permission boundary is crossed.
+Under autonomous mode, resolve to Apply with a recorded decision unless a permission boundary is crossed, which is reported instead.
 
 ### Apply And Validate
 

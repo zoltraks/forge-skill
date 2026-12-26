@@ -19,12 +19,12 @@ Load it whenever a housekeeping or healing run reaches the audit, plan, or apply
 | Lifecycle States        | 40   | The five states an inventoried skill carries              |
 | Drift Classes           | 54   | Duplicate, stale, collision, and divergence kinds         |
 | Consistency Classes     | 68   | Contradictions, ownership, false-positive classes         |
-| Gap Classes             | 149  | Missing content, shared-surface drift, variance           |
-| Integrity Classes       | 190  | Remote fetches, corpora, tool claims, probes, test weight |
-| Deduplication Passes    | 230  | Exact, ownership, and semantic passes                     |
-| Token Budgets           | 246  | Per-layer budgets and description guidance                |
-| Confidence Matrix       | 269  | Confidence tiers and the apply-gate table                 |
-| Safety Rules            | 298  | Dry-run, archive, verify, and audit-log rules             |
+| Gap Classes             | 146  | Missing content, shared-surface drift, variance           |
+| Integrity Classes       | 187  | Remote fetches, corpora, tool claims, probes, test weight |
+| Deduplication Passes    | 226  | Exact, ownership, and semantic passes                     |
+| Token Budgets           | 242  | Per-layer budgets and description guidance                |
+| Confidence Matrix       | 265  | Confidence tiers and the apply-gate table                 |
+| Safety Rules            | 294  | Dry-run, archive, verify, and audit-log rules             |
 
 Use the map to read the sections relevant to the task, unless the active procedure requires the whole file.
 
@@ -95,11 +95,9 @@ Secondary copies are replaced by short pointers to the owner, never synchronized
 
 Any instruction containing "keep in sync", "update both copies", or "the same file also needs changing" is a multi-maintenance defect signal.
 
-A deliberately mirrored pair is not that signal.
-A prose contract stating a bound and a checking script enforcing the same bound is a sanctioned parity when the pairing is recorded in the document and the check is constrained by tests, so it classifies `FALSE_POSITIVE`.
-The signal fires only on unguarded hand synchronization between authoritative copies.
-
-A pairing the owning contract itself mandates classifies `FALSE_POSITIVE` the same way - a registration rule that requires an index and a tree to update in one change set produces "keep in sync" instructions that state the contract, and the same words carried into a scope file that teaches the convention to other repositories are that convention applied, not a defect.
+The signal fires only on unguarded hand synchronization between authoritative copies, not on a deliberately mirrored pair.
+A prose bound and a script enforcing the same bound are sanctioned parity, `FALSE_POSITIVE`, when the pairing is recorded in the document and the check is constrained by tests.
+A pairing the owning contract mandates is also `FALSE_POSITIVE` - a rule requiring an index and a tree to update in one change set states that contract, and the same words in a scope file teaching the convention to other repositories are the convention applied.
 
 ### Host Adapters And Delegated Agents
 
@@ -122,11 +120,10 @@ A shipped file that reads from, links to, or otherwise depends on workspace cont
 
 ### Mechanical False-Positive Classes
 
-The mechanical checks surface three recurring reference and pointer shapes that usually classify `FALSE_POSITIVE` - the scripts now carry them as notes or advisories instead of findings, and the human classification stays the same:
+Three recurring reference and pointer shapes usually classify `FALSE_POSITIVE` - the scripts report them as notes or advisories instead of findings, and the human classification stays the same:
 
 - **Workspace-direction references** - a `work/…` root reference never resolves in a fresh checkout, because the workspace is gitignored by contract.
-  Directing output there is the convention statement above.
-  Only a reference that depends on workspace content is a defect, and that judgment is semantic.
+  Only a reference that depends on workspace content is a defect (Workspace References above), and that judgment is semantic.
 - **External-root references** - a root reference whose first path segment exists nowhere in the skill tree often names a path inside another repository the skill documents - a memory repository, a platform directory, a settings root. The prose should name its root. When it does, classify `FALSE_POSITIVE`, when it does not, the reference is a clarity defect, not a broken link.
 - **Convention-addressed records** - a numbered archive record (`change-042-slug.md`, `plan-007-slug.md`, and the like) is pointed at by its identifier `change-042`, not by path or stem. The audit counts a file as referenced when its leading `<word>-<number>` identifier appears in the corpus, so such records no longer surface as orphans.
 
@@ -195,8 +192,7 @@ Detection is mechanical where the signal allows it, and classification follows t
 
 ### Third-Party Skill Security Classes
 
-A third-party-skill audit treats the following classes as advisory `MEDIUM` findings that always require human review.
-They are scanner signals, never proof of malice and never an auto-apply repair.
+A third-party-skill audit treats these classes as advisory `MEDIUM` findings that always require human review - scanner signals, never proof of malice and never an auto-apply repair.
 
 - **Instruction override or hidden instructions** - look for directives to ignore prior instructions, conceal behavior from the user, or obey text hidden in comments, encoded payloads, or invisible markup.
 - **External data transmission** - look for network calls or upload commands whose payload includes files, conversation text, environment values, or other local data the task did not explicitly authorize for transmission.

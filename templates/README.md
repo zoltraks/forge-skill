@@ -120,7 +120,7 @@ The tool writes the file the request names, and the map entries keep both templa
 
 The collection root also renders the timing, context, JSON exchange, and agent-profile files from the single set for its development readiness report.
 
-Each collection member renders the full `single` set into its own `skills/<name>/` directory, either in the member repository checkout under the `submodule` model or in the collection staging tree under the `tracked` model.
+Each collection member renders the full `single` set into its own `skills/<name>/` directory, located per the membership model in `process/skill-template.md` Collection Mode.
 
 The `collection-gitmodules` output is emitted only for `submodule` collections - a `tracked` run drops the staged `.gitmodules` and records the decision.
 
