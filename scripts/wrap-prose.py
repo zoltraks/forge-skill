@@ -162,7 +162,7 @@ def main(path, width, payload_markdown, check_only):
         text, encoding = decode(raw)
     except UnicodeDecodeError:
         print(f"FAIL {path}: not decodable as UTF-8 or UTF-16, "
-              "check encoding first (see conventions/file-encoding.md)")
+              "check encoding first (see docs/STYLE.md)")
         return 1
     lines = text.replace("\r\n", "\n").split("\n")
 

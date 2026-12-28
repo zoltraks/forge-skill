@@ -79,6 +79,26 @@ class RenderTemplatesTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn("PASS", result.stdout)
 
+    def test_run_evals_template_matches_repository_script(self) -> None:
+        template = (TEMPLATES / "skill-run-evals.template").read_bytes()
+        script = (REPO_ROOT / "scripts" / "run-evals.py").read_bytes()
+        self.assertEqual(template, script)
+
+    def test_run_evals_script_embeds_no_workspace_paths(self) -> None:
+        for path in (TEMPLATES / "skill-run-evals.template",
+                     REPO_ROOT / "scripts" / "run-evals.py"):
+            source = path.read_text(encoding="utf-8")
+            for literal in ("work/", "skill-local", '"work"', "'work'"):
+                self.assertNotIn(literal, source, f"{path.name} embeds {literal}")
+            self.assertIn("--output", source)
+            self.assertIn("required", source)
+
+    def test_platform_notes_template_matches_repository_copy(self) -> None:
+        template = (TEMPLATES / "platform-install-notes.template").read_text(encoding="utf-8")
+        expected = template.replace("{{skill-name}}", "forge-skill")
+        actual = (REPO_ROOT / "platform" / "README.md").read_text(encoding="utf-8")
+        self.assertEqual(expected, actual)
+
     def test_render_stages_single_set(self) -> None:
         with tempfile.TemporaryDirectory() as scratch:
             scratch_dir = Path(scratch)
@@ -94,6 +114,8 @@ class RenderTemplatesTests(unittest.TestCase):
             self.assertTrue((staging / "SKILL.md").is_file())
             self.assertTrue((staging / "process" / "decision-modes.md").is_file())
             self.assertTrue((staging / "process" / "knowledge-transfer.md").is_file())
+            self.assertTrue((staging / "platform" / "README.md").is_file())
+            self.assertTrue((staging / "scripts" / "run-evals.py").is_file())
             self.assertFalse(target.exists(), "staging must not write the target")
 
     def test_render_writes_target_with_flag(self) -> None:
@@ -216,17 +238,31 @@ class RenderTemplatesTests(unittest.TestCase):
             claude = (profiles / "agent-claude.md").read_text(encoding="utf-8")
             self.assertIn("Never use `CODEX_THREAD_ID` to locate evidence", codex)
             self.assertIn("Never discover, read, or mine `.claude/projects` transcripts", claude)
+            # A pure render intentionally leaves the agent-written indexes and
+            # domain procedures to phase 3, so add the minimal evidenced files
+            # the synthetic architecture names before running the astra gate.
+            (target / "process" / "README.md").write_text(
+                "# Process\n\n| File | Role |\n|------|------|\n| `sample-thing.md` | Sample procedure |\n",
+                encoding="utf-8")
+            (target / "process" / "sample-thing.md").write_text(
+                "# Sample Thing\n\n## Purpose\n\nSynthetic procedure for renderer validation.\n",
+                encoding="utf-8")
+            (target / "scripts" / "README.md").write_text(
+                "# Scripts\n\n| Tool | Role |\n|------|------|\n| `run-evals.py` | Manual evaluation scaffold |\n",
+                encoding="utf-8")
             validator = subprocess.run(
                 [sys.executable, str(REPO_ROOT / "scripts" / "validate-skill.py"),
                  str(target)],
                 capture_output=True, encoding="utf-8", errors="replace", timeout=60,
             )
-            # Agent-written files (process/README.md etc.) are absent in a pure
-            # render, so structural failures are acceptable - placeholder and
-            # frontmatter failures are not.
-            for line in validator.stdout.splitlines():
-                self.assertNotIn("unresolved template placeholder", line)
-                self.assertNotIn("frontmatter", line)
+            self.assertEqual(validator.returncode, 0, validator.stdout + validator.stderr)
+            eval_listing = subprocess.run(
+                [sys.executable, str(target / "scripts" / "run-evals.py"), "--list"],
+                capture_output=True, encoding="utf-8", errors="replace", timeout=60,
+            )
+            self.assertEqual(eval_listing.returncode, 0, eval_listing.stdout + eval_listing.stderr)
+            self.assertIn("CASES", eval_listing.stdout)
+            self.assertIn("ARMS with_skill, without_skill", eval_listing.stdout)
 
     def test_knowledge_transfer_template_propagates(self) -> None:
         with tempfile.TemporaryDirectory() as scratch:
@@ -253,6 +289,175 @@ class RenderTemplatesTests(unittest.TestCase):
             self.assertIn("knowledge transfer", catalog)
             evals = (target / "evals" / "evals.json").read_text(encoding="utf-8")
             self.assertIn("process/knowledge-transfer.md", evals)
+
+    def render_spec_skill(self, scratch_dir: Path) -> Path:
+        context = self.write_context(scratch_dir)
+        target = scratch_dir / "sample-skill"
+        result = run_script(
+            "--context", str(context), "--target", str(target),
+            "--set", "spec", "--write",
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        return target
+
+    def test_rendered_spec_set_validates_with_platform_and_eval_artifacts(self) -> None:
+        with tempfile.TemporaryDirectory() as scratch:
+            target = self.render_spec_skill(Path(scratch))
+            self.assertTrue((target / "platform" / "README.md").is_file())
+            self.assertTrue((target / "scripts" / "run-evals.py").is_file())
+            self.assertIn("/work", (target / ".gitignore").read_text(encoding="utf-8"))
+            notes = (target / "platform" / "README.md").read_text(encoding="utf-8")
+            self.assertIn(".agents/skills/sample-skill/SKILL.md", notes)
+            self.assertIn("one level deep", notes)
+            self.assertNotIn("always_on", notes)
+            self.assertFalse(list(target.rglob("*.mdc")))
+            self.assertFalse(list(target.rglob("kilo.jsonc")))
+            validator = subprocess.run(
+                [sys.executable, str(REPO_ROOT / "scripts" / "validate-skill.py"),
+                 str(target), "--profile", "spec"],
+                capture_output=True, encoding="utf-8", errors="replace", timeout=60,
+            )
+            self.assertEqual(validator.returncode, 0, validator.stdout + validator.stderr)
+
+    def test_generated_run_evals_scaffolds_manual_harness(self) -> None:
+        with tempfile.TemporaryDirectory() as scratch:
+            target = self.render_spec_skill(Path(scratch))
+            runner = target / "scripts" / "run-evals.py"
+            source = runner.read_text(encoding="utf-8")
+            for forbidden in ("import requests", "import urllib", "import socket", "import subprocess"):
+                self.assertNotIn(forbidden, source)
+            listing = subprocess.run(
+                [sys.executable, str(runner), "--list"],
+                capture_output=True, encoding="utf-8", errors="replace", timeout=60,
+            )
+            self.assertEqual(listing.returncode, 0, listing.stdout + listing.stderr)
+            self.assertIn("CASES 2", listing.stdout)
+            self.assertIn("case 1:", listing.stdout)
+            self.assertIn("ARMS with_skill, without_skill", listing.stdout)
+            self.assertFalse((target / "work").exists())
+
+            scaffold = subprocess.run(
+                [sys.executable, str(runner), "--iteration", "3", "--output", "work/evals/iteration-3"],
+                capture_output=True, encoding="utf-8", errors="replace", timeout=60,
+            )
+            self.assertEqual(scaffold.returncode, 0, scaffold.stdout + scaffold.stderr)
+            iteration = target / "work" / "evals" / "iteration-3"
+            checklist = iteration / "eval-1" / "with_skill" / "grading-checklist.md"
+            self.assertTrue(checklist.is_file())
+            self.assertTrue((iteration / "eval-1" / "without_skill" / "grading-checklist.md").is_file())
+            self.assertTrue((iteration / "eval-1" / "prompt.md").is_file())
+            checklist_text = checklist.read_text(encoding="utf-8")
+            self.assertIn("Verdict: PASS or FAIL", checklist_text)
+            self.assertIn("Quoted evidence", checklist_text)
+            grading_path = iteration / "eval-1" / "with_skill" / "grading.json"
+            grading = json.loads(grading_path.read_text(encoding="utf-8"))
+            self.assertEqual(grading["schema"], "manual-eval-grading/1")
+            self.assertEqual(len(grading["assertions"]), 1)
+            self.assertIsNone(grading["assertions"][0]["verdict"])
+            readme = (iteration / "README.md").read_text(encoding="utf-8")
+            self.assertIn("No script in this scaffold calls a model API", readme)
+            tracking = json.loads((iteration / "arm-tracking.json").read_text(encoding="utf-8"))
+            self.assertEqual(tracking["schema"], "manual-eval-arms/1")
+            self.assertEqual(tracking["cases"]["1"]["arms"]["with_skill"]["status"], "pending")
+            self.assertEqual(tracking["cases"]["1"]["arms"]["without_skill"]["status"], "pending")
+
+    def test_generated_run_evals_preserves_records_and_contains_output(self) -> None:
+        with tempfile.TemporaryDirectory() as scratch:
+            scratch_dir = Path(scratch)
+            target = self.render_spec_skill(scratch_dir)
+            runner = target / "scripts" / "run-evals.py"
+            missing = subprocess.run(
+                [sys.executable, str(runner), "--iteration", "1"],
+                capture_output=True, encoding="utf-8", errors="replace", timeout=60,
+            )
+            self.assertEqual(missing.returncode, 1)
+            self.assertIn("--output is required", missing.stdout)
+            first = subprocess.run(
+                [sys.executable, str(runner), "--iteration", "1", "--output", "work/evals/iteration-1"],
+                capture_output=True, encoding="utf-8", errors="replace", timeout=60,
+            )
+            self.assertEqual(first.returncode, 0, first.stdout + first.stderr)
+            checklist = target / "work" / "evals" / "iteration-1" / "eval-1" / "with_skill" / "grading-checklist.md"
+            checklist.write_text("CUSTOM RECORD\n", encoding="utf-8")
+            second = subprocess.run(
+                [sys.executable, str(runner), "--iteration", "1", "--output", "work/evals/iteration-1"],
+                capture_output=True, encoding="utf-8", errors="replace", timeout=60,
+            )
+            self.assertEqual(second.returncode, 0, second.stdout + second.stderr)
+            self.assertIn("existing kept", second.stdout)
+            self.assertEqual(checklist.read_text(encoding="utf-8"), "CUSTOM RECORD\n")
+
+            marked = subprocess.run(
+                [sys.executable, str(runner), "--iteration", "1", "--output", "work/evals/iteration-1", "--mark",
+                 "1", "with_skill", "complete", "--note", "smoke run"],
+                capture_output=True, encoding="utf-8", errors="replace", timeout=60,
+            )
+            self.assertEqual(marked.returncode, 0, marked.stdout + marked.stderr)
+            tracking_path = target / "work" / "evals" / "iteration-1" / "arm-tracking.json"
+            tracking = json.loads(tracking_path.read_text(encoding="utf-8"))
+            record = tracking["cases"]["1"]["arms"]["with_skill"]
+            self.assertEqual(record["status"], "complete")
+            self.assertEqual(record["notes"], "smoke run")
+
+            third = subprocess.run(
+                [sys.executable, str(runner), "--iteration", "1", "--output", "work/evals/iteration-1"],
+                capture_output=True, encoding="utf-8", errors="replace", timeout=60,
+            )
+            self.assertEqual(third.returncode, 0, third.stdout + third.stderr)
+            tracking = json.loads(tracking_path.read_text(encoding="utf-8"))
+            self.assertEqual(tracking["cases"]["1"]["arms"]["with_skill"]["status"], "complete")
+
+            relative = subprocess.run(
+                [sys.executable, str(runner), "--output", "work/evals/custom"],
+                capture_output=True, encoding="utf-8", errors="replace", timeout=60,
+            )
+            self.assertEqual(relative.returncode, 0, relative.stdout + relative.stderr)
+            self.assertTrue((target / "work" / "evals" / "custom" / "arm-tracking.json").is_file())
+
+            outside = scratch_dir / "outside"
+            escaped = subprocess.run(
+                [sys.executable, str(runner), "--output", str(outside)],
+                capture_output=True, encoding="utf-8", errors="replace", timeout=60,
+            )
+            self.assertEqual(escaped.returncode, 1)
+            self.assertIn("inside the skill directory", escaped.stdout)
+            self.assertFalse(outside.exists())
+
+    def test_plugin_payload_carries_spec_platform_and_eval_artifacts(self) -> None:
+        with tempfile.TemporaryDirectory() as scratch:
+            scratch_dir = Path(scratch)
+            context = self.write_context(scratch_dir, {
+                "plugin-name": "sample-plugin",
+                "plugin-version": "0.1.0",
+                "plugin-description": "Synthetic plugin package for tests.",
+                "plugin-author": "Test Author",
+            })
+            plugin_root = scratch_dir / "sample-plugin"
+            plugin = run_script(
+                "--context", str(context), "--target", str(plugin_root),
+                "--set", "plugin", "--write",
+            )
+            self.assertEqual(plugin.returncode, 0, plugin.stdout + plugin.stderr)
+            manifest_path = plugin_root / ".claude-plugin" / "plugin.json"
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            self.assertEqual(manifest["name"], "sample-plugin")
+            self.assertEqual(manifest["version"], "0.1.0")
+            self.assertEqual(manifest["author"]["name"], "Test Author")
+            payload = plugin_root / "skills" / "sample-skill"
+            spec = run_script(
+                "--context", str(context), "--target", str(payload),
+                "--set", "spec", "--write",
+            )
+            self.assertEqual(spec.returncode, 0, spec.stdout + spec.stderr)
+            self.assertTrue((payload / "platform" / "README.md").is_file())
+            self.assertTrue((payload / "scripts" / "run-evals.py").is_file())
+            self.assertTrue((payload / ".gitignore").is_file())
+            validator = subprocess.run(
+                [sys.executable, str(REPO_ROOT / "scripts" / "validate-skill.py"),
+                 str(payload), "--profile", "spec"],
+                capture_output=True, encoding="utf-8", errors="replace", timeout=60,
+            )
+            self.assertEqual(validator.returncode, 0, validator.stdout + validator.stderr)
 
     def test_collection_set_renders(self) -> None:
         with tempfile.TemporaryDirectory() as scratch:

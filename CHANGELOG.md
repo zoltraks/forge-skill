@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.8.8] - 2026-12-26
+
+### Added
+
+- `references/mcp-integration.md` - the access-versus-know-how decision rule for MCP-versus-skill placement, the credential and tool-description anti-patterns, fully qualified MCP tool references, and SEP-2640 MCP-served-skills awareness, routed from the forge workflow's architecture phase.
+- `references/evaluation-design.md` gains the model and host matrix: the paired eval protocol runs on every target model and host the user names with a five-host minimum matrix, and per-host divergences are recorded in the eval iteration notes rather than averaged away.
+- `scripts/validate-skill.py` and `templates/skill-validator.template` gain an adversarial frontmatter audit covering instruction-like description text, hidden Unicode channels, ASCII homoglyph risks, and description and compatibility length enforcement.
+- `process/forge-workflow.md` gains a risk-tier security-vetting gate over staged and final generated output, covering bundled scripts, network behavior, hardcoded credentials, filesystem escapes, safety-bypass directives, and MCP references before delivery.
+- `templates/platform-install-notes.template` emits verified `.agents/skills` placement guidance into generated astra and spec skills, with plugin payloads inheriting the spec artifact, while unverified host conversion mechanics stay out.
+- `templates/skill-run-evals.template` emits `scripts/run-evals.py`, a standard-library manual-harness scaffold that enumerates paired eval cases, creates with-skill and without-skill arm records, tracks arm state through `--mark`, and writes machine-readable grading scaffolds and checklists without model API calls.
+
+### Changed
+
+- `references/evaluation-design.md` loading is phase-scoped - phases 0-2 skip the Running Evals section, which first loads in phase 3 when behavioral cases run.
+- `references/platform-paths.md` no longer treats `always_on` as verified Antigravity activation evidence, matching the downloaded customization-discovery boundary.
+- `scripts/run-evals.py` and `platform/README.md` join the member surface as the canonical eval scaffold and install notes, the astra validator requires both artifacts, and generated check suites smoke the runner's `--list` surface.
+- The generated spec layout now carries `.gitignore` so the manual eval scaffold's default `work/` output stays untracked.
+
 ## [0.8.7] - 2026-12-25
 
 ### Changed

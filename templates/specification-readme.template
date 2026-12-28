@@ -4,13 +4,15 @@
 
 ## Install
 
-Copy this directory into your agent environment's skills location - for
-example `.claude/skills/{{skill-name}}/` for Claude Code project scope, or the
-discovery path your host documents.
+Copy this directory into your agent environment's skills location - for example `.claude/skills/{{skill-name}}/` for Claude Code project scope, or the discovery path your host documents.
+
+For hosts using the cross-tool layout, place the package at `.agents/skills/{{skill-name}}/SKILL.md` inside the project.
+See `platform/README.md` for the verified layout notes.
 
 ## Usage
 
 Activate through your agent environment's skill mechanism, then name the task.
+Use `python3 scripts/run-evals.py --list` to enumerate the manual evaluation cases and arms.
 
 ## License
 

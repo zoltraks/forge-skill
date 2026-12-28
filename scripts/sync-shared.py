@@ -15,6 +15,11 @@ With --sync the canonical bytes are written to every differing or absent
 member copy - the only writes this tool performs, and only on that explicit
 flag. A missing canonical copy is a hard error, never auto-created.
 
+The tool warns when the canonical content looks member-specific - template
+`{{markers}}` or a member name/id token - because verbatim sync would
+propagate the wrong name into sibling packages; render such files per
+member instead.
+
 Usage:
   python3 scripts/sync-shared.py <collection-root> <relpath> [<relpath> ...]
   python3 scripts/sync-shared.py <collection-root> <relpath> --canonical <member>
@@ -31,6 +36,7 @@ from __future__ import annotations
 
 import argparse
 import difflib
+import re
 import sys
 from pathlib import Path
 
@@ -64,6 +70,21 @@ def elect_canonical(copies: dict[str, bytes]) -> str:
     return min(copies, key=distance)
 
 
+def content_warnings(text: str, member_names: list[str]) -> list[str]:
+    warnings = []
+    if "{{" in text:
+        warnings.append("template markers present - render per member instead of syncing verbatim")
+    named = [
+        name for name in member_names
+        if re.search(rf"(?<![\w-]){re.escape(name)}(?![\w-])", text)
+    ]
+    if named:
+        warnings.append(
+            "names member(s) " + ", ".join(sorted(named))
+            + " - recipients inherit the wrong name; render per member")
+    return warnings
+
+
 def inspect(root: Path, relpath: str, canonical_name: str | None,
             sync: bool) -> int:
     members = member_roots(root)
@@ -89,6 +110,10 @@ def inspect(root: Path, relpath: str, canonical_name: str | None,
     canon_bytes = copies[canonical]
     print(f"file={relpath} canonical={canonical} members={len(members)} "
           f"carriers={len(copies)}")
+    for warning in content_warnings(
+            canon_bytes.decode("utf-8", errors="replace"),
+            [member.name for member in members]):
+        print(f"warning={relpath} {warning}")
     drift = 0
     for member in members:
         name = member.name

@@ -59,7 +59,7 @@ Run the skill-maintenance suite before proposing a change:
 python3 scripts/check-all.py
 ```
 
-The suite covers table formatting, skill validation, references, contents, template rendering, unit tests, the update-tool smoke check, and git whitespace.
+The suite covers table formatting, the document battery, skill validation, the eval-harness smoke check, references, contents, template rendering, unit tests, the update-tool smoke check, and git whitespace.
 
 An editorial Markdown battery applies to every edited owned document where the host provides one - report it skipped otherwise.
 

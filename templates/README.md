@@ -57,23 +57,31 @@ A `{{placeholder}}` is a named value, never logic - the renderer is a substituti
 | `skill-update.template`           | `process/skill-update.md`       |
 | `skill-security.template`         | `docs/SECURITY.md`              |
 | `skill-evaluation.template`       | `evals/evals.json`              |
+| `platform-install-notes.template` | `platform/README.md`            |
 | `skill-updater.template`          | `scripts/check-update.py`       |
 | `skill-validator.template`        | `scripts/validate-skill.py`     |
+| `skill-run-evals.template`        | `scripts/run-evals.py`          |
 | `skill-check-all.template`        | `scripts/check-all.py`          |
 | `skill-check-all-config.template` | `scripts/check-all.json`        |
 
 The agent-written files beside them - `process/README.md`, `scripts/README.md`, domain `process/` and `references/` files - come from the rule map, not templates.
 
+The platform notes emit only mechanics verified for generation.
+The eval runner is a manual-harness scaffold and never calls a model API.
+
 ## Spec Set - Template To Output Map
 
-| Template                            | Output path        |
-|-------------------------------------|--------------------|
-| `specification-router.template`     | `SKILL.md`         |
-| `specification-readme.template`     | `README.md`        |
-| `skill-license.template`            | `LICENSE.md`       |
-| `specification-evaluation.template` | `evals/evals.json` |
+| Template                            | Output path            |
+|-------------------------------------|------------------------|
+| `specification-router.template`     | `SKILL.md`             |
+| `specification-readme.template`     | `README.md`            |
+| `skill-license.template`            | `LICENSE.md`           |
+| `specification-evaluation.template` | `evals/evals.json`     |
+| `skill-gitignore.template`          | `.gitignore`           |
+| `platform-install-notes.template`   | `platform/README.md`   |
+| `skill-run-evals.template`          | `scripts/run-evals.py` |
 
-The `spec` set emits the minimal spec-conformant package - no member-contract files.
+The `spec` set emits the portable spec-conformant package - no member-contract files.
 
 Domain directories are written by the agent beside the rendered set.
 
@@ -84,6 +92,7 @@ Domain directories are written by the agent beside the rendered set.
 | `plugin-manifest.template` | `.claude-plugin/plugin.json` |
 
 The `plugin` set renders into a plugin root whose `skills/<name>/` payload is a separate `spec` render.
+That payload carries the same platform notes and manual eval scaffold as every other `spec` render.
 
 The plugin packaging wraps the skill and never rewrites it.
 

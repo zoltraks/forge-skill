@@ -13,6 +13,11 @@
       "requires": ["{scripts}/validate-skill.py"]
     },
     {
+      "label": "eval harness smoke",
+      "command": ["{python}", "{scripts}/run-evals.py", "--list"],
+      "requires": ["{scripts}/run-evals.py"]
+    },
+    {
       "label": "check-update help",
       "command": ["{python}", "{scripts}/check-update.py", "--help"],
       "requires": ["{scripts}/check-update.py"]

@@ -6,7 +6,9 @@
 
 > **Key items:** test-case anatomy, run workspace, assertions and grading, trigger evals, quality gates, guardrails, claim extraction, sanitizer chains, tool fixtures
 
-Load this file in phase 2 when designing the generated skill's `evals/` set, and in phase 4 when advising the user how to exercise it.
+Load this file in phase 2 when designing the generated skill's `evals/` set, in phase 3 when cases run, and in phase 4 when advising the user how to exercise them.
+
+Phases 0-2 skip the Running Evals section - it is needed only when cases run, so phase 3 loads it for the behavioral runs.
 
 Evaluation is what grounds every later improvement - a generated skill ships a starter dataset, never an empty `evals/` shell.
 
@@ -14,13 +16,13 @@ Evaluation is what grounds every later improvement - a generated skill ships a s
 
 | Section                       | Line |
 |-------------------------------|------|
-| Test-Case Anatomy             | 27   |
-| Schemas                       | 39   |
-| Running Evals                 | 62   |
-| Trigger Evals                 | 86   |
-| Security Guardrails           | 100  |
-| Generated-Output Verification | 113  |
-| Quality Gates                 | 144  |
+| Test-Case Anatomy             | 29   |
+| Schemas                       | 41   |
+| Running Evals                 | 64   |
+| Trigger Evals                 | 107  |
+| Security Guardrails           | 121  |
+| Generated-Output Verification | 134  |
+| Quality Gates                 | 165  |
 
 Read only the sections relevant to the task.
 
@@ -63,6 +65,12 @@ The `astra` profile keeps the shared contract schema, which names the assertion 
 
 Run each case twice - once with the skill, once without (or against the previous version) - in a clean context per run.
 
+A generated skill carries `scripts/run-evals.py` as a manual-harness scaffold.
+It enumerates the cases, creates the paired arm directories, tracks arm state, and writes grading checklists.
+The operator can record arm progress through its `--mark` surface without changing the manual grading boundary.
+It never calls a model API, launches an agent, executes the skill, or grades output - the harness operator runs the prompts and records outcomes.
+The runner takes the output directory as a required `--output` argument rather than embedding a workspace path, and the generated skill's gitignored `work/` tree is the conventional target so the scaffold never escapes the package boundary.
+
 Organize results by iteration:
 
 ```
@@ -75,6 +83,7 @@ Organize results by iteration:
 ```
 
 `timing.json` records tokens and duration, `grading.json` records each assertion as PASS or FAIL with quoted evidence, `benchmark.json` aggregates pass rates and deltas, and a `feedback.json` per case captures human review notes.
+The generated skill-local scaffold mirrors this case and arm shape under the caller-supplied `--output` directory (conventionally `work/evals/`), with `grading.json` carrying the machine-readable assertion scaffold and the checklist acting as the manual pre-grading record.
 
 For routing and disclosure cases, record the selected operation and file-open order.
 Grade whether each applicable prerequisite was read before the dependent action.
@@ -82,6 +91,18 @@ Also record which later-phase or unrelated resources were opened early.
 Label walkthroughs as static checks and runtime traces as executed evidence.
 
 A with-skill gain is weighed against its token and time cost - a better result that triples cost is a different trade than a better result at the same cost.
+
+### Model And Host Matrix
+
+Skills act as additions to models, so a pass depends on the underlying model and on the host that loads the package - run the paired protocol on every target model and host the user names, with Claude Code, Devin, Codex, Kilo, and Antigravity as the minimum matrix.
+
+Within one host, cover the model tiers the user plans to run - a smaller model may need more guidance where a larger one is over-explained, so a pass on one tier proves nothing about the others.
+
+Record per-host divergences in the eval iteration notes: a case passing on one host and failing on another, a divergent file-open order, a host-specific resolution failure.
+
+Never average divergences into a cross-host aggregate - the aggregate hides the host-specific failure the matrix exists to catch.
+
+The model-tier guidance follows [the Anthropic authoring guide](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices.md), checked against a local snapshot taken on 2026-12-26.
 
 ## Trigger Evals
 

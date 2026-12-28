@@ -92,6 +92,7 @@ bulk-read a directory.
 | `docs/`         | `docs/README.md`         | Repository governance                                    |
 | `instructions/` | `instructions/README.md` | Ready-to-use agent instruction documents, on demand only |
 | `evals/`        | -                        | Behavioral regression prompts                            |
+| `platform/`     | `platform/README.md`     | Verified host install notes                              |
 | `work/`         | -                        | Gitignored run state, never shipped                      |
 {{resource-rows}}
 

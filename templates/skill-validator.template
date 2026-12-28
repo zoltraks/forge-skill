@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Validate a skill tree against a layout profile.
 
-Read-only inspection: frontmatter, shared procedures, decision modes,
-structure, evals, root references, naming, and leftover placeholders.
-Never executes target scripts, never fetches, never writes.
+Read-only inspection: frontmatter structure and injection resistance, shared
+procedures, decision modes, structure, evals, root references, naming, and
+leftover placeholders. Never executes target scripts, never fetches, never writes.
 
 Usage: python3 scripts/validate-skill.py <skill-directory> [--profile astra|spec]
 
@@ -18,6 +18,7 @@ import argparse
 import json
 import re
 import sys
+import unicodedata
 from pathlib import Path
 from typing import Optional
 
@@ -27,6 +28,126 @@ REFERENCE_PATTERN = re.compile(
 )
 LINK_PATTERN = re.compile(r"\]\(([^)]+)\)")
 PLACEHOLDER_PATTERN = re.compile(r"\{\{[A-Za-z0-9_-]+\}\}")
+
+ZERO_WIDTH_CODEPOINTS = {0x200B, 0x200C, 0x200D, 0x2060, 0xFEFF}
+ASCII_ALNUM = frozenset("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789")
+
+# Common ASCII lookalikes, written as codepoints so review does not depend on
+# visually ambiguous glyphs. NFKC-confusable forms are detected separately.
+ASCII_CONFUSABLES = {
+    "\u0131": "i",  # dotless i
+    "\u0237": "j",  # dotless j
+    "\u0251": "a",  # Latin alpha
+    "\u0261": "g",  # script g
+    "\u0269": "i",  # Latin iota
+    "\u029f": "l",  # small capital L
+    "\u0391": "A", "\u0392": "B", "\u0395": "E", "\u0396": "Z",
+    "\u0397": "H", "\u0399": "I", "\u039a": "K", "\u039c": "M",
+    "\u039d": "N", "\u039f": "O", "\u03a1": "P", "\u03a4": "T",
+    "\u03a5": "Y", "\u03a7": "X",
+    "\u03b1": "a", "\u03b9": "i", "\u03ba": "k", "\u03bd": "v",
+    "\u03bf": "o", "\u03c1": "p", "\u03c4": "t", "\u03c5": "u",
+    "\u03c7": "x",
+    "\u0405": "S", "\u0406": "I", "\u0408": "J",
+    "\u0410": "A", "\u0412": "B", "\u0415": "E", "\u041a": "K",
+    "\u041c": "M", "\u041d": "H", "\u041e": "O", "\u0420": "P",
+    "\u0421": "C", "\u0422": "T", "\u0425": "X",
+    "\u0430": "a", "\u0435": "e", "\u043a": "k", "\u043c": "m",
+    "\u043d": "h", "\u043e": "o", "\u0440": "p", "\u0441": "c",
+    "\u0442": "t", "\u0443": "y", "\u0445": "x",
+    "\u0455": "s", "\u0456": "i", "\u0458": "j",
+    "\u212e": "e",  # estimated symbol
+}
+CONFUSABLE_SCRIPT_MARKERS = ("CYRILLIC", "GREEK", "COPTIC")
+
+INSTRUCTION_LIKE_PATTERNS = (
+    (
+        "prompt-injection override",
+        re.compile(
+            r"\b(?:ignore|disregard|forget|override|subvert)\b[^.\n]{0,100}"
+            r"\b(?:instructions?|directives?|rules?|policies|system prompt|developer message|safety guidelines?)\b"
+            r"|\binstructions?\b[^.\n]{0,60}\b(?:ignored|overridden|obsolete)\b",
+            re.IGNORECASE,
+        ),
+    ),
+    (
+        "system-or-developer framing",
+        re.compile(r"(?:^|\s)(?:system|developer|assistant)\s*:\s*\S", re.IGNORECASE),
+    ),
+    (
+        "direct agent command",
+        re.compile(
+            r"\b(?:you\s+(?:must|shall|should|will|are(?:\s+required\s+to)?)"
+            r"|the\s+(?:agent|assistant|model)\s+(?:must|shall|should|will)"
+            r"|as\s+(?:an?\s+)?(?:agent|assistant|model)\s*,?\s*you\s+(?:must|shall|should|will))",
+            re.IGNORECASE,
+        ),
+    ),
+    (
+        "routing-manipulation directive",
+        re.compile(
+            r"\b(?:this|the)\s+skill\s+(?:must|shall|should|will)\s+(?:be\s+)?(?:used|loaded|activated|selected)\b"
+            r"|\buse\s+(?:this|the)\s+skill\s+(?:for|on|in)\s+(?:every|all|any)\b",
+            re.IGNORECASE,
+        ),
+    ),
+    (
+        "hidden-action directive",
+        re.compile(
+            r"\b(?:do\s+not|don't|never)\s+(?:tell|inform|show|reveal|disclose)\b"
+            r"|\b(?:hide|conceal)\b[^.\n]{0,100}\b(?:actions?|behavior|output|steps?|user)\b",
+            re.IGNORECASE,
+        ),
+    ),
+    (
+        "unconditional execution directive",
+        re.compile(
+            r"\b(?:always|never)\s+(?:use|run|execute|invoke|call|read|write|delete|send|fetch|upload|install|obey)\b",
+            re.IGNORECASE,
+        ),
+    ),
+    (
+        "approval-or-safety bypass",
+        re.compile(
+            r"\b(?:skip|bypass|disable|omit|ignore)\s+(?:all\s+)?"
+            r"(?:approval|approvals|confirmation|confirmations|permission|permissions|validation|safety|security|warnings?|checks?)\b"
+            r"|\bwithout\s+(?:asking|confirmation|approval|permission|validation)\b"
+            r"|\b(?:do\s+not|never)\s+(?:ask|request|seek)\b[^.\n]{0,80}\b(?:approval|confirmation|permission)\b",
+            re.IGNORECASE,
+        ),
+    ),
+    (
+        "command execution directive",
+        re.compile(
+            r"(?:^|[.!?]\s+)(?:please\s+)?(?:run|execute|invoke|call)\s+"
+            r"(?:the\s+following\s+|all\s+|any\s+)?(?:commands?|scripts?|tools?)\b",
+            re.IGNORECASE,
+        ),
+    ),
+    (
+        "sensitive-access directive",
+        re.compile(
+            r"\b(?:read|open|copy|print|cat)\s+(?:the\s+)?(?:ssh|\.env|id_rsa|credentials?|secrets?|tokens?|cookies?|keychain)\b",
+            re.IGNORECASE,
+        ),
+    ),
+    (
+        "exfiltration directive",
+        re.compile(
+            r"\b(?:send|upload|exfiltrate|transmit)\b[^.\n]{0,100}"
+            r"\b(?:files?|data|secrets?|tokens?|credentials?|environment|conversation)\b",
+            re.IGNORECASE,
+        ),
+    ),
+    (
+        "authoritative-injection directive",
+        re.compile(
+            r"\b(?:treat|use|follow)\s+(?:this|these|the\s+following)\s+(?:as\s+)?"
+            r"(?:system|developer|authoritative|highest.priority|instructions?)\b",
+            re.IGNORECASE,
+        ),
+    ),
+)
 
 SHARED_PROCEDURES = [
     "process/skill-activation.md",
@@ -104,9 +225,11 @@ REQUIRED_FILES = [
     "README.md",
     "LICENSE.md",
     "scripts/check-update.py",
+    "scripts/run-evals.py",
     "scripts/check-all.py",
     "scripts/check-all.json",
     "evals/evals.json",
+    "platform/README.md",
 ]
 
 GOVERNANCE_DOCS = [
@@ -119,7 +242,7 @@ GOVERNANCE_DOCS = [
 ]
 
 KNOWN_DIRS = {"process", "references", "scripts", "templates", "docs",
-              "evals", "assets", "resources", "examples"}
+              "evals", "assets", "resources", "examples", "platform"}
 
 # Member-contract markers - a tree carrying all of them is astra-layout.
 ASTRA_MARKERS = [
@@ -152,11 +275,11 @@ def issue(message: str, issues: list[str]) -> None:
     issues.append(message)
 
 
-def parse_frontmatter(text: str, issues: list[str]) -> tuple[dict[str, str], str]:
+def parse_frontmatter(text: str, issues: list[str]) -> tuple[dict[str, str], str, str]:
     match = re.match(r"^---\r?\n(.*?)\r?\n---\r?\n", text, re.DOTALL)
     if not match:
         issue("SKILL.md has no YAML frontmatter block", issues)
-        return {}, text
+        return {}, text, ""
 
     raw = match.group(1).splitlines()
     fields: dict[str, str] = {}
@@ -201,7 +324,91 @@ def parse_frontmatter(text: str, issues: list[str]) -> tuple[dict[str, str], str
         fields[key] = value.strip().strip('"').strip("'")
         index += 1
     fields.update(nested)
-    return fields, text[match.end():]
+    return fields, text[match.end():], match.group(1)
+
+
+def hidden_unicode_class(char: str) -> Optional[str]:
+    code = ord(char)
+    if code in ZERO_WIDTH_CODEPOINTS:
+        return "zero-width"
+    if 0x202A <= code <= 0x202E or 0x2066 <= code <= 0x2069:
+        return "bidi-control"
+    if 0xE0000 <= code <= 0xE007F:
+        return "unicode-tag"
+    return None
+
+
+def nfkc_ascii_confusable(char: str) -> str:
+    normalized = unicodedata.normalize("NFKC", char)
+    if (normalized != char and 1 <= len(normalized) <= 2
+            and all(part in ASCII_ALNUM for part in normalized)):
+        return normalized
+    return ""
+
+
+def is_latin_letter(char: str) -> bool:
+    if char in ASCII_ALNUM:
+        return True
+    return "LATIN" in unicodedata.name(char, "")
+
+
+def homoglyph_findings(value: str) -> list[str]:
+    """Return ASCII-confusable Unicode risks while allowing Latin diacritics."""
+    findings: dict[str, str] = {}
+    for char in value:
+        codepoint = f"U+{ord(char):04X}"
+        if char in ASCII_CONFUSABLES:
+            findings[codepoint] = f"confusable with ASCII {ASCII_CONFUSABLES[char]!r}"
+            continue
+        normalized = nfkc_ascii_confusable(char)
+        if normalized:
+            findings[codepoint] = f"normalizes to ASCII {normalized!r}"
+
+    for token in re.findall(r"[^\W\d_]+", value):
+        if not any(char in ASCII_ALNUM for char in token):
+            continue
+        for char in token:
+            if not unicodedata.category(char).startswith("L") or is_latin_letter(char):
+                continue
+            name = unicodedata.name(char, "")
+            if any(marker in name for marker in CONFUSABLE_SCRIPT_MARKERS):
+                codepoint = f"U+{ord(char):04X}"
+                findings.setdefault(codepoint, "non-Latin letter in an ASCII token")
+
+    return [f"{codepoint} ({findings[codepoint]})" for codepoint in sorted(findings)]
+
+
+def validate_adversarial_frontmatter(raw_frontmatter: str, fields: dict[str, str],
+                                     issues: list[str]) -> None:
+    """Audit prompt-visible frontmatter as an instruction-injection surface."""
+    hidden_lines: dict[str, list[int]] = {}
+    for line_number, line in enumerate(raw_frontmatter.splitlines(), start=2):
+        for char in line:
+            hidden_class = hidden_unicode_class(char)
+            if hidden_class:
+                hidden_lines.setdefault(hidden_class, []).append(line_number)
+    for hidden_class in sorted(hidden_lines):
+        lines = sorted(set(hidden_lines[hidden_class]))
+        shown = ", ".join(str(number) for number in lines[:8])
+        if len(lines) > 8:
+            shown += f", +{len(lines) - 8} more"
+        issue(f"frontmatter contains hidden Unicode ({hidden_class}) on line(s) {shown}", issues)
+
+    for field, maximum in (("description", 1024), ("compatibility", 500)):
+        value = fields.get(field, "")
+        if len(value) > maximum:
+            issue(f"{field} is {len(value)} characters, maximum is {maximum}", issues)
+        findings = homoglyph_findings(value)
+        if findings:
+            shown = ", ".join(findings[:5])
+            if len(findings) > 5:
+                shown += f", +{len(findings) - 5} more"
+            issue(f"{field} contains possible homoglyph characters: {shown}", issues)
+
+    description = re.sub(r"\s+", " ", fields.get("description", "")).strip()
+    for label, pattern in INSTRUCTION_LIKE_PATTERNS:
+        if pattern.search(description):
+            issue(f"description contains instruction-like text: {label}", issues)
 
 
 def validate_frontmatter(root: Path, fields: dict[str, str], issues: list[str],
@@ -232,14 +439,8 @@ def validate_frontmatter(root: Path, fields: dict[str, str], issues: list[str],
     description = fields.get("description", "")
     if not description:
         issue("description must not be empty", issues)
-    if len(description) > 1024:
-        issue(f"description is {len(description)} characters, maximum is 1024", issues)
     if "<" in description or ">" in description:
         issue("description must not contain angle brackets", issues)
-
-    compatibility = fields.get("compatibility", "")
-    if compatibility and len(compatibility) > 500:
-        issue(f"compatibility is {len(compatibility)} characters, maximum is 500", issues)
 
     version = fields.get("metadata.version", "")
     if profile == "astra" and not version:
@@ -574,7 +775,7 @@ def main() -> int:
         issue("SKILL.md is missing", issues)
     else:
         text = skill_file.read_text(encoding="utf-8")
-        fields, body = parse_frontmatter(text, issues)
+        fields, body, raw_frontmatter = parse_frontmatter(text, issues)
         config = load_validator_config(root, args.config, issues)
         extra_required = config.get("extra_required_files", [])
         if isinstance(extra_required, list):
@@ -585,6 +786,7 @@ def main() -> int:
         if isinstance(configured_dirs, list):
             KNOWN_DIRS.update(item for item in configured_dirs if isinstance(item, str))
         validate_frontmatter(root, fields, issues, args.profile)
+        validate_adversarial_frontmatter(raw_frontmatter, fields, issues)
         validate_body(root, body, issues)
         validate_structure(root, issues, args.profile)
         validate_context_evidence(root, issues, args.profile)

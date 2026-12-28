@@ -21,7 +21,8 @@
 ├── process/          # Procedures and shared contracts
 ├── scripts/          # Mechanical tools
 ├── docs/             # Governance documents
-└── evals/            # Behavioral regression prompts
+├── evals/            # Behavioral regression prompts
+└── platform/         # Verified host install notes
 ```
 
 ## Usage
@@ -29,6 +30,9 @@
 Activate through your agent environment's skill mechanism, then name the task.
 Every operation accepts `autonomous`, `fully autonomous`, and `verbose` flags -
 see `process/decision-modes.md`.
+
+See `platform/README.md` for verified host-placement notes.
+Use `python3 scripts/run-evals.py --list` to enumerate the manual evaluation cases and arms.
 
 ## License
 

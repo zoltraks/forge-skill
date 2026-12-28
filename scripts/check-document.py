@@ -18,8 +18,9 @@ of each checker separately:
                                   sentence-per-line default
     diff-content.py               runs only with --baseline
 
-The optional checks - --polish, --english, --consistency, --type, --parity,
-and --title-agreement - run the tools this skill declares under `optional` in
+The optional checks - --polish, --english, --german, --french, --spanish,
+--consistency, --type, --parity, and --title-agreement - run the tools this
+skill declares under `optional` in
 `scripts/document-checks.json`, which also names the per-document
 configuration file (`document_config`), the skill-root environment variable
 (`root_env`), and the repair tool (`fixer`). A check the skill does not
@@ -37,7 +38,7 @@ Passing a directory sweeps every ``*.md`` under it recursively - ``.git`` and
 workspace trees are skipped - running the same battery per file and closing
 with an aggregate verdict. Per-file arguments apply to every file.
         [--layout wrap|unwrap] [--split] [--polish] [--english]
-        [--consistency] [--type <slug-or-path>]
+        [--german] [--french] [--spanish] [--consistency] [--type <slug-or-path>]
         [--language <code-or-path>] [--baseline <file>] [--normalize-chars]
         [--parity <source.md>] [--terms <glossary.md> ...]
         [--expect-map <file> ...] [--eol lf|crlf] [--title-agreement]
@@ -188,6 +189,15 @@ def main(argv: list[str]) -> int:
                              "rule tables")
     parser.add_argument("--english", action="store_true",
                         help="also run the declared `english` lint with its "
+                             "rule tables")
+    parser.add_argument("--german", action="store_true",
+                        help="also run the declared `german` lint with its "
+                             "rule tables")
+    parser.add_argument("--french", action="store_true",
+                        help="also run the declared `french` lint with its "
+                             "rule tables")
+    parser.add_argument("--spanish", action="store_true",
+                        help="also run the declared `spanish` lint with its "
                              "rule tables")
     parser.add_argument("--consistency", action="store_true",
                         help="also run the declared `consistency` check for "
@@ -370,6 +380,18 @@ def check_one(target: Path, args, skill_root, checks: dict) -> int:
 
     if args.english:
         failures += run_optional("english", checks, skill_root, cwd,
+                                 [doc, *payload], rule_args=True)
+
+    if args.german:
+        failures += run_optional("german", checks, skill_root, cwd,
+                                 [doc, *payload], rule_args=True)
+
+    if args.french:
+        failures += run_optional("french", checks, skill_root, cwd,
+                                 [doc, *payload], rule_args=True)
+
+    if args.spanish:
+        failures += run_optional("spanish", checks, skill_root, cwd,
                                  [doc, *payload], rule_args=True)
 
     if args.consistency:

@@ -12,11 +12,14 @@ The layout profile decides which table applies - `references/layout-profiles.md`
 
 ## Universal - Every Profile
 
-| Component    | Role                                                            |
-|--------------|-----------------------------------------------------------------|
-| `SKILL.md`   | Router - frontmatter, modes, triggers, operations               |
-| `README.md`  | Human-facing overview - optional in `spec`, required in `astra` |
-| `LICENSE.md` | License text - optional in `spec`, required in `astra`          |
+| Component              | Role                                                                         |
+|------------------------|------------------------------------------------------------------------------|
+| `SKILL.md`             | Router - frontmatter, modes, triggers, operations                            |
+| `README.md`            | Human-facing overview - recommended in `spec`, required in `astra`           |
+| `LICENSE.md`           | License text - recommended in `spec`, required in `astra`                    |
+| `.gitignore`           | Runtime-work exclusion in generated `astra` and `spec` packages              |
+| `platform/README.md`   | Verified host-placement notes, never a host-specific conversion by guess     |
+| `scripts/run-evals.py` | Manual paired-eval scaffold - no model API, agent launch, or skill execution |
 
 Domain directories are evidence-justified in every profile:
 
@@ -64,6 +67,7 @@ The member contract on top of the universal set:
 | `process/README.md`             | Procedure index                                                |
 | `scripts/check-update.py`       | Explicit upstream check                                        |
 | `scripts/validate-skill.py`     | Read-only validator                                            |
+| `scripts/run-evals.py`          | Manual paired-eval scaffold                                    |
 | `scripts/README.md`             | Tool index                                                     |
 | `docs/` governance set          | STYLE, VERSIONING, MAINTENANCE, CONTRIBUTING, SECURITY, README |
 | `evals/evals.json`              | Behavioral regression prompts                                  |
@@ -76,7 +80,7 @@ A `plugin` package is a `spec` skill nested under `skills/<name>/` inside a Clau
 
 A minimal `astra` skill still carries every member-contract row - the shared contract is what makes it a collection member, and shrinking it breaks compatibility.
 
-A minimal `spec` skill is `SKILL.md` alone - everything else waits for evidence.
+The specification's minimum is `SKILL.md` alone, while Forge's generated `spec` package adds the contract artifacts named in `process/skill-template.md` and domain directories still wait for evidence.
 
 Every profile states its supported operations - `astra` members carry the catalog file, `spec` and `plugin` skills enumerate them in the router's operations table.
 

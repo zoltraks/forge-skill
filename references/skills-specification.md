@@ -48,7 +48,9 @@ That restriction is host-specific advice, not part of the portable specification
 A validator warning for those names is the follow-up when the validator gains an advisory severity.
 This host fact was checked against [the Anthropic authoring guide](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices.md) on 2026-12-07.
 
-Forge additionally rejects angle brackets in `description`, a portability precaution the specification's ecosystem recommends against injection into the system prompt.
+Forge treats frontmatter as an injection surface because hosts preload the `name` and `description` into their system prompts.
+
+Forge additionally rejects angle brackets in `description`, instruction-like description text, zero-width, Unicode-tag, or bidirectional-control characters, and ASCII homoglyph risks as portability and security precautions beyond the portable specification.
 
 Unrecognized top-level fields are rejected by strict validators.
 
@@ -94,4 +96,4 @@ Forge's own `scripts/validate-skill.py` covers the same surface locally - pass `
 
 ## Validation Points
 
-A conforming skill: frontmatter parses, `name` matches the directory and the naming pattern, `description` and `compatibility` respect their limits, and every referenced resource path resolves inside the skill directory.
+A conforming skill: frontmatter parses, `name` matches the directory and the naming pattern, `description` and `compatibility` respect their limits and adversarial-content rules, and every referenced resource path resolves inside the skill directory.

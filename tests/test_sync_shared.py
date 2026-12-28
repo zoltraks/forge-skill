@@ -113,6 +113,35 @@ class SyncSharedTests(unittest.TestCase):
             self.assertIn("file=scripts/tool.py", result.stdout)
             self.assertIn("file=process/shared.md", result.stdout)
 
+    def test_member_specific_content_warns(self) -> None:
+        with tempfile.TemporaryDirectory() as scratch:
+            root = make_collection(scratch)
+            make_member(root, "member-a", b"notes for the member-b package\n")
+            make_member(root, "member-b")
+            result = run_sync(str(root), SHARED)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertIn("warning=", result.stdout)
+            self.assertIn("member-b", result.stdout)
+            self.assertIn("render per member", result.stdout)
+
+    def test_template_markers_warn(self) -> None:
+        with tempfile.TemporaryDirectory() as scratch:
+            root = make_collection(scratch)
+            make_member(root, "member-a", b"name: {{skill-name}}\n")
+            make_member(root, "member-b")
+            result = run_sync(str(root), SHARED)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertIn("template markers", result.stdout)
+
+    def test_member_agnostic_content_does_not_warn(self) -> None:
+        with tempfile.TemporaryDirectory() as scratch:
+            root = make_collection(scratch)
+            make_member(root, "member-a")
+            make_member(root, "member-b")
+            result = run_sync(str(root), SHARED)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertNotIn("warning=", result.stdout)
+
     def test_relpath_escape_refused(self) -> None:
         with tempfile.TemporaryDirectory() as scratch:
             root = make_collection(scratch)

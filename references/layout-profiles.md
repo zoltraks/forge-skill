@@ -12,15 +12,16 @@ Phase 0 resolves and records the profile, phase 2 designs against its file contr
 
 ## Contents
 
-| Section             | Line |
-|---------------------|------|
-| Profiles            | 27   |
-| Profile Contents    | 43   |
-| Plugin Verification | 61   |
-| Harness Discovery   | 81   |
-| Install Methods     | 103  |
-| Special Files       | 113  |
-| Portability Rule    | 124  |
+| Section                     | Line |
+|-----------------------------|------|
+| Profiles                    | 28   |
+| Profile Contents            | 44   |
+| Plugin Verification         | 65   |
+| Harness Discovery           | 85   |
+| Platform Extension Emission | 109  |
+| Install Methods             | 125  |
+| Special Files               | 135  |
+| Portability Rule            | 146  |
 
 Read only the sections relevant to the task.
 
@@ -47,7 +48,10 @@ An ambiguous profile ask resolves per the active interaction mode.
 | `SKILL.md`                                                                                                                | router       | router       | inside `skills/<name>/` |
 | Domain dirs (`process/`, `references/`, `scripts/`, `assets/`)                                                            | as evidenced | as evidenced | inside `skills/<name>/` |
 | `evals/evals.json`                                                                                                        | astra schema | spec schema  | inside `skills/<name>/` |
-| `README.md`, `LICENSE.md`, `.gitignore`                                                                                   | yes          | optional     | plugin root             |
+| `scripts/run-evals.py`                                                                                                    | yes          | yes          | inside `skills/<name>/` |
+| `platform/README.md`                                                                                                      | yes          | yes          | inside `skills/<name>/` |
+| `README.md`, `LICENSE.md`, `.gitignore`                                                                                   | yes          | yes          | inside `skills/<name>/` |
+| Plugin-root `README.md`                                                                                                   | no           | no           | recommended             |
 | `AGENTS.md`, `CHANGELOG.md`, `docs/`, shared `process/` contracts, `scripts/check-update.py`, `scripts/validate-skill.py` | yes          | no           | no                      |
 | `.claude-plugin/plugin.json`                                                                                              | no           | no           | plugin root             |
 | `.claude-plugin/marketplace.json`                                                                                         | no           | no           | marketplace root        |
@@ -89,6 +93,8 @@ The spec package is the portable unit - hosts differ only in where they look for
 | Codex CLI      | `.agents/skills/<name>/`   |                                                               |
 | Gemini CLI     | `.gemini/skills/<name>/`   |                                                               |
 | Cursor         | `.cursor/skills/<name>/`   |                                                               |
+| Antigravity    | `.agents/skills/<name>/`   | One-level scan, versioned package layout also supported       |
+| Kilo Code      | `.kilo/skills/`            | `.agents/skills/` compatibility and config `skills` key       |
 | OpenCode       | `.opencode/skills/<name>/` | Also reads `.claude/skills/` and `.agents/skills/`            |
 | Devin          | `.devin/skills/<name>/`    |                                                               |
 
@@ -99,6 +105,22 @@ When the placement matters, verify against the host's current documentation, and
 Hosts not in the table follow the same pattern under their own dot-directory - check `https://agentskills.io/clients` for the supported-product list.
 
 Host-specific behavior belongs in `metadata` keys, never in custom top-level frontmatter fields - OpenCode's `opencode/slash` and `opencode/autoinvoke` entries are the pattern.
+
+## Platform Extension Emission
+
+Platform artifacts extend the portable package and never rewrite the canonical `SKILL.md`.
+The `astra` and `spec` renders emit `platform/README.md` with verified `.agents/skills` placement guidance.
+The `plugin` payload inherits the same file because it is a spec render inside `skills/<name>/`.
+
+| Mechanic                                    | Status                          | Evidence boundary                                                                                                                            |
+|---------------------------------------------|---------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------|
+| `.agents/skills` install layout note        | Emitted in `platform/README.md` | Antigravity verifies the workspace layout and one-level scan, and Kilo verifies `.agents/skills` compatibility                               |
+| Antigravity `always_on` frontmatter variant | Not emitted                     | The Antigravity snapshot verifies YAML frontmatter and a valid rule `trigger`, but never names `always_on` as an Antigravity trigger value   |
+| Kilo `kilo.jsonc` instructions snippet      | Not emitted                     | The Kilo snapshot verifies the `instructions` key in project or global `kilo.jsonc` and its precedence, but gives no value schema or example |
+| Cursor `.mdc` export                        | Not emitted                     | No downloaded reference in the generation evidence packet verifies `.mdc` frontmatter or export semantics                                    |
+
+A future host conversion ships only after cited host evidence verifies the exact field, value shape, install location, and activation semantics.
+A host name in a request never licenses inference.
 
 ## Install Methods
 

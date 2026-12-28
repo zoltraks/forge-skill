@@ -25,6 +25,7 @@ Extend or adjust the existing coverage rather than adding a parallel rule, and w
 | `scripts/`    | Mechanical tools: validation, rendering, conversion       |
 | `docs/`       | Repository-governance documents for the skill itself      |
 | `evals/`      | Behavioral regression prompts                             |
+| `platform/`   | Verified host-placement notes                             |
 | `tests/`      | Deterministic unit tests and synthetic fixtures           |
 
 Root files govern the repository: `SKILL.md`, `AGENTS.md`, `README.md`, `CHANGELOG.md`, `LICENSE.md`, `.gitignore`.
@@ -58,7 +59,7 @@ Files over 300 lines add a `## Contents` table.
   A procedure the router dispatches also gains a row in the `SKILL.md` Operations table - the route table is the router's share of registration, per-file catalogs stay in the indexes.
 - Mirror every layout change in the `README.md` directory tree.
 - `## Contents` tables carry section names only, no line numbers.
-- Keep `evals/evals.json` in sync when behavior changes - ids stay unique and sequential, and scripted rewrites keep literal non-ASCII, the trailing newline, and the file's line-ending convention - a rewrite that splits CRLF pairs reclassifies the whole file.
+- Keep `evals/evals.json` in sync when behavior changes - ids stay unique, and removed ids are never reused, so gaps in the numeric sequence are expected, and scripted rewrites keep literal non-ASCII, the trailing newline, and the file's line-ending convention - a rewrite that splits CRLF pairs reclassifies the whole file.
 - A template change keeps `templates/README.md` and the renderer's map in sync.
 
 ## External Examples
@@ -119,7 +120,7 @@ Run before every proposed change set:
 python3 scripts/check-all.py
 ```
 
-The suite covers table formatting, skill validation, references, contents, template rendering, unit tests, the update-tool smoke check, and git whitespace.
+The suite covers table formatting, the document battery, skill validation, the eval-harness smoke check, references, contents, template rendering, unit tests, the update-tool smoke check, and git whitespace.
 
 When the change set edits tables, run an editorial table formatter on each edited file first where the host provides one - source-width table alignment is mechanical, and running it early avoids a repair cycle when the editorial battery runs.
 

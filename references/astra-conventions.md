@@ -15,10 +15,10 @@ The profile set is defined in `references/layout-profiles.md`, and the minimal c
 | Section                      | Line |
 |------------------------------|------|
 | Required Shared Surface      | 25   |
-| Review And Interaction Modes | 86   |
-| Repository Conventions       | 91   |
-| Collection Membership        | 108  |
-| Target Collections           | 123  |
+| Review And Interaction Modes | 88   |
+| Repository Conventions       | 93   |
+| Collection Membership        | 110  |
+| Target Collections           | 125  |
 
 Read only the sections relevant to the task.
 
@@ -76,6 +76,8 @@ A compatible member carries:
 - `scripts/check-update.py` - the shared verdict contract:
   `STATUS <verdict>` plus `key=value` lines, `tip_sha` / `tip_date` after upstream resolution, always exit 0, merge path via `git merge --ff-only <tip_sha>` gated on `ahead=0` and `dirty=no`.
 - `scripts/validate-skill.py` - the member's own validator.
+- `scripts/run-evals.py` - the manual paired-eval scaffold: it enumerates cases and arms, preserves operator records, tracks arm state, and never calls a model API, launches an agent, or executes the skill.
+- `platform/README.md` - evidence-bound host-placement notes, with unverified host conversion mechanics omitted rather than guessed.
 - `evals/evals.json` - `{ "skill_name": "<name>", "evals": [...] }` with integer ids, prompts, and expectations.
 - `instructions/README.md` - the instructions-repository index shipped by generation default: standalone ready-to-use agent instruction documents, applied only when the user names one, inventoried through the member's instruction-list operation.
   Generated members carry the index with an empty inventory, and instruction documents register into it as the skill accretes them.

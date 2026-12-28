@@ -11,7 +11,7 @@ compatibility: >-
   Remote sources and upstream checks require network access. Conversion may require a local
   converter.
 metadata:
-  version: "0.8.7"
+  version: "0.8.8"
   author: Filip Golewski
 ---
 
@@ -111,6 +111,7 @@ Each resource directory's `README.md` index names every file with its load trigg
 | `templates/`  | `templates/README.md`  | Generation skeletons and the output-path map  |
 | `scripts/`    | `scripts/README.md`    | Mechanical tools - run them, do not read them |
 | `evals/`      | `evals/README.md`      | Regression prompts and the eval schema        |
+| `platform/`   | `platform/README.md`   | Verified host-placement notes                 |
 | `docs/`       | `docs/README.md`       | Repository governance                         |
 | `tests/`      | `tests/README.md`      | Unit tests and fixtures for the scripts       |
 | `work/`       | -                      | Gitignored run state, never shipped           |

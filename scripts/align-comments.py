@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Canonical comment aligner implementing the plain-text comment rules in
-conventions/plain-text-comments.md.
+docs/STYLE.md.
 
 Inside every fenced block that carries trailing `#` comments - untagged
 plain-text blocks and shell-tagged blocks - all comments share one column.
@@ -127,7 +127,7 @@ def main(path, check_only, compact, payload_markdown):
         text, encoding = decode(raw)
     except UnicodeDecodeError:
         print(f"FAIL {path}: not decodable as UTF-8 or UTF-16, "
-              "check encoding first (see conventions/file-encoding.md)")
+              "check encoding first (see docs/STYLE.md)")
         return 1
     lines = text.replace("\r\n", "\n").split("\n")
 

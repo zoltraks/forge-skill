@@ -14,12 +14,12 @@ The templates themselves live in `templates/`, the canonical template-to-path ma
 | Section                                | Line |
 |----------------------------------------|------|
 | Astra Profile - The Member Contract    | 26   |
-| Spec Profile - The Minimal Contract    | 59   |
-| Plugin Profile - Claude Code Packaging | 72   |
-| Collection Mode                        | 85   |
-| Fill Rules                             | 98   |
-| Compatibility Matrices                 | 111  |
-| Render Discipline                      | 149  |
+| Spec Profile - The Minimal Contract    | 61   |
+| Plugin Profile - Claude Code Packaging | 78   |
+| Collection Mode                        | 91   |
+| Fill Rules                             | 104  |
+| Compatibility Matrices                 | 120  |
+| Render Discipline                      | 158  |
 
 Read only the sections relevant to the task.
 
@@ -51,22 +51,28 @@ Read only the sections relevant to the task.
 | `process/README.md`             | yes          | written by the agent         |
 | `scripts/check-update.py`       | yes          | `skill-updater`              |
 | `scripts/validate-skill.py`     | yes          | `skill-validator`            |
+| `scripts/run-evals.py`          | yes          | `skill-run-evals`            |
 | `scripts/README.md`             | yes          | written by the agent         |
 | `docs/` (governance set)        | yes          | `skill-docs-index` + 5 files |
 | `evals/evals.json`              | yes          | `skill-evaluation`           |
+| `platform/README.md`            | yes          | `platform-install-notes`     |
 | domain directories              | as evidenced | written by the agent         |
 
 ## Spec Profile - The Minimal Contract
 
-| File / directory   | Required                     | Template                   |
-|--------------------|------------------------------|----------------------------|
-| `SKILL.md`         | yes                          | `specification-router`     |
-| `README.md`        | recommended                  | `specification-readme`     |
-| `LICENSE.md`       | recommended                  | `skill-license`            |
-| `evals/evals.json` | when assertions are designed | `specification-evaluation` |
-| domain directories | as evidenced                 | written by the agent       |
+| File / directory       | Required                     | Template                   |
+|------------------------|------------------------------|----------------------------|
+| `SKILL.md`             | yes                          | `specification-router`     |
+| `README.md`            | recommended                  | `specification-readme`     |
+| `LICENSE.md`           | recommended                  | `skill-license`            |
+| `.gitignore`           | yes                          | `skill-gitignore`          |
+| `evals/evals.json`     | when assertions are designed | `specification-evaluation` |
+| `scripts/run-evals.py` | yes                          | `skill-run-evals`          |
+| `platform/README.md`   | yes                          | `platform-install-notes`   |
+| domain directories     | as evidenced                 | written by the agent       |
 
-A spec skill carries no member-contract surface - no `AGENTS.md`, no `CHANGELOG.md`, no `docs/`, no shared `process/` procedures, no Forge scripts.
+A spec skill carries no member-contract surface - no `AGENTS.md`, no `CHANGELOG.md`, no `docs/`, no shared `process/` procedures, and no Forge maintenance scripts.
+The generated eval runner is a manual-harness scaffold, not a member-contract or maintenance tool.
 Domain directories remain evidence-justified per `references/skill-anatomy.md`.
 
 ## Plugin Profile - Claude Code Packaging
@@ -103,6 +109,9 @@ The run resolves one of two membership models at intake and records it in the ru
 - Frontmatter follows `references/skills-specification.md`: `name` matches the directory slug, `description` states purpose and triggers within limits, `metadata.version` starts at `0.1.0` where the profile carries one.
 - Every `astra` skill ships both autonomy modes in its router and `process/decision-modes.md`, even when its own procedures ask nothing - the modes are documented no-ops with identical safety semantics.
 - An `astra` render treats knowledge transfer as a fixed shared operation: the generated router and operations catalog carry the `process/knowledge-transfer.md` route, the generated README and activation surfaces summarize it, and the agent-written `process/README.md` indexes the file. The domain `operations-table` value does not duplicate that fixed row.
+- Platform emission stays evidence-bound: `platform/README.md` carries only mechanics verified for generation, and host-specific conversion artifacts whose field, value shape, or placement is unverified are omitted rather than guessed.
+- The generated `scripts/run-evals.py` is a manual-harness scaffold only - it enumerates cases and arms and writes grading checklists, while the operator runs prompts and records outcomes with no model API calls.
+- Scaffolded runner scripts take every output location as a required command-line argument and never embed workspace directory names - a hardcoded path breaks members whose boundary rules differ, and each generated skill names its own gitignored workspace.
 - Router instructions follow `references/instruction-patterns.md`: procedures over declarations, calibrated prescriptiveness, defaults over menus.
 - Author metadata comes from the target's convention or an explicit value - never guessed or hardcoded from Forge's own author.
 - Generated prose follows the shipped style contract: one sentence per paragraph, unwrapped logical lines, tables aligned by source width.
@@ -121,20 +130,20 @@ Phase 2 fills the matrix for the resolved profile before generation - every row 
 | Decision modes    | both autonomy modes plus verbose documented                                             |
 | Update check      | `check-update.py` present with shared verdict semantics                                 |
 | Registration      | indexed in its directory `README.md`, routed ones in the router                         |
-| Evals             | `evals/evals.json` valid, `skill_name` matches                                          |
+| Evals             | `evals/evals.json` valid, `skill_name` matches, manual runner scaffold present          |
 | Naming            | two-word kebab-case rule files, `verb-object.py` tools                                  |
 | Governance        | full `docs/` set present                                                                |
 | Independence      | self-contained - no sibling paths, no Forge paths                                       |
 
 ### Spec
 
-| Check        | Requirement                                                       |
-|--------------|-------------------------------------------------------------------|
-| Frontmatter  | `name` and `description` per `references/skills-specification.md` |
-| Router       | `SKILL.md` under 500 lines, routes to on-demand resources         |
-| References   | every referenced path resolves inside the skill directory         |
-| Evals        | `evals/evals.json` (when present) carries the canonical schema    |
-| Independence | self-contained - no member-contract files, no Forge paths         |
+| Check        | Requirement                                                                               |
+|--------------|-------------------------------------------------------------------------------------------|
+| Frontmatter  | `name` and `description` per `references/skills-specification.md`                         |
+| Router       | `SKILL.md` under 500 lines, routes to on-demand resources                                 |
+| References   | every referenced path resolves inside the skill directory                                 |
+| Evals        | `evals/evals.json` carries the canonical schema and pairs with the manual runner scaffold |
+| Independence | self-contained - no member-contract files, no Forge paths                                 |
 
 ### Plugin
 

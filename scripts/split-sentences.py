@@ -29,7 +29,7 @@ Only plain paragraph blocks are processed. List items and their continuation
 lines, headings, tables, blockquotes, fenced blocks, indented code, HTML
 comments, and frontmatter stay opaque - packed sentences inside list items are
 an element-level convention, not a defect (see
-conventions/markdown-dialects.md).
+docs/STYLE.md).
 
 Sentence detection is heuristic: a boundary inside parentheses or a code
 span never splits, but an uncommon abbreviation not in the recognized list
@@ -258,7 +258,7 @@ def main(path, width, payload_markdown, check_only, paragraphs, flow):
         text, encoding = decode(raw)
     except UnicodeDecodeError:
         print(f"FAIL {path}: not decodable as UTF-8 or UTF-16, "
-              "check encoding first (see conventions/file-encoding.md)")
+              "check encoding first (see docs/STYLE.md)")
         return 1
     lines = text.replace("\r\n", "\n").split("\n")
 

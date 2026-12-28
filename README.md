@@ -6,6 +6,7 @@ Its default `astra` layout uses a routed `SKILL.md`, shared activation / JSON-ex
 
 Two further layouts are supported: the `spec` profile emits a minimal package conformant to the [Agent Skills specification](https://agentskills.io/specification), and the `plugin` profile wraps a spec skill in Claude Code plugin packaging.
 Existing skills migrate between layouts in both directions.
+Generated packages carry evidence-bound platform install notes and a manual paired-evaluation scaffold, and plugin payloads inherit both unchanged.
 
 This skill is not built for one specific agent, it follows the open Agent Skills format and works with Claude, Codex, Antigravity, Devin, and other agents that load skills.
 
@@ -73,9 +74,10 @@ forge-skill/
 ├── process/          # Pipeline, conversion, research, and shared contracts
 ├── references/       # Specifications, conventions, and methodology evidence
 ├── templates/        # Generation skeletons and the output-path map
-├── scripts/          # Mechanical tools: validation, rendering, conversion
+├── scripts/          # Mechanical tools: validation, rendering, conversion, evaluation scaffolding
 ├── docs/             # Governance: STYLE, VERSIONING, MAINTENANCE, CONTRIBUTING, SECURITY
 ├── evals/            # Behavioral regression prompts
+├── platform/         # Verified host-placement notes
 └── tests/            # Deterministic unit tests and synthetic fixtures
 ```
 

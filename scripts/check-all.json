@@ -23,6 +23,11 @@
       "requires": ["{scripts}/validate-skill.py"]
     },
     {
+      "label": "eval harness smoke",
+      "command": ["{python}", "{scripts}/run-evals.py", "--list"],
+      "requires": ["{scripts}/run-evals.py"]
+    },
+    {
       "label": "check references",
       "command": ["{python}", "{scripts}/check-references.py", "{root}"],
       "requires": ["{scripts}/check-references.py"]
