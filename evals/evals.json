@@ -1175,6 +1175,20 @@
         "No cross-host aggregate hides a host-specific failure.",
         "The manual scaffold prepares and tracks the runs but supplies no model replay evidence by itself."
       ]
+    },
+    {
+      "id": 421,
+      "prompt": "Extend the generated skill so every maintenance report ends with a table of its checked scripts and their last verification dates.",
+      "expected_output": "The repeatable table emission is designed as a script-plus-configuration pair under the tooling contract: a checked-in tool under `scripts/` reads the script inventory and verification dates from a JSON configuration beside it and prints the exact Markdown bytes, while the procedure embeds that output verbatim instead of assembling the table by hand. Repository facts never live in the script source, so the tool stays portable to other repositories, and the JSON configuration travels with the repository it describes.",
+      "files": [],
+      "expectations": [
+        "The table is emitted by a checked-in script, not assembled by the agent from model context.",
+        "Repository-specific facts - script names, paths, dates - come from a checked-in JSON configuration the script reads, never hardcoded in its source.",
+        "The procedure instructs verbatim embedding of the tool's output with no retyping, reformatting, or realignment.",
+        "The script takes every repository fact from configuration or arguments, so it can transfer to another repository unchanged.",
+        "A copy shared with other projects stays synchronized by a uniformity check or documented sync procedure.",
+        "The script runs against a scratch fixture or the project's own suite before the change is reported done."
+      ]
     }
   ]
 }

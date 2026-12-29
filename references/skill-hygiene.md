@@ -20,11 +20,11 @@ Load it whenever a housekeeping or healing run reaches the audit, plan, or apply
 | Drift Classes           | 54   | Duplicate, stale, collision, and divergence kinds         |
 | Consistency Classes     | 68   | Contradictions, ownership, false-positive classes         |
 | Gap Classes             | 146  | Missing content, shared-surface drift, variance           |
-| Integrity Classes       | 187  | Remote fetches, corpora, tool claims, probes, test weight |
-| Deduplication Passes    | 226  | Exact, ownership, and semantic passes                     |
-| Token Budgets           | 242  | Per-layer budgets and description guidance                |
-| Confidence Matrix       | 265  | Confidence tiers and the apply-gate table                 |
-| Safety Rules            | 294  | Dry-run, archive, verify, and audit-log rules             |
+| Integrity Classes       | 189  | Remote fetches, corpora, tool claims, probes, test weight |
+| Deduplication Passes    | 228  | Exact, ownership, and semantic passes                     |
+| Token Budgets           | 244  | Per-layer budgets and description guidance                |
+| Confidence Matrix       | 267  | Confidence tiers and the apply-gate table                 |
+| Safety Rules            | 296  | Dry-run, archive, verify, and audit-log rules             |
 
 Use the map to read the sections relevant to the task, unless the active procedure requires the whole file.
 
@@ -159,6 +159,8 @@ A gap is information the skill should provide but does not:
 - Missing interaction contract - a skill that asks its user confirmations or selections carries no recorded rules for how those questions are delivered, shaped, and answered: delivery channel, menu shape, cancel class, multi-answer exclusivity, resume. Detection signals, the canonical vocabulary, and the per-layout repair shapes live in `references/interaction-contract.md`.
 - Validation-suite coverage gaps (`suite-coverage-gap`, `MEDIUM`) - a validator's manifest or directory exclusions silently skip shipped files, so drift in the uncovered corpus escapes the suite.
   Exclusions can be deliberate, and the fix widens the validator's coverage list, never trims the corpus to match it.
+- Missing tooling contract (`tooling-contract-gap`) - a procedure re-derives deterministic output by hand where a script could emit it, or a shipped script hardcodes repository facts that belong in a checked-in JSON configuration beside the tool, or copies of one tool drift between the projects that ship them.
+  The repair adds or extends the script, moves repository facts into its JSON configuration, or restores the shared copies to identical bytes - the script-plus-configuration contract lives in `references/skill-anatomy.md`.
 
 A gap is reported as a gap.
 Missing domain content is named, never invented.

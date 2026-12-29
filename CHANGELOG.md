@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.8.9] - 2026-12-29
+
+### Added
+
+- `references/skill-anatomy.md` gains the tooling contract in Separation Of Concerns: repeatable mechanical operations ship as scripts, repository facts live in a checked-in JSON configuration beside the tool, tools stay portable across repositories, shared copies stay synchronized, and every shipped or changed script runs against a fixture or suite before reporting done.
+- `references/skill-hygiene.md` gains the `tooling-contract-gap` class so housekeeping and healing audits flag procedures that re-derive deterministic output by hand, scripts that hardcode repository facts, and drifted shared tool copies.
+- `evals/evals.json` gains case 421 locking the script-plus-configuration design for a generated report table.
+
+### Changed
+
+- `references/astra-conventions.md` Repository Conventions and `process/forge-workflow.md` Phase 2 now state the same contract for generated members: mechanical operations design as script-plus-JSON-configuration pairs, never procedure steps the agent re-derives.
+
 ## [0.8.8] - 2026-12-26
 
 ### Added

@@ -19,11 +19,11 @@ Follow it for "create a skill", "forge a skill from <source>", "create a skill c
 | Phase 0: Initialization      | 85   |
 | Phase 1: Research Foundation | 93   |
 | Phase 2: Architecture Design | 107  |
-| Phase 3: Generation          | 129  |
-| Phase 4: Finalization        | 175  |
-| Collection Mode              | 183  |
-| Checkpoints                  | 192  |
-| Partial Runs                 | 199  |
+| Phase 3: Generation          | 130  |
+| Phase 4: Finalization        | 176  |
+| Collection Mode              | 184  |
+| Checkpoints                  | 193  |
+| Partial Runs                 | 200  |
 
 Read only the sections relevant to the task.
 
@@ -111,6 +111,7 @@ Map the synthesized knowledge onto the skill contract:
 1. Pick the skill slug (`<domain>-skill` unless the target convention says otherwise) and the one-line purpose.
 2. Design triggers: inclusion phrases and explicit near-miss exclusions, per `references/trigger-design.md`.
 3. Lay out the operation families and the resource directories the domain needs - `process/`, `references/`, `scripts/`, plus domain-specific directories only when the evidence justifies them, per `references/skill-anatomy.md`.
+   Repeatable mechanical operations the domain surfaces - emission, checking, formatting, synchronization - are designed as script-plus-JSON-configuration pairs under the tooling contract in `references/skill-anatomy.md`, never as procedure steps the agent re-derives.
    The operations surface is recorded the same way - the router's operations table plus the catalog procedure per `process/operation-catalog.md`.
    The router's instructions follow `references/instruction-patterns.md`, the trigger surface follows `references/trigger-design.md`, and the eval set follows `references/evaluation-design.md`.
    When the evidence involves external services, live state, authentication, or MCP tools, the access-versus-know-how boundary follows `references/mcp-integration.md`.

@@ -17,8 +17,8 @@ The profile set is defined in `references/layout-profiles.md`, and the minimal c
 | Required Shared Surface      | 25   |
 | Review And Interaction Modes | 88   |
 | Repository Conventions       | 93   |
-| Collection Membership        | 110  |
-| Target Collections           | 125  |
+| Collection Membership        | 112  |
+| Target Collections           | 127  |
 
 Read only the sections relevant to the task.
 
@@ -104,6 +104,8 @@ Generated members keep a single autonomous tier - `fully autonomous` wording res
 - Resource files over 300 lines carry a `## Contents` map - `Section`, `Line`, and `Read when` columns - so an agent loads only the sections a task matches.
   Files from 100 to 300 lines may carry one, and files under 100 lines carry none.
 - A gitignored `work/` holds local artifacts, shipped files never reference it.
+- Repeatable mechanical operations ship as `scripts/` tools - repository facts live in a checked-in JSON configuration beside the tool, the script holds only the mechanism, and every project fact arrives through configuration or arguments so the tool stays portable.
+  A copy shared with other projects stays synchronized by a uniformity check or documented sync procedure, and drift is a defect.
 - Examples and findings stay anonymized.
 - No automatic commits - the agent proposes a one-sentence message.
 

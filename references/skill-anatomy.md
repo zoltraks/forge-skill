@@ -98,5 +98,15 @@ A bundled script that emits machine-readable output emits it deterministically -
 
 A shape other artifacts consume carries a schema version that bumps when a consumed key is renamed or removed, so a downstream consumer fails loudly on a shape change instead of parsing silently wrong.
 
+A repeatable mechanical operation ships as a script, never as procedure prose the agent re-derives - roster and table emission, drift checks, formatting, validation, and synchronization all qualify.
+
+Repository facts that vary between projects - names, paths, member lists, thresholds, feature flags - live in a checked-in JSON configuration beside the tool, and the script holds only the mechanism.
+
+A tool that serves more than one project takes every project fact from configuration or arguments, so hardcoded repository identity is a defect.
+
+A tool shipped to several projects stays synchronized - a uniformity check or a documented sync procedure holds the copies identical, and drift is a defect.
+
+Every shipped or changed script runs against a scratch fixture or the project's own suite before the change is reported done - a syntax check alone is not verification.
+
 The same boundary applies to knowledge, not only work - conventions that matter only when adding or renaming files, such as naming rules, registration contracts, and validation checklists, live in `docs/MAINTENANCE.md`.
 `SKILL.md` routes to them and never inlines them.
